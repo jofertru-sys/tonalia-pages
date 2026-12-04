@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog TonalIA - Blog TonalIA</title>
+    <meta name="description" content="Insights, automatización, inteligencia artificial y tecnología aplicada a negocios reales.">
+    
+    <link rel="icon" href="../logo.png" type="image/png">
+    <script src="../js/tailwindcss-browser.js?v=local-20260724"></script>
+    <link rel="stylesheet" href="../css/tokens.css?v=css-arch-20260615">
+    <link rel="stylesheet" href="../css/components.css?v=privacy-clean-20260724">
+    <link rel="stylesheet" href="../css/navbar.css?v=navbar-layout-20260630">
+    <link rel="stylesheet" href="../css/footer.css?v=construction-20260723">
+    <link rel="stylesheet" href="../css/blog.css?v=css-arch-20260615">
+</head>
+<body class="bg-void-black text-white antialiased">
+    <header>
+        <div id="navbar-container"></div>
+    </header>
+    <main class="relative z-10 py-0">
+        <section class="blog-hero-editorial">
+            <div class="blog-hero-editorial-inner">
+                <p class="blog-hero-editorial-kicker">Blog TonalIA</p>
+                <h1 class="blog-hero-editorial-title">Ideas para automatizar <span class="blog-hero-accent">sin perder el control</span></h1>
+                <p class="blog-hero-editorial-subtitle">Guías, criterios y notas de campo sobre IA, automatización y operaciones para PyMEs reales.</p>
+            </div>
+        </section>
+
+        <nav class="blog-editorial-nav" aria-label="Temas editoriales">
+            <div class="blog-editorial-nav-inner">
+                <span class="blog-editorial-nav-label">En esta edición</span>
+                <div class="blog-editorial-chip-row">
+                    <a href="#articulos" class="blog-editorial-chip">Automatización</a>
+                    <a href="#articulos" class="blog-editorial-chip">IA aplicada</a>
+                    <a href="#articulos" class="blog-editorial-chip">Operaciones</a>
+                    <a href="#articulos" class="blog-editorial-chip">Estrategia</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="blog-content-wrapper">
+            <section id="articulos" class="blog-magazine" aria-labelledby="articulos-recientes">
+                <div class="blog-magazine-header">
+                    <p class="blog-magazine-kicker">Publicaciones</p>
+                    <h2 id="articulos-recientes" class="blog-magazine-title">Artículos <span class="blog-section-accent-green">recientes</span></h2>
+                </div>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <!-- BLOG_POSTS_START -->
+                        <article class="tonalia-card article-card w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.33rem)] max-w-sm mx-auto">
+                            <h3 class="text-xl font-semibold text-white mb-2">IA eficiente para PyMEs en Latam: ejemplos que si bajan trabajo</h3>
+                            <p class="text-gray-400 text-sm mb-4 flex-grow">Ejemplos practicos de automatizacion con IA para pequeñas empresas latinoamericanas, pensados para ahorrar tiempo, ordenar procesos y vender mejor sin prometer magia.</p>
+                            <div class="article-card-footer text-xs text-gray-500">
+                                <span>2026-06-26</span>
+                                <a href="../blog/ia-eficiente-pymes-latam/" class="tonalia-button tonalia-button-small text-xs px-3 py-1">Leer más</a>
+                            </div>
+                        </article>
+<!-- BLOG_POSTS_END -->
+                </div>
+            </section>
+        </div>
+    </main>
+    <div id="footer-container"></div>
+    <div id="contact-modal" class="fixed inset-0 flex items-center justify-center z-50 p-4 hidden opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contact-modal-title">
+        <div class="glass p-8 rounded-[2rem] w-full max-w-lg relative -translate-y-4 opacity-0 transition-all duration-300">
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl leading-none" type="button" aria-label="Cerrar modal">&times;</button>
+            <h2 id="contact-modal-title" class="text-3xl font-bold text-center mb-6">Agenda una consulta</h2>
+            <p class="text-gray-400 text-center mb-8">Hablemos de tu operación y de las posibilidades de inteligencia artificial, automatización e integración tecnológica.</p>
+            <div class="contact-form space-y-4">
+                <p>Escríbenos para contarnos sobre tu proyecto. Usaremos tu correo y el contenido del mensaje para responderte y dar seguimiento. Evita incluir datos sensibles.</p>
+                <p>Consulta el <a class="underline" href="../aviso-de-privacidad.html">aviso de privacidad</a> antes de escribirnos.</p>
+                <a href="mailto:hola@tonalia.lat" class="contact-submit tonalia-button tonalia-button-primary w-full">Escribir por correo</a>
+            </div>
+        </div>
+    </div>
+<script src="../js/script.js?v=privacy-clean-20260724"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        fetch('../components/navbar.html?v=privacy-clean-20260724')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('navbar-container').innerHTML = resolveSiteComponentLinks(html);
+                if (typeof initNavbarScrollState === 'function') {
+                    initNavbarScrollState();
+                }
+                if (typeof initMobileNavbarMenu === 'function') {
+                    initMobileNavbarMenu();
+                }
+                if (typeof initContactModal === 'function') {
+                    initContactModal();
+                }
+            });
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        fetch('../components/footer.html?v=privacy-20260724')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('footer-container').innerHTML = resolveSiteComponentLinks(html);
+            });
+    });
+</script>
+</body>
+</html>

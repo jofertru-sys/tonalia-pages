@@ -1,0 +1,121 @@
+.privacy-main {
+  min-height: 100vh;
+  padding: 9rem 1.5rem 2rem;
+  color: rgba(235, 240, 248, 0.88);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(35, 217, 255, 0.08), transparent 34rem),
+    #030506;
+}
+
+.privacy-document {
+  width: min(100%, 52rem);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: rgba(10, 13, 19, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1.5rem;
+  box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.28);
+}
+
+.privacy-header {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.privacy-eyebrow {
+  margin: 0 0 0.8rem;
+  color: #72e8ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.privacy-header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.privacy-updated {
+  margin: 1rem 0 0;
+  color: rgba(218, 226, 240, 0.58);
+  font-size: 0.9rem;
+}
+
+.privacy-document section + section {
+  margin-top: 2.4rem;
+}
+
+.privacy-document h2 {
+  margin: 0 0 0.9rem;
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.privacy-document h3 {
+  margin: 1.2rem 0 0.6rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+}
+
+.privacy-document p,
+.privacy-document li {
+  color: rgba(218, 226, 240, 0.74);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.privacy-document p {
+  margin: 0.7rem 0;
+}
+
+.privacy-document ul,
+.privacy-document ol {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.8rem 0;
+  padding-left: 1.4rem;
+}
+
+.privacy-document a {
+  color: #72e8ff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.privacy-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: rgba(218, 226, 240, 0.72);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.privacy-consent input {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  margin-top: 0.14rem;
+  accent-color: #23d9ff;
+}
+
+.privacy-consent a {
+  color: #72e8ff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 560px) {
+  .privacy-main {
+    padding: 7rem 1rem 1rem;
+  }
+
+  .privacy-document {
+    border-radius: 1rem;
+  }
+}

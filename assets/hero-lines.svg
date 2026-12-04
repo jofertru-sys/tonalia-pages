@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1998 72 C1788 96 1608 198 1390 292 C1202 374 1058 336 874 372 C690 408 566 538 382 690 C190 848 44 928 -150 1038" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.34"/>
+    <path d="M2004 132 C1796 158 1604 248 1396 346 C1204 436 1062 402 864 450 C676 496 538 628 336 758 C148 880 20 970 -180 1080" stroke="#38bdf8" stroke-width="1.06" stroke-opacity="0.27"/>
+    <path d="M1992 206 C1788 230 1610 318 1392 426 C1192 524 1028 504 820 560 C620 614 472 724 248 822 C60 904 -74 1012 -210 1130" stroke="#22d3ee" stroke-width="0.9" stroke-opacity="0.21"/>
+    <path d="M2008 288 C1802 306 1646 398 1410 512 C1188 620 1016 590 790 646 C574 700 410 800 168 884 C-18 948 -132 1050 -230 1164" stroke="#e879f9" stroke-width="0.98" stroke-opacity="0.27"/>
+    <path d="M1994 336 C1804 358 1648 462 1432 562 C1222 660 1058 628 862 704 C672 778 494 884 278 942 C72 998 -82 1064 -250 1186" stroke="#a78bfa" stroke-width="0.86" stroke-opacity="0.21"/>
+    <path d="M2002 432 C1790 454 1632 528 1390 642 C1168 746 990 724 770 790 C566 852 394 934 168 984 C-12 1024 -118 1092 -260 1210" stroke="#22d3ee" stroke-width="0.82" stroke-opacity="0.20"/>
+
+    <path d="M1998 586 C1794 604 1626 664 1384 748 C1160 826 974 806 754 864 C528 924 346 1004 116 1048 C-52 1080 -142 1136 -260 1228" stroke="#38bdf8" stroke-width="0.96" stroke-opacity="0.25"/>
+    <path d="M2006 684 C1788 694 1620 748 1362 828 C1118 904 928 896 698 940 C462 986 288 1058 54 1088 C-82 1106 -168 1162 -274 1242" stroke="#22d3ee" stroke-width="0.86" stroke-opacity="0.21"/>
+    <path d="M1988 790 C1772 792 1592 842 1328 914 C1080 982 876 980 628 1014 C396 1046 214 1094 -18 1122 C-124 1134 -198 1182 -286 1260" stroke="#e879f9" stroke-width="0.8" stroke-opacity="0.17"/>
+    <path d="M1996 902 C1768 900 1576 930 1302 990 C1032 1048 816 1054 558 1078 C330 1100 122 1124 -88 1152 C-168 1162 -222 1200 -298 1276" stroke="#38bdf8" stroke-width="0.76" stroke-opacity="0.15"/>
+  </g>
+</svg>

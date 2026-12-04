@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+  <circle class="hero-sphere-bg" cx="320" cy="320" r="238" fill="#000000"/>
+  <circle class="hero-sphere-ring" cx="320" cy="320" r="236" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2"/>
+  <path
+    class="hero-sphere-spiral"
+    d="M448 474
+       C522 406 538 292 484 207
+       C421 108 288 84 194 153
+       C106 218 89 343 158 430
+       C224 514 350 519 418 443
+       C475 379 468 282 407 232
+       C351 186 266 197 223 258
+       C184 313 195 389 249 424
+       C285 447 334 443 363 408"
+    fill="none"
+    stroke="#F5F5F5"
+    stroke-opacity="0.88"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
