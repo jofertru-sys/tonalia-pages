@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TONALIA</title>
+    <script src="./js/tailwindcss-browser.js?v=local-20260724"></script>
+    <link rel="preload" as="image" href="./hero-1920.webp" imagesrcset="./hero-768.webp 768w, ./hero-1280.webp 1280w, ./hero-1920.webp 1920w" imagesizes="100vw" type="image/webp">
+    <link rel="stylesheet" href="./css/tokens.css?v=css-arch-20260615">
+    <link rel="stylesheet" href="./css/components.css?v=privacy-clean-20260724">
+    <link rel="stylesheet" href="./css/navbar.css?v=navbar-layout-20260630">
+    <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
+    <link rel="stylesheet" href="./css/main.css?v=hero-waves-organic-sphere-v2-20260701">
+</head>
+<body class="antialiased">
+
+    <!-- Nav -->
+    <div id="navbar-container"></div>
+
+    <!-- Hero -->
+    <section class="hero hero-minimal relative min-h-screen px-6 overflow-hidden">
+        <div class="hero-minimal-bg" aria-hidden="true"></div>
+        <img class="hero-sphere" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20640%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%20%3Ccircle%20class%3D%22hero-sphere-bg%22%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22238%22%20fill%3D%22%23000000%22%2F%3E%20%3Ccircle%20class%3D%22hero-sphere-ring%22%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22236%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-opacity%3D%220.72%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20class%3D%22hero-sphere-spiral%22%20d%3D%22M448%20474%20C522%20406%20538%20292%20484%20207%20C421%20108%20288%2084%20194%20153%20C106%20218%2089%20343%20158%20430%20C224%20514%20350%20519%20418%20443%20C475%20379%20468%20282%20407%20232%20C351%20186%20266%20197%20223%20258%20C184%20313%20195%20389%20249%20424%20C285%20447%20334%20443%20363%20408%22%20fill%3D%22none%22%20stroke%3D%22%23F5F5F5%22%20stroke-opacity%3D%220.88%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20%2F%3E%20%3C%2Fsvg%3E" alt="" aria-hidden="true">
+        <div class="hero-minimal-grid md:grid md:grid-cols-2 md:items-center md:gap-16">
+            <div class="hero-copy">
+                <h1 class="hero-title hero-title-typewriter animate-fade-in-up" aria-label="Automatización con IA para negocios reales.">
+                    <span data-hero-typewriter-segment>Automatización con IA para </span><span class="hero-title-accent" data-hero-typewriter-segment>negocios reales.</span><span class="hero-typewriter-caret" aria-hidden="true"></span>
+                </h1>
+                <p class="hero-subtitle animate-fade-in-up [animation-delay:160ms]">
+                    Asistentes, flujos e integraciones que conectan tus herramientas,
+                    reducen trabajo operativo y convierten datos dispersos en decisiones claras.
+                </p>
+                <div class="hero-actions animate-fade-in-up [animation-delay:260ms]">
+                    <a href="#contact" class="tonalia-button tonalia-button-primary">Diagnosticar mi proceso</a>
+                    <a href="#capabilities" class="tonalia-button tonalia-button-secondary">Ver soluciones</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Ecosystem Marquee -->
+    <section id="ai-ecosystem" class="ai-ecosystem" aria-labelledby="ai-ecosystem-title">
+        <div class="ai-ecosystem-inner">
+            <div class="ai-ecosystem-copy">
+                <p class="ai-ecosystem-kicker" id="ai-ecosystem-title">Ecosistema IA conectado</p>
+                <p class="ai-ecosystem-lede">Compatible con herramientas y modelos líderes del ecosistema IA.</p>
+            </div>
+            <div class="ai-ecosystem-marquee" aria-hidden="true">
+                <div class="ai-ecosystem-track">
+                    <span class="ai-ecosystem-badge">OpenAI</span>
+                    <span class="ai-ecosystem-badge">Anthropic</span>
+                    <span class="ai-ecosystem-badge">Google Gemini</span>
+                    <span class="ai-ecosystem-badge">Meta AI</span>
+                    <span class="ai-ecosystem-badge">Mistral AI</span>
+                    <span class="ai-ecosystem-badge">Perplexity</span>
+                    <span class="ai-ecosystem-badge">NVIDIA</span>
+                    <span class="ai-ecosystem-badge">Hugging Face</span>
+                    <span class="ai-ecosystem-badge">LangChain</span>
+                    <span class="ai-ecosystem-badge">Zapier</span>
+                    <span class="ai-ecosystem-badge">Make</span>
+                    <span class="ai-ecosystem-badge">WhatsApp Business</span>
+                    <span class="ai-ecosystem-badge">Notion</span>
+                    <span class="ai-ecosystem-badge">Slack</span>
+                    <span class="ai-ecosystem-badge">Google Workspace</span>
+                    <span class="ai-ecosystem-badge">Microsoft 365</span>
+                    <span class="ai-ecosystem-badge">OpenAI</span>
+                    <span class="ai-ecosystem-badge">Anthropic</span>
+                    <span class="ai-ecosystem-badge">Google Gemini</span>
+                    <span class="ai-ecosystem-badge">Meta AI</span>
+                    <span class="ai-ecosystem-badge">Mistral AI</span>
+                    <span class="ai-ecosystem-badge">Perplexity</span>
+                    <span class="ai-ecosystem-badge">NVIDIA</span>
+                    <span class="ai-ecosystem-badge">Hugging Face</span>
+                    <span class="ai-ecosystem-badge">LangChain</span>
+                    <span class="ai-ecosystem-badge">Zapier</span>
+                    <span class="ai-ecosystem-badge">Make</span>
+                    <span class="ai-ecosystem-badge">WhatsApp Business</span>
+                    <span class="ai-ecosystem-badge">Notion</span>
+                    <span class="ai-ecosystem-badge">Slack</span>
+                    <span class="ai-ecosystem-badge">Google Workspace</span>
+                    <span class="ai-ecosystem-badge">Microsoft 365</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <span id="problema" class="nav-anchor" aria-hidden="true"></span>
+
+    <!-- Pain Points / Essence -->
+    <section id="essence" class="py-32 px-6 max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+            <div class="animate-fade-in-up">
+                <h3 class="text-4xl md:text-5xl font-medium leading-tight mb-8">
+                    Tu negocio no necesita más herramientas.<br><span class="text-gray-500">Necesita que trabajen juntas.</span>
+                </h3>
+                <p class="text-lg text-gray-400 font-light leading-relaxed">Muchos negocios ya usan formularios, WhatsApp, correo, hojas de cálculo o CRM. El problema es que cada pieza vive por separado: los mensajes se pierden, el seguimiento depende de la memoria y las tareas repetitivas consumen horas que podrían usarse para atender mejor a los clientes.</p>
+            </div>
+            <div class="glass p-8 rounded-[2rem] space-y-6 animate-fade-in-up [animation-delay:300ms]">
+                <div class="flex items-start space-x-4">
+                    <span class="text-[#FF00AA]/70 text-xl">✕</span>
+                    <p class="text-gray-300 font-light">Tareas manuales que roban tiempo cada semana.</p>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <span class="text-[#FF00AA]/70 text-xl">✕</span>
+                    <p class="text-gray-300 font-light">Mensajes e información repartidos entre varias plataformas.</p>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <span class="text-[#FF00AA]/70 text-xl">✕</span>
+                    <p class="text-gray-300 font-light">Seguimiento incompleto que deja oportunidades sin atender.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <span id="soluciones" class="nav-anchor" aria-hidden="true"></span>
+
+    <!-- Capabilities / Bento Grid -->
+    <section id="capabilities" class="py-16 px-6 text-center bg-[#02030c]">
+
+        <div class="max-w-6xl mx-auto w-full">
+
+            <div class="text-center mb-20">
+
+                <h3 class="text-4xl md:text-5xl font-semibold">Soluciones</h3>
+
+            </div>
+
+            
+
+            <div class="bento-grid mt-16 mx-auto">
+
+                <!-- Feature 1: Large Vertical (Communication) -->
+
+                <div class="bento-item bento-item-large solution-automation glass rounded-[2rem]">
+
+                    <div class="bento-header">
+
+                        <div class="icon-matte bg-cyan-400/10 text-cyan-300">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+
+                            </svg>
+
+                        </div>
+
+                        <h4 class="text-2xl font-medium mb-4">Automatización Inteligente</h4>
+
+                    </div>
+
+                    <p class="text-gray-400 font-light leading-relaxed">
+
+                        Reducimos tareas repetitivas mediante flujos automatizados que ahorran tiempo y disminuyen errores operativos.
+
+                    </p>
+
+                    <div class="solution-chips">
+                        <span class="solution-chip">Workflows</span>
+                        <span class="solution-chip">CRM</span>
+                        <span class="solution-chip">Operación</span>
+                    </div>
+
+                </div>
+
+
+
+                <!-- Feature 2: Small Square (Perception) -->
+
+                <div class="bento-item solution-ai glass rounded-[2rem]">
+
+                    <div class="bento-header">
+
+                        <div class="icon-matte bg-fuchsia-500/10 text-fuchsia-300">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.757 4.5 4.5 0 0 0-7.5 0 3 3 0 0 0-3.757 3.757 4.5 4.5 0 0 0 4.5 4.5Z" />
+
+                            </svg>
+
+                        </div>
+
+                        <h4 class="text-2xl font-medium mb-4">Integración de IA</h4>
+
+                    </div>
+
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">
+
+                        Incorporamos modelos de inteligencia artificial en procesos reales para mejorar atención, análisis y productividad.
+
+                    </p>
+
+                    <div class="solution-chips">
+                        <span class="solution-chip">IA</span>
+                        <span class="solution-chip">Datos</span>
+                        <span class="solution-chip">Productividad</span>
+                    </div>
+
+                </div>
+
+
+
+                <!-- Feature 3: Small Square (Anticipation) -->
+
+                <div class="bento-item solution-web glass rounded-[2rem]">
+
+                    <div class="bento-header">
+
+                        <div class="icon-matte bg-[#FFD166]/10 text-[#FFD166]">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm-8.25 2.25a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0Z" />
+
+                            </svg>
+
+                        </div>
+
+                        <h4 class="text-2xl font-medium mb-4">Desarrollo Web</h4>
+
+                    </div>
+
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">
+
+                        Creamos sitios web modernos, rápidos y orientados a conversión para negocios que necesitan presencia profesional.
+
+                    </p>
+
+                    <div class="solution-chips">
+                        <span class="solution-chip">Landing</span>
+                        <span class="solution-chip">SEO</span>
+                        <span class="solution-chip">Conversión</span>
+                    </div>
+
+                </div>
+
+
+
+                <!-- Feature 4: Wide Horizontal (Scalability) -->
+
+                <div class="bento-item bento-item-wide solution-connected glass rounded-[2rem]">
+
+                    <div class="bento-header">
+
+                        <div class="icon-matte bg-violet-500/10 text-violet-300">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+
+                            </svg>
+
+                        </div>
+
+                        <h4 class="text-2xl font-medium mb-4">Sistemas Conectados</h4>
+
+                    </div>
+
+                    <p class="text-gray-400 font-light leading-relaxed">
+
+                        Integramos plataformas, formularios, correos, hojas de cálculo y servicios para eliminar trabajo duplicado.
+
+                    </p>
+
+                    <div class="solution-chips">
+                        <span class="solution-chip">APIs</span>
+                        <span class="solution-chip">Integraciones</span>
+                        <span class="solution-chip">Datos</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- Selected Works -->
+    <span id="enfoque" class="nav-anchor" aria-hidden="true"></span>
+
+    <section id="work" class="py-32 px-6 bg-[#000108]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <h3 class="text-4xl md:text-5xl font-semibold">IA con propósito, no solo tecnología</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Project 1 -->
+                <div class="group editorial-card animate-fade-in-up">
+                    <div class="editorial-card-image-wrapper">
+                        <div class="work-frame overflow-hidden rounded-[var(--tonalia-radius-card)] h-48 md:h-56 bg-[#050816]">
+                            <img src="./assets/projects/project-office-1.jpg" alt="Project 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        </div>
+                        <div class="editorial-image-overlay"></div>
+                    </div>
+                    <div class="editorial-card-content">
+                        <h4 class="text-2xl font-medium mb-1">Integración de Sistemas</h4>
+                        <p class="metric font-medium  mb-3">Procesos conectados</p>
+                        <p class="text-gray-300 font-light">                    Integramos tus plataformas y aplicaciones, eliminando silos de información para procesos fluidos.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group editorial-card animate-fade-in-up [animation-delay:200ms]">
+                    <div class="editorial-card-image-wrapper">
+                        <div class="work-frame overflow-hidden rounded-[var(--tonalia-radius-card)] h-48 md:h-56 bg-[#050816]">
+                            <img src="./assets/projects/project-office-2.jpg" alt="Project 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        </div>
+                        <div class="editorial-image-overlay"></div>
+                    </div>
+                    <div class="editorial-card-content">
+                        <h4 class="text-2xl font-medium mb-1">Consultoría Tecnológica</h4>
+                        <p class="metric font-medium  mb-3">Transformación sostenible</p>
+                        <p class="text-gray-300 font-light">                    Asesoramos a empresas en su transformación digital con soluciones prácticas y sostenibles.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group editorial-card animate-fade-in-up [animation-delay:400ms]">
+                    <div class="editorial-card-image-wrapper">
+                        <div class="work-frame overflow-hidden rounded-[var(--tonalia-radius-card)] h-48 md:h-56 bg-[#050816]">
+                            <img src="./assets/projects/project-ai.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        </div>
+                        <div class="editorial-image-overlay"></div>
+                    </div>
+                    <div class="editorial-card-content">
+                        <h4 class="text-2xl font-medium mb-1">Análisis antes de implementar</h4>
+                        <p class="metric font-medium  mb-3">Impacto operativo real</p>
+                        <p class="text-gray-300 font-light">                    Analizamos a fondo tus procesos, identificando cuellos de botella para diseñar soluciones con impacto real, no solo tendencias.</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="group editorial-card animate-fade-in-up [animation-delay:600ms]">
+                    <div class="editorial-card-image-wrapper">
+                        <div class="work-frame overflow-hidden rounded-[var(--tonalia-radius-card)] h-48 md:h-56 bg-[#050816]">
+                            <img src="./assets/projects/project-tech.jpg" alt="Project 4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        </div>
+                        <div class="editorial-image-overlay"></div>
+                    </div>
+                    <div class="editorial-card-content">
+                        <h4 class="text-2xl font-medium mb-1">Estrategia, automatización e IA</h4>
+                        <p class="metric font-medium  mb-3">Problemas concretos</p>
+                        <p class="text-gray-300 font-light">                    Estrategia, Automatización e IA: Maximizamos tu productividad y eficiencia operativa a través de soluciones inteligentes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients / Social Proof -->
+    <span id="sectores" class="nav-anchor" aria-hidden="true"></span>
+
+    <section id="clients" class="py-20 px-6 bg-[#01020a] border-y border-cyan-300/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-40 grayscale">
+                <span class="text-xl md:text-2xl font-semibold tracking-normal">Psicólogos y terapeutas</span>
+                <span class="text-xl md:text-2xl font-semibold tracking-normal">Consultorios médicos</span>
+                <span class="text-xl md:text-2xl font-semibold tracking-normal">Despachos profesionales</span>
+                <span class="text-xl md:text-2xl font-semibold tracking-normal">Comercios y servicios locales</span>
+                <span class="text-xl md:text-2xl font-semibold tracking-normal">PyMEs y emprendedores</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology -->
+    <span id="mision" class="nav-anchor" aria-hidden="true"></span>
+
+    <section id="method" class="py-32 px-6 max-w-5xl mx-auto text-center">
+        <div class="grid md:grid-cols-4 gap-4">
+            <div class="space-y-4">
+                <div class="mission-number text-4xl font-light text-white/20"><span class="mission-number-accent mission-number-accent--cyan">1</span></div>
+                <h5 class="font-medium">Democratizar IA</h5>
+                <p class="text-sm text-gray-500">Acercamos inteligencia artificial, automatización y transformación digital a negocios reales.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="mission-number text-4xl font-light text-white/20"><span class="mission-number-accent mission-number-accent--magenta">2</span></div>
+                <h5 class="font-medium">Tecnología accesible</h5>
+                <p class="text-sm text-gray-500">Creemos que las herramientas más poderosas no deben reservarse a grandes corporaciones.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="mission-number text-4xl font-light text-white/20"><span class="mission-number-accent mission-number-accent--amber">3</span></div>
+                <h5 class="font-medium">Crecimiento práctico</h5>
+                <p class="text-sm text-gray-500">Trabajamos con profesionales independientes, pequeños negocios y empresas en crecimiento.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="mission-number text-4xl font-light text-white/20"><span class="mission-number-accent mission-number-accent--green">4</span></div>
+                <h5 class="font-medium">Soluciones útiles</h5>
+                <p class="text-sm text-gray-500">Diseñamos capacidades tecnológicas adaptadas a la realidad operativa de cada cliente.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-grid">
+                <div class="contact-form-card glass">
+                    <h2>Agenda una consulta</h2>
+                    <p>Hablemos de tu operación y de las posibilidades de inteligencia artificial, automatización e integración tecnológica.</p>
+
+                    <div class="contact-form space-y-4">
+                        <p>Escríbenos para contarnos sobre tu proyecto. Usaremos tu correo y el contenido del mensaje para responderte y dar seguimiento. Evita incluir datos sensibles.</p>
+
+                        <p>Consulta el <a class="underline" href="./aviso-de-privacidad.html">aviso de privacidad</a> antes de escribirnos.</p>
+
+                        <a href="mailto:hola@tonalia.lat" class="contact-submit tonalia-button tonalia-button-primary w-full">Escribir por correo</a>
+
+                    </div>
+                </div>
+
+                <aside class="contact-info-stack" aria-label="Información de contacto">
+                    <div class="contact-info-card">
+                        <h3>Email</h3>
+                        <a href="mailto:hola@tonalia.lat">hola@tonalia.lat</a>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <h3>Síguenos</h3>
+                        <div class="contact-social-grid" aria-label="Redes sociales de TonalIA">
+                            <a class="contact-social-icon contact-social-icon--instagram" href="https://www.instagram.com/tonalia.lat/" target="_blank" rel="noopener noreferrer" aria-label="TonalIA en Instagram">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M7.5 2.8h9c2.6 0 4.7 2.1 4.7 4.7v9c0 2.6-2.1 4.7-4.7 4.7h-9c-2.6 0-4.7-2.1-4.7-4.7v-9c0-2.6 2.1-4.7 4.7-4.7Zm0 2A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9Zm4.5 3.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2Zm0 2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2Zm4.35-2.7a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z" />
+                                </svg>
+                            </a>
+                            <a class="contact-social-icon contact-social-icon--facebook" href="https://www.facebook.com/tonalia.lat" target="_blank" rel="noopener noreferrer" aria-label="TonalIA en Facebook">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M14 8.5h2.4V5h-2.9C10.4 5 9 6.8 9 9.4V12H6.6v3.5H9V22h3.7v-6.5h3l.5-3.5h-3.5V9.8c0-.9.4-1.3 1.3-1.3Z" />
+                                </svg>
+                            </a>
+                            <a class="contact-social-icon contact-social-icon--x" href="https://x.com/tonalia_lat" target="_blank" rel="noopener noreferrer" aria-label="TonalIA en X">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M14.4 10.6 21.1 3h-3.2l-5 5.7L8.8 3H3l7 9.8L3.3 21h3.2l5-6.1 4.5 6.1h5.8l-7.4-10.4Zm-1.8 2.1-1.4-1.9L6.9 5.4h1.2l4 5.4 1.4 1.9 4.7 6.1H17l-4.4-6.1Z" />
+                                </svg>
+                            </a>
+                            <a class="contact-social-icon contact-social-icon--tiktok" href="https://www.tiktok.com/@tonalia.lat" target="_blank" rel="noopener noreferrer" aria-label="TonalIA en TikTok">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M15.2 3c.3 2.2 1.6 3.8 3.8 4v3.2a7.1 7.1 0 0 1-3.8-1.1v5.9c0 3.3-2.4 5.8-5.8 5.8A5.4 5.4 0 0 1 4 15.4c0-3.2 2.6-5.6 5.8-5.4.3 0 .6.1.9.1v3.3a3 3 0 0 0-1-.2 2.2 2.2 0 1 0 2.2 2.2V3h3.3Z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card contact-blog-card">
+                        <h3>Ecosistema integral</h3>
+                        <a href="./blog/" class="tonalia-button tonalia-button-secondary">Explorar blog</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+    <div id="footer-container"></div>
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="fixed inset-0 flex items-center justify-center z-50 p-4 hidden opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contact-modal-title">
+        <div class="glass p-8 rounded-[2rem] w-full max-w-lg relative -translate-y-4 opacity-0 transition-all duration-300">
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl leading-none" type="button" aria-label="Cerrar modal">&times;</button>
+            <h2 id="contact-modal-title" class="text-3xl font-bold text-center mb-6">Agenda una consulta</h2>
+            <p class="text-gray-400 text-center mb-8">Hablemos de tu operación y de las posibilidades de inteligencia artificial, automatización e integración tecnológica.</p>
+            
+            <div class="contact-form space-y-4">
+            
+                <p>Escríbenos para contarnos sobre tu proyecto. Usaremos tu correo y el contenido del mensaje para responderte y dar seguimiento. Evita incluir datos sensibles.</p>
+            
+                <p>Consulta el <a class="underline" href="./aviso-de-privacidad.html">aviso de privacidad</a> antes de escribirnos.</p>
+            
+                <a href="mailto:hola@tonalia.lat" class="contact-submit tonalia-button tonalia-button-primary w-full">Escribir por correo</a>
+            
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="./js/script.js?v=privacy-clean-20260724"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('./components/navbar.html?v=privacy-clean-20260724')
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById('navbar-container').innerHTML = resolveSiteComponentLinks(html);
+      initNavbarScrollState(); // Initialize scroll state after navbar is loaded
+      initMobileNavbarMenu();
+      initContactModal();
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('./components/footer.html?v=privacy-20260724')
+    .then(response => response.text())
+    .then(html => {
+      document.getElementById('footer-container').innerHTML = resolveSiteComponentLinks(html);
+    });
+});
+</script>
+</body>
+</html>

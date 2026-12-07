@@ -1,0 +1,39 @@
+:root {
+    --silver-white: #f5f7fb;
+    --tonalia-cyan: #22D3EE;
+    --tonalia-magenta: #FF00AA;
+    --tonalia-bg: #050816;
+    --tonalia-bg-deep: #030506;
+    --tonalia-text: rgba(232, 238, 250, 0.88);
+    --tonalia-text-muted: rgba(218, 232, 255, 0.72);
+    --tonalia-border: rgba(34, 211, 238, 0.16);
+    --tonalia-glow: 0 0 24px rgba(34, 211, 238, 0.12), 0 0 34px rgba(255, 0, 170, 0.08);
+    --tonalia-card-bg: rgba(8, 12, 32, 0.48);
+    --brand-gradient: linear-gradient(90deg, #00e5ff 0%, #ff3fd7 55%, #f5a623 100%);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+
+    --tonalia-surface: var(--tonalia-bg);
+    --tonalia-surface-2: var(--tonalia-card-bg);
+
+    --tonalia-radius-pill: var(--radius-pill);
+    --tonalia-radius-card: var(--radius-lg);
+    --tonalia-space-section: clamp(4rem, 8vw, 8rem);
+    --tonalia-space-container: clamp(1rem, 4vw, 1.5rem);
+
+    --midnight-black: var(--tonalia-bg);
+    --void-black: var(--tonalia-bg-deep);
+    --electric-cyan: var(--tonalia-cyan);
+    --neon-magenta: var(--tonalia-magenta);
+    --deep-violet: #7A3CFF;
+    --soft-gold: #FFD166;
+    --neon-amber: #FFC857;
+    --mist: var(--tonalia-text-muted);
+
+    --electric-cyan-rgb: 34, 211, 238;
+    --neon-magenta-rgb: 255, 0, 170;
+    --deep-violet-rgb: 122, 60, 255;
+    --neon-amber-rgb: 255, 200, 87;
+}

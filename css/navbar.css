@@ -1,0 +1,333 @@
+#navbar-container {
+  --tonalia-nav-height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #000;
+}
+
+#navbar-container .tonalia-navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--brand-gradient);
+  box-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleY(0.5);
+  transform-origin: bottom;
+  transition: opacity 180ms ease;
+  z-index: 1;
+}
+
+#navbar-container.is-scrolled .tonalia-navbar::after {
+  opacity: 0.68;
+}
+
+.tonalia-navbar {
+  min-height: 64px;
+  padding: 0 !important;
+  background: #000 !important;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.tonalia-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: min(100% - 48px, 1760px);
+  max-width: none;
+  min-height: 64px;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.tonalia-navbar-links {
+  align-items: center;
+  gap: 1.75rem;
+  margin-left: 2rem;
+  margin-right: auto;
+}
+
+.tonalia-navbar-links a {
+  margin-right: 0 !important;
+}
+
+.tonalia-navbar a:not(.tonalia-nav-cta):not(.nav-brand),
+.site-nav a:not(.tonalia-nav-cta):not(.nav-brand) {
+    color: rgba(226, 232, 240, 0.68);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-decoration: none;
+    text-shadow: none;
+    transition: color 0.18s ease;
+}
+
+.tonalia-navbar a:not(.tonalia-nav-cta):not(.nav-brand):hover,
+.site-nav a:not(.tonalia-nav-cta):not(.nav-brand):hover {
+    color: rgba(248, 250, 252, 0.95);
+    text-decoration: none;
+    text-shadow: none;
+}
+
+
+.tonalia-navbar .nav-brand,
+.site-nav .nav-brand {
+    font-family: 'Orbitron', 'Space Grotesk', 'Inter', sans-serif;
+    font-size: clamp(0.98rem, 1vw, 1.06rem);
+    font-weight: 700;
+    letter-spacing: 0.105em;
+    text-transform: uppercase;
+    color: rgba(248, 250, 252, 0.92);
+    text-decoration: none;
+    text-shadow: none;
+    transition: color 0.18s ease;
+}
+
+.tonalia-navbar .nav-brand:hover,
+.site-nav .nav-brand:hover {
+    color: rgba(255, 255, 255, 0.98);
+    text-decoration: none;
+    text-shadow: none;
+}
+
+.tonalia-navbar button {
+    border-radius: 999px;
+    color: rgba(226, 232, 240, 0.78) !important;
+    transition: color 0.18s ease, background 0.18s ease;
+}
+
+.tonalia-navbar button:hover {
+    color: rgba(248, 250, 252, 0.96) !important;
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.tonalia-navbar .mobile-menu {
+    background: rgba(3, 5, 6, 0.94) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+#navbar-container .tonalia-nav-cta {
+    opacity: 1 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    min-height: 2.125rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 8px;
+    color: #000 !important;
+    background: #fff !important;
+    background-image: none !important;
+    box-shadow: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+    text-decoration: none;
+    text-shadow: none;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+#navbar-container .tonalia-nav-cta:hover {
+    opacity: 1 !important;
+    color: #000 !important;
+    border-color: rgba(255, 255, 255, 1) !important;
+    background: #eaeaea !important;
+    background-image: none !important;
+    box-shadow: none;
+}
+
+@media (max-width: 767px) {
+    .tonalia-navbar,
+    .site-nav {
+        width: 100% !important;
+        top: 0 !important;
+    }
+
+    .tonalia-navbar-inner {
+        min-height: 3rem;
+        padding-inline: 1rem;
+        gap: 0.75rem;
+    }
+
+    .tonalia-navbar .nav-brand,
+    .site-nav .nav-brand {
+        font-size: 0.98rem;
+        letter-spacing: 0.12em;
+    }
+
+    #navbar-container .tonalia-nav-cta {
+        padding: 0.42rem 0.78rem !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  line-height: 1;
+}
+
+.nav-brand-logo {
+  display: block;
+  height: 28px !important;
+  width: auto !important;
+  max-height: 28px !important;
+  max-width: 154px !important;
+  object-fit: contain;
+}
+
+#navbar-container .tonalia-nav-vercel-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    min-height: 2.125rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 8px;
+    color: #000 !important;
+    background: #fff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+    text-decoration: none;
+    text-shadow: none !important;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+#navbar-container .tonalia-nav-vercel-cta:hover {
+    color: #000 !important;
+    border-color: rgba(255, 255, 255, 1) !important;
+    background: #eaeaea !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+@media (max-width: 767px) {
+    #navbar-container .tonalia-nav-vercel-cta {
+        padding: 0.42rem 0.78rem !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+}
+
+
+#navbar-container .mobile-nav-vercel-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.4rem;
+    min-height: 2.125rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 8px;
+    color: #000 !important;
+    background: #fff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    text-shadow: none !important;
+}
+
+#navbar-container .mobile-nav-vercel-cta:hover {
+    color: #000 !important;
+    border-color: rgba(255, 255, 255, 1) !important;
+    background: #eaeaea !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+@media (max-width: 768px) {
+    .tonalia-navbar-inner {
+        width: 100%;
+        max-width: none;
+        min-height: 64px;
+        padding-inline: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    #navbar-container .tonalia-nav-vercel-cta,
+    #navbar-container .tonalia-nav-cta {
+        display: none !important;
+    }
+
+    .tonalia-navbar button.md\:hidden {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        flex: 0 0 auto;
+    }
+
+    .tonalia-navbar .nav-brand,
+    .site-nav .nav-brand {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    #navbar-container {
+        position: relative;
+        top: auto;
+        z-index: 10;
+    }
+
+    .tonalia-navbar,
+    .site-nav {
+        position: relative !important;
+        top: auto !important;
+        z-index: 10;
+    }
+
+    #navbar-container .tonalia-navbar::after,
+    #navbar-container.is-scrolled .tonalia-navbar::after {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    #navbar-container .mobile-menu {
+        display: block;
+        background: #000 !important;
+        padding: 0.5rem 24px 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+        z-index: 11;
+    }
+
+    #navbar-container .mobile-menu[hidden] {
+        display: none !important;
+    }
+
+    #navbar-container .mobile-menu a {
+        display: block;
+        padding: 0.75rem 0;
+        color: rgba(248, 250, 252, 0.9) !important;
+        text-decoration: none;
+    }
+}

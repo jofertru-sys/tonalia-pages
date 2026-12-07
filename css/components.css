@@ -1,0 +1,753 @@
+.tonalia-button-secondary {
+  color: rgba(230, 236, 246, .92);
+  border: 1px solid rgba(34, 211, 238, .35);
+  background:
+    linear-gradient(rgba(3, 5, 6, .86), rgba(3, 5, 6, .86)) padding-box,
+    linear-gradient(90deg, rgba(34, 211, 238, .55), rgba(168, 85, 247, .28)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    0 0 18px rgba(34, 211, 238, .08);
+}
+
+.tonalia-button-secondary:hover {
+  transform: translateY(-1px);
+  border-color: transparent;
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+
+.tonalia-card {
+    position: relative;
+    background: var(--tonalia-surface);
+    border: 1px solid var(--tonalia-border);
+    border-radius: var(--tonalia-radius-card);
+
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tonalia-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--tonalia-cyan);
+    box-shadow: var(--tonalia-glow);
+}
+
+
+.tonalia-chip,
+.solution-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: var(--tonalia-radius-pill);
+    color: var(--tonalia-text-muted);
+    background: var(--tonalia-surface-2);
+    border: 1px solid var(--tonalia-border);
+    box-shadow: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.tonalia-chip:hover,
+.solution-chip:hover {
+    color: var(--tonalia-cyan);
+    background: var(--tonalia-surface);
+    border-color: var(--tonalia-cyan);
+    box-shadow: var(--tonalia-glow);
+    transform: none;
+}
+
+
+.tonalia-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .85rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.tonalia-button-primary {
+  color: rgba(245, 248, 255, .96);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#030506, #030506) padding-box,
+    linear-gradient(90deg, #22d3ee, #a855f7, #f59e0b) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    0 0 18px rgba(34, 211, 238, .18);
+}
+
+.tonalia-button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 24px rgba(34, 211, 238, .26),
+    0 0 42px rgba(168, 85, 247, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+
+.tonalia-section-title {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 600;
+    color: rgba(245, 248, 252, 0.92);
+    letter-spacing: 0;
+}
+
+.whatsapp-float {
+  --widget-glow: #25d366;
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: 0;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  background: rgba(0, 0, 0, .22);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.floating-widgets {
+  position: fixed;
+  right: max(1.5rem, env(safe-area-inset-right));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  z-index: 65;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .75rem;
+}
+
+.tona-widget {
+  position: relative;
+  z-index: 2;
+  font-family: 'Inter', sans-serif;
+}
+
+.tona-float {
+  --widget-glow: linear-gradient(135deg, #00d9ff, #d946ef 55%, #ffb000);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: 0;
+  color: #fff;
+  cursor: pointer;
+  background: rgba(0, 0, 0, .22);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.tona-float::before,
+.whatsapp-float::before {
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  background: var(--widget-glow);
+  border-radius: inherit;
+  opacity: .38;
+  filter: blur(12px);
+  transform: scale(1.08);
+  transition: opacity .18s ease, filter .18s ease, transform .18s ease;
+}
+
+.tona-float::after,
+.whatsapp-float::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  background: rgba(0, 0, 0, .82);
+  border-radius: inherit;
+}
+
+.tona-float svg,
+.whatsapp-float svg {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+}
+
+.tona-float svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.whatsapp-float svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.tona-float:hover,
+.tona-float:focus-visible,
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  background: rgba(0, 0, 0, .22);
+  border-color: rgba(255, 255, 255, .38);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.tona-float:hover::before,
+.tona-float:focus-visible::before,
+.whatsapp-float:hover::before,
+.whatsapp-float:focus-visible::before {
+  opacity: .55;
+  filter: blur(14px);
+  transform: scale(1.12);
+}
+
+.tona-widget.is-open .tona-float {
+  background: rgba(0, 0, 0, .22);
+  border-color: rgba(255, 255, 255, .32);
+}
+
+.tona-chat-close:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, .72);
+  outline-offset: 2px;
+}
+
+.tona-float:focus-visible,
+.whatsapp-float:focus-visible,
+.tona-chat-form textarea:focus-visible,
+.tona-chat-form button:focus-visible {
+  outline: none;
+}
+
+.tona-chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100vw - 2rem));
+  height: min(36rem, calc(100dvh - 8rem));
+  overflow: hidden;
+  color: #ededed;
+  background: rgba(10, 10, 10, .96);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: .875rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .02);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  transform: translateY(12px) scale(.98);
+  transform-origin: bottom right;
+  transition: opacity .2s ease, transform .25s cubic-bezier(.16, 1, .3, 1);
+}
+
+.tona-chat-panel[hidden] { display: none; }
+
+.tona-chat-panel.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.tona-chat-header {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 4.15rem;
+  padding: .7rem .85rem;
+  background: rgba(10, 10, 10, .96);
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.tona-chat-avatar {
+  display: grid;
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .92rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(145deg, #1b1b1b, #111);
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 0 rgba(34, 211, 238, .14);
+}
+
+.tona-chat-header h2 {
+  margin: 0 0 .16rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.tona-chat-header p {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin: 0;
+  color: #8f8f8f;
+  font-size: .72rem;
+}
+
+.tona-status-dot {
+  width: .42rem;
+  height: .42rem;
+  background: #34d399;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.tona-chat-close {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: auto;
+  color: #8f8f8f;
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: .65rem;
+}
+
+.tona-chat-close:hover { color: #ededed; background: rgba(255, 255, 255, .06); }
+
+.tona-chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .7rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(255, 255, 255, .2) transparent;
+}
+
+.tona-message { display: flex; width: 100%; }
+.tona-message--user { justify-content: flex-end; }
+
+.tona-message-bubble {
+  max-width: 84%;
+  padding: .7rem .85rem;
+  color: #ededed;
+  font-size: .86rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: #171717;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: .625rem;
+}
+
+.tona-message--user .tona-message-bubble {
+  color: #0a0a0a;
+  background: #ededed;
+  border-color: rgba(255, 255, 255, .15);
+  border-radius: .625rem;
+}
+
+.tona-message--typing .tona-message-bubble { display: flex; gap: .3rem; padding: .85rem 1rem; }
+.tona-message--typing i {
+  width: .38rem;
+  height: .38rem;
+  background: #8f8f8f;
+  border-radius: 50%;
+  animation: tonaTyping 1.1s infinite ease-in-out;
+}
+.tona-message--typing i:nth-child(2) { animation-delay: .14s; }
+.tona-message--typing i:nth-child(3) { animation-delay: .28s; }
+
+@keyframes tonaTyping {
+  0%, 60%, 100% { opacity: .35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.tona-chat-error {
+  margin: 0 .85rem .5rem;
+  padding: .55rem .7rem;
+  color: #fecaca;
+  font-size: .75rem;
+  background: rgba(127, 29, 29, .24);
+  border: 1px solid rgba(248, 113, 113, .2);
+  border-radius: .65rem;
+}
+
+.tona-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: .5rem;
+  margin: 0 .8rem;
+  padding: .45rem;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: .625rem;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.tona-chat-form:focus-within {
+  border-color: rgba(255, 255, 255, .35);
+  box-shadow: 0 0 0 3px rgba(0, 217, 255, .05);
+}
+
+.tona-chat-form textarea {
+  flex: 1;
+  max-height: 6rem;
+  padding: .42rem .35rem;
+  overflow-y: auto;
+  color: #ededed;
+  font: inherit;
+  font-size: .85rem;
+  line-height: 1.35;
+  resize: none;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.tona-chat-form textarea::placeholder { color: #8a8a8a; }
+
+.tona-chat-form button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  place-items: center;
+  color: #0a0a0a;
+  cursor: pointer;
+  background: #ededed;
+  border: 1px solid #ededed;
+  border-radius: .5rem;
+  box-shadow:
+    0 0 5px rgba(0, 220, 255, .14),
+    0 0 8px rgba(220, 40, 255, .09),
+    0 0 12px rgba(255, 170, 0, .06);
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.tona-chat-form button::before {
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  content: '';
+  background: linear-gradient(135deg, #00d9ff, #d946ef, #ffb000);
+  border-radius: .625rem;
+  opacity: .18;
+  filter: blur(5px);
+  transform: scale(1);
+  transition: opacity .18s ease, filter .18s ease, transform .18s ease;
+}
+
+.tona-chat-form button::after {
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  content: '';
+  background: #ededed;
+  border-radius: .42rem;
+  transition: background-color .18s ease;
+}
+
+.tona-chat-form button:hover:not(:disabled),
+.tona-chat-form button:focus-visible {
+  background: #fff;
+  border-color: #fff;
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 7px rgba(0, 220, 255, .22),
+    0 0 12px rgba(220, 40, 255, .14),
+    0 0 16px rgba(255, 170, 0, .09);
+}
+
+.tona-chat-form button:hover:not(:disabled)::before,
+.tona-chat-form button:focus-visible::before {
+  opacity: .34;
+  filter: blur(7px);
+  transform: scale(1.03);
+}
+
+.tona-chat-form button:hover:not(:disabled)::after,
+.tona-chat-form button:focus-visible::after {
+  background: #fff;
+}
+
+.tona-chat-form button:disabled { cursor: wait; opacity: .55; }
+.tona-chat-form button svg { position: relative; z-index: 1; width: 1.15rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+
+.tona-chat-disclaimer {
+  margin: .45rem 0 .65rem;
+  color: #8a8a8a;
+  font-size: .62rem;
+  text-align: center;
+}
+
+.whatsapp-float span {
+    display: none;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 640px) {
+    .floating-widgets {
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: max(1rem, calc(env(safe-area-inset-bottom) + 1rem));
+        gap: .625rem;
+    }
+
+    .tona-chat-panel {
+        position: fixed;
+        right: .75rem;
+        bottom: max(5rem, calc(env(safe-area-inset-bottom) + 5rem));
+        width: calc(100vw - 1.5rem);
+        height: min(38rem, calc(100dvh - 6.25rem - env(safe-area-inset-bottom)));
+        border-radius: .875rem;
+    }
+
+    .whatsapp-float span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tona-float,
+    .whatsapp-float,
+    .tona-chat-panel,
+    .tona-chat-form,
+    .tona-chat-form button {
+        transition: none;
+    }
+
+    .tona-float::before,
+    .whatsapp-float::before,
+    .tona-float::after,
+    .whatsapp-float::after,
+    .tona-chat-form button::after,
+    .tona-chat-form button::before {
+        transition: none;
+    }
+
+    .tona-message--typing i {
+        animation: none;
+        opacity: .65;
+    }
+}
+
+#contact-modal {
+    z-index: 70;
+    padding: clamp(1rem, 4vw, 2rem);
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.07), transparent 24rem),
+        rgba(0, 2, 8, 0.82);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(115%);
+}
+
+#contact-modal > .glass {
+    width: min(100%, 34rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    padding: clamp(1.75rem, 5vw, 3rem);
+    border: 1px solid transparent;
+    border-radius: 1.5rem !important;
+    background:
+        linear-gradient(145deg, rgba(7, 11, 22, 0.98), rgba(2, 5, 13, 0.98)) padding-box,
+        linear-gradient(135deg, rgba(34, 211, 238, 0.34), rgba(168, 85, 247, 0.2), rgba(255, 255, 255, 0.08)) border-box !important;
+    box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.72),
+        0 0 36px rgba(34, 211, 238, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+#contact-modal h2 {
+    margin-bottom: 0.85rem;
+    padding-inline: 2rem;
+    color: rgba(248, 250, 255, 0.98);
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: clamp(1.75rem, 5vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+}
+
+#contact-modal h2 + p {
+    max-width: 27rem;
+    margin: 0 auto 2rem;
+    color: rgba(197, 207, 225, 0.72) !important;
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+#close-modal {
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    color: rgba(211, 220, 235, 0.62);
+    font-size: 1.35rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.7rem;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+#close-modal:hover,
+#close-modal:focus-visible {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(34, 211, 238, 0.25);
+    outline: none;
+}
+
+#contact-modal .contact-form {
+    display: grid;
+    gap: 0.9rem;
+}
+
+#contact-modal .contact-form > div {
+    margin: 0;
+}
+
+#contact-modal .contact-form input,
+#contact-modal .contact-form textarea {
+    width: 100%;
+    border-color: rgba(157, 180, 216, 0.14);
+    background: rgba(5, 9, 18, 0.86);
+    color: rgba(244, 247, 252, 0.96);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+#contact-modal .contact-form input {
+    min-height: 3.25rem;
+}
+
+#contact-modal .contact-form input::placeholder,
+#contact-modal .contact-form textarea::placeholder {
+    color: rgba(158, 173, 199, 0.48);
+}
+
+#contact-modal .contact-form input:focus,
+#contact-modal .contact-form textarea:focus {
+    border-color: rgba(34, 211, 238, 0.48);
+    background: rgba(4, 8, 17, 0.98);
+    box-shadow:
+        0 0 0 3px rgba(34, 211, 238, 0.07),
+        0 0 22px rgba(34, 211, 238, 0.06);
+}
+
+#contact-modal .contact-form .tonalia-button-primary {
+    min-height: 3.25rem;
+    margin-top: 0.35rem;
+    border-radius: 0.85rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+#contact-modal .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 640px) {
+    #contact-modal {
+        align-items: center;
+        padding: 0.75rem;
+    }
+
+    #contact-modal > .glass {
+        max-height: calc(100dvh - 1.5rem);
+        padding: 2.75rem 1.25rem 1.5rem;
+        border-radius: 1.25rem !important;
+    }
+
+    #contact-modal h2 {
+        padding-inline: 1rem;
+    }
+
+    #contact-modal h2 + p {
+        margin-bottom: 1.5rem;
+    }
+}
+.privacy-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: rgba(218, 226, 240, 0.72);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.privacy-consent input {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  margin-top: 0.14rem;
+  accent-color: #23d9ff;
+}
+
+.privacy-consent a {
+  color: #72e8ff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
