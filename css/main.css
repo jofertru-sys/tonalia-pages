@@ -1707,7 +1707,8 @@ body {
 /* Compact sector strip, independent of the AI ecosystem strip. */
 .sectors-panel {
     border-block: 1px solid transparent;
-    padding: clamp(1.4rem, 3vw, 2.4rem) 1rem;
+    padding: clamp(1.4rem, 3vw, 2.4rem) 0;
+    container-type: inline-size;
 }
 
 .sectors-inner {
@@ -1715,7 +1716,7 @@ body {
     grid-template-columns: 1fr auto auto;
     align-items: end;
     gap: .55rem;
-    max-width: 70rem;
+    width: min(70rem, calc(100% - 2rem));
     margin-inline: auto;
 }
 
@@ -1729,13 +1730,19 @@ body {
 
 .sectors-pause-input { align-self: center; accent-color: #3fffa3; }
 .sectors-pause-label { align-self: center; color: #dbe4f3; font-size: .78rem; cursor: pointer; }
-.sectors-window { grid-column: 1 / -1; overflow: hidden; padding-block: .45rem; }
+.sectors-window {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    padding-block: .45rem;
+    margin-inline: calc((100% - 100cqw) / 2);
+}
 .sectors-track { display: flex; width: max-content; animation: sectorsDrift 45s linear infinite; }
 .sectors-group {
     display: flex;
     flex: 0 0 auto;
     gap: .55rem;
-    min-width: 70rem;
+    min-width: 100cqw;
+    justify-content: space-around;
     margin: 0;
     padding: 0 .55rem 0 0;
     list-style: none;
@@ -1773,7 +1780,8 @@ body {
 @keyframes sectorsDrift { to { transform: translateX(-50%); } }
 
 .sectors-pause-input:checked ~ .sectors-window .sectors-track { animation: none; width: 100%; }
-.sectors-pause-input:checked ~ .sectors-window .sectors-group { min-width: 0; flex-wrap: wrap; padding: 0; }
+.sectors-pause-input:checked ~ .sectors-window { margin-inline: 0; }
+.sectors-pause-input:checked ~ .sectors-window .sectors-group { min-width: 0; flex-wrap: wrap; justify-content: flex-start; padding: 0; }
 .sectors-pause-input:checked ~ .sectors-window .sectors-group--repeat { display: none; }
 @media (max-width: 40rem) {
     .sectors-inner { grid-template-columns: auto 1fr; }
@@ -1785,7 +1793,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .sectors-pause-input, .sectors-pause-label, .sectors-group--repeat { display: none; }
     .sectors-track { animation: none; width: 100%; }
-    .sectors-group { min-width: 0; flex-wrap: wrap; padding: 0; }
+    .sectors-window { margin-inline: 0; }
+    .sectors-group { min-width: 0; flex-wrap: wrap; justify-content: flex-start; padding: 0; }
     .sectors-chip { transition: none; }
     .sectors-chip:hover { transform: none; }
 }
