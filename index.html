@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="./css/components.css?v=privacy-clean-20260724">
     <link rel="stylesheet" href="./css/navbar.css?v=navbar-layout-20260630">
     <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
-    <link rel="stylesheet" href="./css/main.css?v=hero-waves-organic-sphere-v2-20260701">
+    <link rel="stylesheet" href="./css/main.css?v=sectors-motion-20261208">
 </head>
 <body class="antialiased">
 
@@ -352,14 +352,31 @@
     <!-- Clients / Social Proof -->
     <span id="sectores" class="nav-anchor" aria-hidden="true"></span>
 
-    <section id="clients" class="py-20 px-6 bg-[#01020a] border-y border-cyan-300/10">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-40 grayscale">
-                <span class="text-xl md:text-2xl font-semibold tracking-normal">Bienestar holístico y espiritualidad</span>
-                <span class="text-xl md:text-2xl font-semibold tracking-normal">Cursos en línea y talleres</span>
-                <span class="text-xl md:text-2xl font-semibold tracking-normal">Creadores de video y divulgadores</span>
-                <span class="text-xl md:text-2xl font-semibold tracking-normal">Investigación independiente</span>
-                <span class="text-xl md:text-2xl font-semibold tracking-normal">Archivos y proyectos culturales</span>
+    <section id="clients" class="sectors-panel" aria-labelledby="sectors-title">
+        <div class="sectors-inner">
+            <div class="sectors-heading">
+                <h2 id="sectors-title" class="ai-ecosystem-kicker">Sectores</h2>
+                <p class="sectors-lede">Proyectos donde aplicamos la IA</p>
+            </div>
+            <input class="sectors-pause-input" type="checkbox" id="sectors-pause">
+            <label class="sectors-pause-label" for="sectors-pause">Pausar movimiento</label>
+            <div class="sectors-window">
+                <div class="sectors-track">
+                    <ul class="sectors-group" role="list">
+                        <li class="sectors-chip sectors-chip--green">Bienestar holístico y espiritualidad</li>
+                        <li class="sectors-chip sectors-chip--cyan">Cursos en línea y talleres</li>
+                        <li class="sectors-chip sectors-chip--pink">Creadores de video y divulgadores</li>
+                        <li class="sectors-chip sectors-chip--amber">Investigación independiente</li>
+                        <li class="sectors-chip sectors-chip--cyan">Archivos y proyectos culturales</li>
+                    </ul>
+                    <ul class="sectors-group sectors-group--repeat" aria-hidden="true">
+                        <li class="sectors-chip sectors-chip--green">Bienestar holístico y espiritualidad</li>
+                        <li class="sectors-chip sectors-chip--cyan">Cursos en línea y talleres</li>
+                        <li class="sectors-chip sectors-chip--pink">Creadores de video y divulgadores</li>
+                        <li class="sectors-chip sectors-chip--amber">Investigación independiente</li>
+                        <li class="sectors-chip sectors-chip--cyan">Archivos y proyectos culturales</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
