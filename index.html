@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="./css/components.css?v=privacy-clean-20260724">
     <link rel="stylesheet" href="./css/navbar.css?v=navbar-layout-20260630">
     <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
-    <link rel="stylesheet" href="./css/main.css?v=sectors-full-width-20261208">
+    <link rel="stylesheet" href="./css/main.css?v=nahualia-project-1">
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=tonalia-1">
 </head>
 <body class="antialiased">
@@ -378,6 +378,14 @@
                     </ul>
                 </div>
             </div>
+            <aside class="sector-project" aria-labelledby="sector-project-name">
+                <div>
+                    <p class="sector-project-label">Un proyecto de TonalIA</p>
+                    <h3 id="sector-project-name">NahualIA</h3>
+                    <p>Un espacio de exploración simbólica y bienestar, con un blog propio y una mesa gratuita de Tarot de Marsella.</p>
+                </div>
+                <a href="https://nahualia.lat/">Conoce NahualIA <span aria-hidden="true">↗</span></a>
+            </aside>
         </div>
     </section>
 
@@ -505,7 +513,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  fetch('./components/footer.html?v=privacy-20260724')
+  fetch('./components/footer.html?v=nahualia-project-1')
     .then(response => response.text())
     .then(html => {
       document.getElementById('footer-container').innerHTML = resolveSiteComponentLinks(html);
