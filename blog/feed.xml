@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Blog TonalIA</title>
+    <link>https://tonalia.lat/blog/</link>
+    <description>Insights, automatización, inteligencia artificial y tecnología aplicada a negocios reales.</description>
+    <language>es-MX</language>
+    <atom:link href="https://tonalia.lat/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>De tu idea a un video editable con TonalIA - Blog TonalIA</title>
+      <link>https://tonalia.lat/blog/video-editable-con-ia/</link>
+      <description>Tú nos das la idea. En TonalIA creamos agentes de IA que se encargan de la producción y edición de tu video de principio a fin.</description>
+      <guid isPermaLink="true">https://tonalia.lat/blog/video-editable-con-ia/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>IA eficiente para PyMEs en Latam: ejemplos que si bajan trabajo - Blog TonalIA</title>
+      <link>https://tonalia.lat/blog/ia-eficiente-pymes-latam/</link>
+      <description>Ejemplos practicos de automatizacion con IA para pequeñas empresas latinoamericanas, pensados para ahorrar tiempo, ordenar procesos y vender mejor sin prometer magia.</description>
+      <guid isPermaLink="true">https://tonalia.lat/blog/ia-eficiente-pymes-latam/</guid>
+      <pubDate>Fri, 26 Jun 2026 00:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
