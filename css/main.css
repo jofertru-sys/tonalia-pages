@@ -1806,3 +1806,8 @@ body {
 #clients .sector-project h3{margin:.18rem 0 .24rem;color:#f4fff9;font-size:clamp(1.35rem,2.4vw,1.78rem);font-weight:750;line-height:1.13}
 #clients .sector-project a{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;color:#80fbc4;font-weight:700;text-decoration:underline;text-underline-offset:.23em;white-space:nowrap}
 #clients .sector-project a:focus-visible{outline:2px solid #80fbc4;outline-offset:4px;border-radius:.18rem}
+
+#clients .sector-project--recipes{border-color:#ffb23f60;background:linear-gradient(112deg,#2c211b,#1c1116)}
+#clients .sector-project--recipes .sector-project-label{color:#ffe0a2}
+#clients .sector-project--recipes a{color:#ffd18a}
+#clients .sector-project--recipes a:focus-visible{outline-color:#ffd18a}
