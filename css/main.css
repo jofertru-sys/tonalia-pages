@@ -1811,3 +1811,60 @@ body {
 #clients .sector-project--recipes .sector-project-label{color:#ffe0a2}
 #clients .sector-project--recipes a{color:#ffd18a}
 #clients .sector-project--recipes a:focus-visible{outline-color:#ffd18a}
+
+/* Give the hero artwork its own space so narrow and rotated screens cannot crop it. */
+@media (max-width: 980px), (max-width: 1250px) and (orientation: landscape) {
+    .hero.hero-minimal {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        align-items: center;
+        row-gap: clamp(1.35rem, 4vw, 2.75rem);
+        min-height: auto;
+        padding: clamp(5.5rem, 11vh, 7.5rem) clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vh, 5rem) !important;
+    }
+
+    .hero.hero-minimal::after {
+        display: none;
+    }
+
+    .hero.hero-minimal > .hero-sphere {
+        position: static;
+        display: block;
+        width: min(52vw, 19rem, 100%);
+        height: auto;
+        max-width: 100%;
+        opacity: 0.9;
+        transform: none;
+    }
+
+    .hero.hero-minimal > .hero-minimal-grid {
+        grid-template-columns: minmax(0, 1fr);
+        width: min(100%, 47.5rem) !important;
+        max-width: 100% !important;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+@media (min-width: 760px) and (max-width: 1250px) and (orientation: landscape) {
+    .hero.hero-minimal {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        column-gap: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .hero.hero-minimal > .hero-sphere {
+        grid-column: 2;
+        grid-row: 1;
+        width: min(100%, 22rem);
+    }
+
+    .hero.hero-minimal > .hero-minimal-grid {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .hero.hero-minimal .hero-title {
+        font-size: clamp(2.7rem, 6vw, 5rem) !important;
+    }
+}
