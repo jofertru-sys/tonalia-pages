@@ -378,22 +378,25 @@
                     </ul>
                 </div>
             </div>
-            <aside class="sector-project" aria-labelledby="sector-project-name">
-                <div>
-                    <p class="sector-project-label">Un proyecto de TonalIA</p>
-                    <h3 id="sector-project-name">NahualIA</h3>
-                    <p>Un espacio de exploración simbólica y bienestar, con un blog propio y una mesa gratuita de Tarot de Marsella.</p>
-                </div>
-                <a href="https://nahualia.lat/">Conoce NahualIA <span aria-hidden="true">↗</span></a>
-            </aside>
-            <aside class="sector-project sector-project--recipes" aria-labelledby="sector-recipes-name">
-                <div>
-                    <p class="sector-project-label">Recetario en preparación</p>
-                    <h3 id="sector-recipes-name">Ya te la sabes</h3>
-                    <p>Un proyecto de TonalIA: platillos del mundo con sazón mexicana, ingredientes comunes y alternativas cuando los precios cambian.</p>
-                </div>
-                <a href="https://yatelasabes.lat/">Conoce Ya te la sabes <span aria-hidden="true">↗</span></a>
-            </aside>
+            <div id="proyectos" style="scroll-margin-top: 6rem;" role="group" aria-labelledby="proyectos-titulo">
+                <h3 id="proyectos-titulo" class="text-2xl md:text-3xl font-semibold text-white mt-8">Proyectos de TonalIA</h3>
+                <aside class="sector-project" aria-labelledby="sector-project-name">
+                    <div>
+                        <p class="sector-project-label">Un proyecto de TonalIA</p>
+                        <h4 id="sector-project-name">NahualIA</h4>
+                        <p>Un espacio de exploración simbólica y bienestar, con un blog propio y una mesa gratuita de Tarot de Marsella.</p>
+                    </div>
+                    <a href="https://nahualia.lat/">Conoce NahualIA <span aria-hidden="true">↗</span></a>
+                </aside>
+                <aside class="sector-project sector-project--recipes" aria-labelledby="sector-recipes-name">
+                    <div>
+                        <p class="sector-project-label">Recetario en preparación</p>
+                        <h4 id="sector-recipes-name">¡YA TE LA SABES!</h4>
+                        <p>Un proyecto de TonalIA: platillos del mundo con sazón mexicana, ingredientes comunes y alternativas cuando los precios cambian.</p>
+                    </div>
+                    <a href="https://yatelasabes.lat/">Conoce ¡YA TE LA SABES! <span aria-hidden="true">↗</span></a>
+                </aside>
+            </div>
         </div>
     </section>
 
@@ -521,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  fetch('./components/footer.html?v=nahualia-project-1')
+  fetch('./components/footer.html?v=proyectos-1')
     .then(response => response.text())
     .then(html => {
       document.getElementById('footer-container').innerHTML = resolveSiteComponentLinks(html);
