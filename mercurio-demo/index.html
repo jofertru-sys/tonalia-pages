@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050816">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo de Mercurio, la guía de compras de TonalIA. Comparación interactiva con datos simulados, sin registro.">
+<title>Mercurio · Guía de compras de TonalIA</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 92% 0,#27163f 0,transparent 42%),radial-gradient(ellipse at 0 22%,#0a3142 0,transparent 42%),var(--tonalia-bg,#050816);color:#edf4ff;font:1rem/1.55 system-ui,sans-serif}
+.wrap{width:min(1050px,100% - 2.5rem);margin-inline:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.45rem 0;border-bottom:1px solid #2c3e59}.brand{font-weight:850;letter-spacing:.16em;text-decoration:none;color:#f5f7fb}.brand::before{content:"";display:inline-block;width:.65rem;height:.65rem;background:#22d3ee;border-radius:50%;margin-right:.7rem;box-shadow:0 0 18px #22d3ee}.tag{color:#c9d6ed;font-size:.82rem}.hero{padding:clamp(2.2rem,8vw,5.5rem) 0 2rem}.eyebrow{color:#9aedea;font-size:.77rem;letter-spacing:.17em;text-transform:uppercase;font-weight:750;margin:0 0 .7rem}h1{font-size:clamp(3.2rem,12vw,7rem);letter-spacing:-.07em;line-height:.94;margin:0 0 1.15rem;color:#f5f7fb}.lead{margin:0;max-width:54ch;color:#d1ddf3;font-size:clamp(1.06rem,2.5vw,1.4rem)}.notice{margin:1.5rem 0 0;display:inline-flex;gap:.65rem;align-items:center;border:1px solid #8c5469;border-radius:99px;background:#2a1831;padding:.42rem .8rem;color:#ffe2ef;font-size:.85rem}.notice::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#ff89bd}.simulator{border:1px solid #334e6a;border-radius:26px;background:#0b1427;padding:clamp(1rem,4vw,2rem);margin-bottom:2.1rem;box-shadow:0 14px 55px #02050d66}.simulator h2{margin:0 0 .32rem;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2}.helper,.meta{color:#bfcde4;font-size:.94rem}.helper{margin:0 0 1.2rem}
+fieldset{border:0;padding:0;margin:0;min-inline-size:0}legend{margin:0 0 .5rem;font-weight:700}.choice{position:absolute;width:1px;height:1px;opacity:0}.pill{display:inline-block;border:1px solid #435674;border-radius:999px;padding:.48rem .92rem;margin:0 .36rem .55rem 0;cursor:pointer;background:#111e35;color:#e4edff}.choice:checked + .pill{border-color:#56e2f3;background:#113544;color:#d3ffff}.choice:focus-visible + .pill,a:focus-visible,summary:focus-visible{outline:2px solid #ffb5e2;outline-offset:4px}.panels{margin-top:.75rem}.panel{display:none}#equipos:checked ~ .panels #panel-equipos,#respaldo:checked ~ .panels #panel-respaldo{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.8rem}.card{background:#101e34;border:1px solid #334867;border-radius:16px;padding:1rem;min-width:0}.card.best{border-color:#48afbf;background:#102d3c}.card h3{line-height:1.2;margin:.45rem 0;font-size:1.12rem}.badge{display:inline-block;font-size:.75rem;font-weight:750;color:#baf9f4;background:#164054;border-radius:30px;padding:.15rem .55rem}.badge.warn{color:#ffe0b5;background:#43302b}.price{display:block;color:#fff;font-size:1.12rem;font-weight:700;margin:.6rem 0 .1rem}.meta{margin:0;overflow-wrap:anywhere}.card details{border-top:1px solid #486078;margin-top:.85rem;padding-top:.65rem}.card summary{cursor:pointer;color:#a4eff7}.card details p{margin:.4rem 0 0;color:#c9d6ea;font-size:.9rem}.why{border-left:3px solid #39d4e4;margin:1.15rem 0 0;padding:0 .75rem;color:#dbe9f9;font-size:.94rem}.foot{padding:.9rem 0 2.1rem;color:#b3c2da;font-size:.87rem}.foot a{color:#9eeefe}
+@media(max-width:420px){.wrap{width:min(1050px,100% - 1.4rem)}.bar{padding:1rem 0}.tag{font-size:.74rem}.simulator{border-radius:18px}}
+</style>
+</head>
+<body>
+<header class="wrap bar"><a class="brand" href="../">TONALÍA</a><span class="tag">Prototipo de solo lectura</span></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="titulo">
+<p class="eyebrow">Investigación de compras</p>
+<h1 id="titulo">Mercurio</h1>
+<p class="lead">Compara lo que cuesta, quién lo vende y qué respaldo ofrece antes de comprar.</p>
+<p class="notice">Datos ficticios. No son ofertas ni precios vigentes.</p>
+</section>
+<section class="simulator" aria-labelledby="prueba">
+<h2 id="prueba">Prueba el comparador</h2>
+<p class="helper">Cambia de categoría y abre la evidencia de cada ejemplo. El precio anunciado y el costo entregado se muestran por separado.</p>
+<fieldset><legend>Categoría</legend>
+<input class="choice" id="equipos" type="radio" name="categoria" aria-controls="panel-equipos" checked><label class="pill" for="equipos">Equipo reacondicionado</label>
+<input class="choice" id="respaldo" type="radio" name="categoria" aria-controls="panel-respaldo"><label class="pill" for="respaldo">Almacenamiento</label>
+<div class="panels">
+<section class="panel" id="panel-equipos" aria-label="Ofertas ficticias de equipo">
+<div class="grid">
+<article class="card best"><span class="badge">Mejor documentada</span><h3>Estación Delta · 16 GB / 512 GB</h3><span class="price">$6,120 MXN entregado</span><p class="meta">Equipo $5,990 + envío $130. IVA simulado incluido.</p><details><summary>Ver evidencia del ejemplo</summary><p>ID ficticio MRC-EQ-01. Vendedor simulado: Taller Delta. Historial visible, devolución de 30 días y garantía escrita de 12 meses. Fuente de ejemplo: ficha directa.</p></details></article>
+<article class="card"><span class="badge warn">Falta verificar</span><h3>Estación Vega · 16 GB / 512 GB</h3><span class="price">$5,470 MXN publicados</span><p class="meta">Total entregado: no comprobado.</p><details><summary>Ver qué falta</summary><p>ID ficticio MRC-EQ-02. No se documentan envío, ventas del vendedor ni devolución. Fuente de ejemplo: ficha sin costo de entrega.</p></details></article>
+</div><p class="why"><strong>Por qué no gana la más barata:</strong> todavía no sabemos cuánto llega a costar ni si se puede devolver.</p>
+</section>
+<section class="panel" id="panel-respaldo" aria-label="Ofertas ficticias de almacenamiento">
+<div class="grid">
+<article class="card best"><span class="badge">Mejor documentada</span><h3>Disco externo Brisa · 4 TB</h3><span class="price">$2,279 MXN entregado</span><p class="meta">Disco $2,199 + envío $80. IVA simulado incluido.</p><details><summary>Ver evidencia del ejemplo</summary><p>ID ficticio MRC-AL-01. Vendedor simulado: Brisa Digital. Garantía escrita, vendedor identificado y costo de entrega conocido. Fuente de ejemplo: ficha directa.</p></details></article>
+<article class="card"><span class="badge warn">Referencia, no oferta</span><h3>Disco externo Faro · 4 TB</h3><span class="price">Referencia: $1,850 MXN</span><p class="meta">Total entregado: no comprobado.</p><details><summary>Ver qué falta</summary><p>El ejemplo solo aparece en un índice. No hay ficha directa, garantías ni vendedor para cotejar. No se incluye en una recomendación firme.</p></details></article>
+</div><p class="why"><strong>Por qué no se usa el precio del índice:</strong> una referencia sirve para buscar, no para confirmar una compra.</p>
+</section>
+</div>
+</fieldset>
+</section>
+</main>
+<footer class="wrap foot"><p>Demostración de Tonalía. No consulta cuentas ni APIs en vivo, no recoge datos y no realiza compras. <a href="../">Volver a Tonalía</a>.</p></footer>
+</body>
+</html>
