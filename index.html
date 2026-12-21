@@ -12,6 +12,21 @@
     <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
     <link rel="stylesheet" href="./css/main.css?v=hero-tablet-2">
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=tonalia-1">
+    <style>
+        #contact-modal { backdrop-filter: blur(9px); background: rgba(0, 0, 0, .58); }
+        #contact-modal .glass { max-height: min(90dvh, 52rem); overflow-y: auto; overscroll-behavior: contain; max-width: 38rem; padding: clamp(1.15rem, 4vw, 2rem); background: #0a1020; border: 1px solid #34516a; }
+        .tonalia-contact-fields { display: grid; gap: .8rem; }
+        .tonalia-contact-field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+        .tonalia-contact-fields label { display: grid; gap: .35rem; color: #e2e8f0; font-size: .9rem; }
+        .tonalia-contact-fields :is(input:not([type=checkbox]),select,textarea) { width: 100%; min-width: 0; padding: .65rem .75rem; background: #121d33; border: 1px solid #465b77; border-radius: 10px; color: #f4f8ff; font: inherit; }
+        .tonalia-contact-fields :is(input,select,textarea):focus-visible { outline: 2px solid #8be8fb; outline-offset: 2px; }
+        .tonalia-contact-fields fieldset { border: 1px solid #465b77; border-radius: 10px; padding: .6rem .75rem .75rem; }
+        .tonalia-contact-fields .tonalia-contact-consent { display: flex; align-items: flex-start; gap: .55rem; }
+        .tonalia-contact-fields a { color: #8be8fb; text-decoration: underline; }
+        .tonalia-contact-fields .tonalia-contact-status { color: #ffe4a9; font-size: .82rem; }
+        .tonalia-contact-fields button:disabled { cursor: not-allowed; opacity: .6; }
+        @media (max-width: 480px) { .tonalia-contact-field-grid { grid-template-columns: minmax(0,1fr); } }
+    </style>
 </head>
 <body class="antialiased">
 
@@ -433,7 +448,7 @@
         <div class="contact-container">
             <div class="contact-grid">
                 <div class="contact-form-card glass">
-                    <h2>Agenda una consulta</h2>
+                    <h2>Contacta a TonalIA</h2>
                     <p>Hablemos de tu operación y de las posibilidades de inteligencia artificial, automatización e integración tecnológica.</p>
 
                     <div class="contact-form space-y-4">
@@ -441,7 +456,7 @@
 
                         <p>Consulta el <a class="underline" href="./aviso-de-privacidad.html">aviso de privacidad</a> antes de escribirnos.</p>
 
-                        <a href="mailto:hola@tonalia.lat" class="contact-submit tonalia-button tonalia-button-primary w-full">Escribir por correo</a>
+                        <button type="button" data-contact-modal-trigger aria-haspopup="dialog" class="contact-submit tonalia-button tonalia-button-primary w-full">Abrir formulario</button>
 
                     </div>
                 </div>
@@ -491,18 +506,23 @@
     <div id="contact-modal" class="fixed inset-0 flex items-center justify-center z-50 p-4 hidden opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contact-modal-title">
         <div class="glass p-8 rounded-[2rem] w-full max-w-lg relative -translate-y-4 opacity-0 transition-all duration-300">
             <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl leading-none" type="button" aria-label="Cerrar modal">&times;</button>
-            <h2 id="contact-modal-title" class="text-3xl font-bold text-center mb-6">Agenda una consulta</h2>
-            <p class="text-gray-400 text-center mb-8">Hablemos de tu operación y de las posibilidades de inteligencia artificial, automatización e integración tecnológica.</p>
+            <h2 id="contact-modal-title" class="text-3xl font-bold text-center mb-6">Contacta a TonalIA</h2>
+            <p class="text-gray-400 text-center mb-5">Déjanos tus datos y cuéntanos cómo podemos ayudarte.</p>
             
-            <div class="contact-form space-y-4">
-            
-                <p>Escríbenos para contarnos sobre tu proyecto. Usaremos tu correo y el contenido del mensaje para responderte y dar seguimiento. Evita incluir datos sensibles.</p>
-            
-                <p>Consulta el <a class="underline" href="./aviso-de-privacidad.html">aviso de privacidad</a> antes de escribirnos.</p>
-            
-                <a href="mailto:hola@tonalia.lat" class="contact-submit tonalia-button tonalia-button-primary w-full">Escribir por correo</a>
-            
-            </div>
+            <form id="tonalia-contact-form" class="tonalia-contact-fields" autocomplete="on" aria-describedby="tonalia-contact-status">
+    <div class="tonalia-contact-field-grid">
+        <label>Nombre <input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Correo electrónico <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    </div>
+    <label>Motivo <select name="kind"><option value="contacto">Contacto</option><option value="capacidad">Solicitar más capacidad de correo</option></select></label>
+    <fieldset id="tonalia-capacity-fields" hidden disabled><legend>Capacidad del buzón</legend>
+        <div class="tonalia-contact-field-grid"><label>Dirección del buzón <input type="email" name="mailbox" maxlength="254" required></label><label>Capacidad solicitada (GB) <input type="number" name="quotaGB" min="2" max="75" required></label></div>
+    </fieldset>
+    <label>Mensaje <textarea name="message" rows="4" minlength="5" maxlength="2000" required></textarea></label>
+    <label class="tonalia-contact-consent"><input name="privacy" type="checkbox" required><span>Leí el <a href="/aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>. No incluyas datos sensibles.</span></label>
+    <p id="tonalia-contact-status" class="tonalia-contact-status" role="status">Envío en validación. Este formulario todavía no envía ni guarda datos.</p>
+    <button type="submit" class="contact-submit tonalia-button tonalia-button-primary w-full" disabled>Enviar formulario</button>
+</form>
         </div>
     </div>
 
@@ -530,6 +550,35 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('footer-container').innerHTML = resolveSiteComponentLinks(html);
     });
 });
+</script>
+<script>
+(() => {
+    const modal = document.getElementById('contact-modal');
+    const form = document.getElementById('tonalia-contact-form');
+    const capacity = document.getElementById('tonalia-capacity-fields');
+    let opener;
+    form.addEventListener('submit', event => event.preventDefault());
+    form.elements.kind.addEventListener('change', () => {
+        const show = form.elements.kind.value === 'capacidad';
+        capacity.hidden = !show;
+        capacity.disabled = !show;
+    });
+    document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest('[data-contact-modal-trigger], #schedule-consultation-btn');
+        if (button) { opener = button; return; }
+        const link = event.target.closest('#footer-container a');
+        if (link && new URL(link.href).hash === '#contact' && link.textContent.trim() === 'Contacto') {
+            const trigger = document.querySelector('#contact button[data-contact-modal-trigger]');
+            if (trigger) { event.preventDefault(); trigger.click(); opener = link; }
+        }
+    }, true);
+    new MutationObserver(() => {
+        if (modal.getAttribute('aria-hidden') === 'false') {
+            requestAnimationFrame(() => form.elements.name.focus({preventScroll:true}));
+        } else { opener?.focus({preventScroll:true}); }
+    }).observe(modal, {attributes:true,attributeFilter:['aria-hidden']});
+})();
 </script>
 </body>
 </html>
