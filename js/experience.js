@@ -10,7 +10,7 @@
  function draw(){pending=false; if(!media.matches){acts.forEach(a=>a.style.setProperty('--p','1'));return;}
  const vh=window.innerHeight;
  const measures=[...active].map(a=>[a,a.getBoundingClientRect()]);
- for(const [a,r] of measures){const pinned=a.classList.contains('exp-pinned');const p=pinned?clamp(-r.top/Math.max(1,r.height-vh)):clamp((vh-r.top)/(vh+r.height));a.style.setProperty('--p',p.toFixed(4));}}
+ for(const [a,r] of measures){const pinned=a.classList.contains('exp-pinned')||a.classList.contains('scroll-hero-track');const p=pinned?clamp(-r.top/Math.max(1,r.height-vh)):clamp((vh-r.top)/(vh+r.height));a.style.setProperty('--p',p.toFixed(4));}}
  function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});media.addEventListener?.('change',schedule);schedule();
  document.getElementById('open-tonali-from-landing')?.addEventListener('click',()=>{const d=document.getElementById('tonalia-robot');if(d&&!d.open)d.querySelector('summary')?.click();});
