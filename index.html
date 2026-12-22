@@ -226,6 +226,12 @@ button.tonalia-robot-wa {cursor:pointer;font-weight:700;}
 .tonalia-robot-confirm {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem;}
 .tonalia-robot-confirm button {min-height:42px;padding:.3rem .65rem;border-radius:.55rem;border:1px solid #a5c4f082;background:#203655;color:#fff;font-weight:650;cursor:pointer;}
 .tonalia-robot-confirm button:hover {background:#2b4e78;}
+
+.tonalia-robot-panel .tonalia-robot-form {border-top:0;background:none;padding:.1rem 1rem .8rem;}
+.tonalia-robot-form .tonalia-robot-inputrow {min-height:46px;padding:.075rem .16rem;gap:.4rem;border-radius:999px;}
+.tonalia-robot-form .tonalia-robot-inputrow textarea {min-height:40px;padding:.55rem 0;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send,.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle {width:44px;height:44px;min-height:44px;}
+.tonalia-robot-answer {font-size:.9rem;line-height:1.45;}
 </style>
 </head>
 <body class="antialiased">
@@ -786,12 +792,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V4m-8 8H2m18 0h2m-13 4c1.5 1.4 4.5 1.4 6 0"/><circle cx="12" cy="3.2" r=".85" fill="currentColor"/><circle cx="8.6" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15.4" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
     </summary>
     <section class="tonalia-robot-panel" id="tonalia-robot-panel" aria-labelledby="tonalia-robot-title">
-        <div class="tonalia-robot-head"><button class="tonalia-robot-close" type="button" aria-label="Cerrar asistente"><span class="tonalia-aqua-dot" aria-hidden="true">&times;</span></button><h2 id="tonalia-robot-title">Tonali</h2><button class="tonalia-robot-expand" type="button" aria-label="Ampliar o reducir la ventana" aria-pressed="false" title="Ampliar o reducir la ventana"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div>
+        <div class="tonalia-robot-head"><button class="tonalia-robot-close" type="button" aria-label="Cerrar asistente"><span class="tonalia-aqua-dot" aria-hidden="true">&times;</span></button><h2 id="tonalia-robot-title">Tonali, agente de información</h2><button class="tonalia-robot-expand" type="button" aria-label="Ampliar o reducir la ventana" aria-pressed="false" title="Ampliar o reducir la ventana"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div>
         <span class="tonalia-robot-resize" aria-hidden="true" title="Arrastra para ajustar el tamaño"></span>
         <hr class="tonalia-robot-divider" aria-hidden="true">
         <div class="tonalia-robot-messages"><p class="tonalia-robot-bubble"><span class="tonalia-robot-sr">Hola, soy Tonali. Puedo ayudarte a encontrar una sección. </span><span class="tonalia-robot-type" aria-hidden="true">Hola, soy Tonali. Puedo ayudarte a encontrar una sección.</span> <span class="tonalia-robot-offer">Si prefieres hablar con un asesor, ¿quieres <button class="tonalia-robot-wa" data-tonalia-mode="whatsapp" type="button">escribirle por WhatsApp</button>?</span></p>
         <p class="tonalia-robot-bubble tonalia-robot-bubble--user" hidden></p>
-        <div aria-live="polite" aria-atomic="true"><p class="tonalia-robot-answer tonalia-robot-bubble" hidden></p><ul class="tonalia-robot-results"></ul></div></div>
+        <div aria-live="polite" aria-atomic="true"><div class="tonalia-robot-answer tonalia-robot-bubble" hidden></div><ul class="tonalia-robot-results"></ul></div></div>
         <form class="tonalia-robot-form">
             <span id="tonalia-robot-input-a11y" class="tonalia-robot-sr">Chatea con nuestro agente</span>
             <div class="tonalia-tools-menu" id="tonalia-tools-menu" role="group" aria-label="Modo de conversación" hidden>
