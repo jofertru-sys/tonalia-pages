@@ -1024,6 +1024,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="tonalia-tools-menu" id="tonalia-tools-menu" role="group" aria-label="Modo de conversación" hidden>
                 <button type="button" data-option="guide" aria-pressed="true">Chatear con Tonali</button>
                 <button type="button" data-option="whatsapp" aria-pressed="false">Enviar WhatsApp</button>
+                <button type="button" class="tonalia-sound-toggle" aria-pressed="true">Sonidos activados</button>
             </div>
             <p class="tonalia-mode-status" role="status" hidden></p>
             <div class="tonalia-robot-inputrow"><button class="tonalia-tools-toggle" type="button" aria-label="Complementos del chat" aria-controls="tonalia-tools-menu" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="tonalia-robot-question" name="question" rows="1" aria-labelledby="tonalia-robot-input-a11y" placeholder="Chatea con nuestro agente" maxlength="200" autocomplete="off" required></textarea><button class="tonalia-robot-send" type="submit" aria-label="Enviar mensaje al asistente" title="Enviar mensaje"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
@@ -1036,6 +1037,48 @@ document.addEventListener('DOMContentLoaded', () => {
     const summary = root.querySelector('summary'), form = root.querySelector('form');
     const answer = root.querySelector('.tonalia-robot-answer'), list = root.querySelector('ul');
     const userBubble = root.querySelector('.tonalia-robot-bubble--user');
+
+    // Original, lightweight Web Audio cues. No files, tracking, or audio before interaction.
+    let audioContext = null, soundsEnabled = true, lastSend = 0;
+    const audioToggle = root.querySelector('.tonalia-sound-toggle');
+    function unlockSounds() {
+        if (!soundsEnabled) return;
+        try {
+            const Audio = window.AudioContext || window.webkitAudioContext;
+            if (!Audio) return;
+            audioContext ||= new Audio();
+            if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+        } catch {}
+    }
+    function messageSound(kind) {
+        if (!soundsEnabled || !audioContext || audioContext.state !== 'running' || !root.open) return;
+        try {
+            const now = audioContext.currentTime;
+            const sending = kind === 'send';
+            const t = sending ? now : Math.max(now,lastSend+.16);
+            if (sending) lastSend = now;
+            const notes = sending ? [[620,0,.095],[880,.065,.09]] : [[880,0,.14],[554.37,.085,.17]];
+            for (const [hz,delay,duration] of notes) {
+                const start = t+delay, end = start+duration;
+                const voice = audioContext.createOscillator(), vol = audioContext.createGain();
+                voice.type = 'sine'; voice.frequency.setValueAtTime(hz,start);
+                vol.gain.setValueAtTime(.0001,start);
+                vol.gain.exponentialRampToValueAtTime(sending?.035:.045,start+.018);
+                vol.gain.exponentialRampToValueAtTime(.0001,end);
+                voice.connect(vol); vol.connect(audioContext.destination);
+                voice.start(start); voice.stop(end+.015);
+                voice.addEventListener('ended', () => {voice.disconnect();vol.disconnect();},{once:true});
+            }
+        } catch {}
+    }
+    root.addEventListener('click', unlockSounds, true);
+    audioToggle.addEventListener('click', () => {
+        soundsEnabled = !soundsEnabled;
+        audioToggle.setAttribute('aria-pressed',String(soundsEnabled));
+        audioToggle.textContent = soundsEnabled?'Sonidos activados':'Sonidos desactivados';
+        if (soundsEnabled) unlockSounds();
+    });
+
     const adviser = root.querySelector('.tonalia-robot-wa');
 
     const panel = root.querySelector('.tonalia-robot-panel');
@@ -1046,8 +1089,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const offer = root.querySelector('.tonalia-robot-offer');
     let greeted = false, timer, drag;
     const greeting = intro.textContent;
-    function finishGreeting() {
+    function finishGreeting(announce=false) {
         clearTimeout(timer); intro.textContent = greeting; intro.removeAttribute('data-typing'); offer.hidden = false;
+        if (announce) messageSound('receive');
     }
     root.addEventListener('toggle', () => {
         if (!root.open) { finishGreeting(); return; }
@@ -1055,11 +1099,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!panel.contains(document.activeElement)) hideChat.focus({preventScroll:true});
         if (greeted) return;
         greeted = true;
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finishGreeting(); return; }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finishGreeting(true); return; }
         intro.textContent = ''; intro.setAttribute('data-typing',''); offer.hidden = true;
         let i = 0;
         function type() {
-            if (!root.open || i >= greeting.length) { finishGreeting(); return; }
+            if (!root.open || i >= greeting.length) { finishGreeting(root.open); return; }
             intro.textContent = greeting.slice(0, ++i);
             timer = setTimeout(type, 16);
         }
@@ -1107,7 +1151,7 @@ document.addEventListener('DOMContentLoaded', () => {
         userBubble.hidden = true; userBubble.textContent = '';
     }
     function reply(text) {
-        answer.hidden = false; answer.textContent = text; list.replaceChildren(); scrollToReply();
+        answer.hidden = false; answer.textContent = text; list.replaceChildren(); scrollToReply(); messageSound('receive');
     }
     function editWhatsApp() {
         const text = draftText;
@@ -1238,6 +1282,7 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         const input = form.elements.question.value.trim();
         if (!input) return;
+        unlockSounds(); messageSound('send');
         if (mode === 'whatsapp') {
             const decision = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!,.]/g,'').replace(/\s+/g,' ').trim();
             if (handoff?.asked) {
@@ -1261,7 +1306,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (/whats\s*app|asesor|persona|humano/.test(q)) {
             const action = adviser.cloneNode(true);
             answer.replaceChildren(document.createTextNode('¿Quieres hablar con un asesor? Puedes '), action, document.createTextNode('.'));
-            list.replaceChildren(); scrollToReply(); return;
+            list.replaceChildren(); scrollToReply(); messageSound('receive'); return;
         }
         const matches = routes.filter(([pattern]) => pattern.test(q));
         const suggestions = matches.length ? matches.slice(0,3) : [routes[3],routes[6]];
@@ -1270,7 +1315,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const li=document.createElement('li'), a=document.createElement('a');
             a.href=href; a.textContent=label; li.append(a); return li;
         }));
-        scrollToReply();
+        scrollToReply(); messageSound('receive');
     });
 })();
 </script>
