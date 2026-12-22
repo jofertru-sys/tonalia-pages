@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="./css/components.css?v=privacy-clean-20260724">
     <link rel="stylesheet" href="./css/navbar.css?v=navbar-etapa1-20261222">
     <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
-    <link rel="stylesheet" href="./css/main.css?v=industrias-etapa4-20261222">
+    <link rel="stylesheet" href="./css/main.css?v=recursos-etapa5-20261222">
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=tonalia-1">
     <style>
         #contact-modal { backdrop-filter: blur(9px); background: rgba(0, 0, 0, .58); }
@@ -802,6 +802,66 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
         </div>
     </section>
 
+    <!-- Etapa 5: recursos, calculadora y demostración ficticia -->
+    <span id="recursos" class="nav-anchor" aria-hidden="true"></span>
+    <section id="resource-panel" class="py-16 px-6 text-center" aria-labelledby="resource-title">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 id="resource-title" class="text-4xl md:text-5xl font-semibold">Pregunta. Calcula. <span class="resource-accent">Decide.</span></h2>
+                <p class="resource-intro text-gray-400 font-light">Explora las posibilidades de tu negocio antes de invertir.</p>
+            </div>
+            <div class="resource-grid">
+                <article class="bento-item resource-card" style="--resource-rgb:34,211,238" aria-labelledby="calc-title">
+                    <div class="resource-card-head">
+                        <h3 id="calc-title" class="text-2xl font-semibold">Calcula el valor de tu tiempo</h3>
+                        <span class="solution-chip">Ejemplo editable</span>
+                    </div>
+                    <p class="resource-caption">Introduce tus propios supuestos. Los valores iniciales son ficticios y no son una cotización de TonalIA.</p>
+                    <form id="tonalia-savings-form" autocomplete="off">
+                        <div class="resource-fields">
+                            <label>Costo mensual total por puesto (MXN)<input name="salary" type="number" min="0" max="1000000000" step="1" value="18000" required></label>
+                            <label>Horas de trabajo al mes<input name="hours" type="number" min="1" max="744" step="1" value="160" required></label>
+                            <label>Horas que esperas liberar al mes<input name="freed" type="number" min="0" max="744" step="1" value="20" required></label>
+                            <label>Inversión inicial estimada (MXN)<input name="initial" type="number" min="0" max="1000000000" step="1" value="12000" required></label>
+                            <label>Mensualidad estimada (MXN)<input name="monthly" type="number" min="0" max="1000000000" step="1" value="1200" required></label>
+                        </div>
+                        <button type="reset" class="resource-reset">Restablecer ejemplo</button>
+                        <p id="resource-calc-error" class="resource-error" role="status" hidden>Revisa los valores: las horas liberadas no pueden superar las horas trabajadas.</p>
+                        <div class="resource-results" aria-live="polite">
+                            <div><span>Valor mensual del tiempo</span><output id="resource-time">—</output></div>
+                            <div><span>Valor neto mensual estimado</span><output id="resource-net">—</output></div>
+                            <div><span>Recuperación estimada</span><output id="resource-payback">—</output></div>
+                        </div>
+                    </form>
+                    <p class="resource-disclaimer">Valor = costo mensual × horas liberadas ÷ horas trabajadas. Neto = valor − mensualidad. Recuperación = inversión inicial ÷ neto positivo. Es capacidad de trabajo equivalente, no ahorro de efectivo garantizado. No incluye impuestos ni otros costos. No guardamos los datos de este cálculo.</p>
+                </article>
+                <article id="demo-command" class="bento-item resource-card" style="--resource-rgb:217,70,239" aria-labelledby="demo-title">
+                    <div class="resource-card-head"><h3 id="demo-title" class="text-2xl font-semibold">Una mirada a Command</h3><span class="solution-chip">Demo ficticia</span></div>
+                    <p class="resource-caption">Así podría verse un espacio de trabajo con indicadores y conversación. Simulación local; no está conectada a una IA ni a datos reales.</p>
+                    <div class="resource-demo-board" aria-label="Indicadores ficticios de ejemplo">
+                        <div><span>Solicitudes abiertas</span><strong>12</strong></div>
+                        <div><span>Revisión pendiente</span><strong>3</strong></div>
+                        <div><span>Tareas de ejemplo cerradas</span><strong>8</strong></div>
+                    </div>
+                    <div class="resource-demo-chat">
+                        <p class="resource-demo-label">Tonali · demostración</p>
+                        <p id="resource-demo-answer" aria-live="polite">Hola. Elige una pregunta de ejemplo para explorar este tablero ficticio.</p>
+                        <div class="resource-demo-prompts">
+                            <button type="button" data-resource-demo="attention">¿Qué necesita atención?</button>
+                            <button type="button" data-resource-demo="tasks">¿Cómo vamos?</button>
+                            <button type="button" data-resource-demo="next">¿Qué sigue?</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="resource-links">
+                <a href="./blog/" class="tonalia-button tonalia-button-secondary">Artículos y recursos gratuitos</a>
+                <a href="./correo/" class="tonalia-button tonalia-button-secondary">Guías de correo</a>
+                <a href="#contact" class="tonalia-button tonalia-button-primary">Hablemos de tu negocio</a>
+            </div>
+        </div>
+    </section>
+
     <!-- Methodology -->
     <span id="mision" class="nav-anchor" aria-hidden="true"></span>
 
@@ -919,7 +979,7 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  fetch('./components/navbar.html?v=industrias-etapa4-20261222')
+  fetch('./components/navbar.html?v=recursos-etapa5-20261222')
     .then(r => r.text())
     .then(html => {
       document.getElementById('navbar-container').innerHTML = resolveSiteComponentLinks(html);
@@ -1280,6 +1340,43 @@ document.addEventListener('DOMContentLoaded', () => {
             a.href=href; a.textContent=label; li.append(a); return li;
         }));
         scrollToReply(); messageSound('receive');
+    });
+})();
+</script>
+<script>
+(() => {
+    const form = document.getElementById('tonalia-savings-form');
+    if (!form) return;
+    const mxn = new Intl.NumberFormat('es-MX', {style:'currency',currency:'MXN',maximumFractionDigits:0});
+    const months = new Intl.NumberFormat('es-MX', {maximumFractionDigits:1});
+    const output = id => document.getElementById(id);
+    function calculate() {
+        const nums = ['salary','hours','freed','initial','monthly'].map(key => form.elements.namedItem(key).valueAsNumber);
+        const [salary,hours,freed,initial,monthly] = nums;
+        const valid = nums.every(Number.isFinite) && form.checkValidity() && hours > 0 && freed <= hours;
+        output('resource-calc-error').hidden = valid;
+        if (!valid) {
+            ['resource-time','resource-net','resource-payback'].forEach(id => output(id).textContent = '—');
+            return;
+        }
+        const value = salary * freed / hours;
+        const net = value - monthly;
+        output('resource-time').textContent = mxn.format(value);
+        output('resource-net').textContent = mxn.format(net);
+        output('resource-payback').textContent = initial === 0 ? 'Sin inversión inicial' : net > 0 ? months.format(initial / net) + ' meses' : 'No se recupera';
+    }
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', calculate);
+    form.addEventListener('reset', () => requestAnimationFrame(calculate));
+    calculate();
+    const responses = {
+        attention:'En este ejemplo ficticio hay 3 revisiones pendientes de las 12 solicitudes abiertas. El siguiente paso sería que una persona revise su prioridad.',
+        tasks:'En el tablero ficticio hay 8 tareas cerradas y 12 solicitudes abiertas. No representa productividad ni datos de un cliente.',
+        next:'Ejemplo ficticio: asignar un responsable a las tres revisiones pendientes y confirmar el siguiente paso. Ninguna tarea real fue creada.'
+    };
+    const answer = output('resource-demo-answer');
+    document.querySelectorAll('[data-resource-demo]').forEach(button => {
+        button.addEventListener('click', () => { answer.textContent = responses[button.dataset.resourceDemo]; });
     });
 })();
 </script>
