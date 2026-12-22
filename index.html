@@ -273,6 +273,29 @@ button.tonalia-robot-wa {cursor:pointer;font-weight:700;}
 .tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle[aria-expanded="true"]::before {background:#c7e3ff42;}
 .tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send::before {border:1px solid #8fe6ff;background:linear-gradient(148deg,#22b8ff,#1641c6);box-shadow:0 0 9px #15aaff8c,inset 0 1px 2px #c8f7ff76;}
 .tonalia-robot-form .tonalia-robot-inputrow button > svg {width:18px;height:18px;display:block;}
+
+/* Tonali se abre como barra lateral izquierda, sin bloquear el sitio. */
+.tonalia-robot-wrap {
+    left:max(1rem,env(safe-area-inset-left,0px));right:auto;
+    bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+}
+.tonalia-robot-wrap[open] {left:0;right:auto;top:0;bottom:0;}
+.tonalia-robot-wrap[open] > .tonalia-robot {display:none;}
+.tonalia-robot-panel {
+    position:fixed;top:0;bottom:auto;left:0;right:auto;
+    height:100dvh;max-height:none;
+    width:min(var(--robot-width,25rem),calc(100vw - 1.75rem));
+    border:0;border-right:1px solid #222435;border-radius:0;
+    padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);
+    background:linear-gradient(162deg,rgba(14,15,27,.89),rgba(6,7,16,.85) 65%,rgba(14,10,24,.88));
+    box-shadow:1px 0 0 #04040a,9px 0 34px #0008;
+    backdrop-filter:blur(20px) saturate(112%);-webkit-backdrop-filter:blur(20px) saturate(112%);
+}
+.tonalia-robot-panel[data-expanded] {--robot-width:36rem;}
+.tonalia-robot-head {background:linear-gradient(180deg,#b1a0f114,#b5c7ff03);}
+.tonalia-robot-resize {inset:0 0 0 auto;width:9px;height:auto;cursor:ew-resize;}
+.tonalia-robot-resize::after {display:none;}
+.tonalia-robot-panel .tonalia-robot-form {padding-bottom:calc(.8rem + env(safe-area-inset-bottom,0px));}
 </style>
 </head>
 <body class="antialiased">
@@ -833,8 +856,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V4m-8 8H2m18 0h2m-13 4c1.5 1.4 4.5 1.4 6 0"/><circle cx="12" cy="3.2" r=".85" fill="currentColor"/><circle cx="8.6" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15.4" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
     </summary>
     <section class="tonalia-robot-panel" id="tonalia-robot-panel" aria-labelledby="tonalia-robot-title">
-        <div class="tonalia-robot-head"><button class="tonalia-robot-close" type="button" aria-label="Cerrar asistente"><span class="tonalia-aqua-dot" aria-hidden="true">&times;</span></button><h2 id="tonalia-robot-title">Tonali, agente de información</h2><button class="tonalia-robot-expand" type="button" aria-label="Ampliar o reducir la ventana" aria-pressed="false" title="Ampliar o reducir la ventana"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div>
-        <span class="tonalia-robot-resize" aria-hidden="true" title="Arrastra para ajustar el tamaño"></span>
+        <div class="tonalia-robot-head"><button class="tonalia-robot-close" type="button" aria-label="Ocultar chat" title="Ocultar chat"><span class="tonalia-aqua-dot" aria-hidden="true">&times;</span></button><h2 id="tonalia-robot-title">Tonali, agente de información</h2><button class="tonalia-robot-expand" type="button" aria-label="Ampliar o reducir la ventana" aria-pressed="false" title="Ampliar o reducir la ventana"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div>
+        <span class="tonalia-robot-resize" aria-hidden="true" title="Arrastra para ajustar el ancho"></span>
         <hr class="tonalia-robot-divider" aria-hidden="true">
         <div class="tonalia-robot-messages"><p class="tonalia-robot-bubble"><span class="tonalia-robot-sr">Hola, soy Tonali. ¿Puedo ayudarte a encontrar la información que buscas? ¿Tienes dudas sobre nuestros servicios o qué podemos ofrecerle a tu pyme? </span><span class="tonalia-robot-type" aria-hidden="true">Hola, soy Tonali. ¿Puedo ayudarte a encontrar la información que buscas? ¿Tienes dudas sobre nuestros servicios o qué podemos ofrecerle a tu pyme?</span> <span class="tonalia-robot-offer">¿O prefieres <button class="tonalia-robot-wa" data-tonalia-mode="whatsapp" type="button">escribirnos directamente por WhatsApp</button>? Te puedo ayudar.</span></p>
         <p class="tonalia-robot-bubble tonalia-robot-bubble--user" hidden></p>
@@ -859,6 +882,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const adviser = root.querySelector('.tonalia-robot-wa');
 
     const panel = root.querySelector('.tonalia-robot-panel');
+    const hideChat = root.querySelector('.tonalia-robot-close');
     const expand = root.querySelector('.tonalia-robot-expand');
     const grip = root.querySelector('.tonalia-robot-resize');
     const messages = root.querySelector('.tonalia-robot-messages');
@@ -871,6 +895,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     root.addEventListener('toggle', () => {
         if (!root.open) { finishGreeting(); return; }
+        if (!panel.contains(document.activeElement)) hideChat.focus({preventScroll:true});
         if (greeted) return;
         greeted = true;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finishGreeting(); return; }
@@ -884,21 +909,20 @@ document.addEventListener('DOMContentLoaded', () => {
         type();
     });
     expand.addEventListener('click', () => {
-        panel.style.removeProperty('--robot-width'); panel.style.removeProperty('--robot-height');
+        panel.style.removeProperty('--robot-width');
         const enlarged = panel.toggleAttribute('data-expanded');
         expand.setAttribute('aria-pressed', String(enlarged));
     });
     grip.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
         const box = panel.getBoundingClientRect();
-        drag = {id:e.pointerId, x:e.clientX, y:e.clientY, w:box.width, h:box.height};
+        drag = {id:e.pointerId, x:e.clientX, w:box.width};
         grip.setPointerCapture(e.pointerId);
         e.preventDefault();
     });
     grip.addEventListener('pointermove', e => {
         if (!drag || drag.id !== e.pointerId) return;
-        panel.style.setProperty('--robot-width', Math.max(300,drag.w+drag.x-e.clientX)+'px');
-        panel.style.setProperty('--robot-height', Math.max(330,drag.h+drag.y-e.clientY)+'px');
+        panel.style.setProperty('--robot-width', Math.max(286,drag.w+e.clientX-drag.x)+'px');
     });
     for (const event of ['pointerup','pointercancel','lostpointercapture']) grip.addEventListener(event, () => { drag = undefined; });
     function scrollToReply() { messages.scrollTop = messages.scrollHeight; }
