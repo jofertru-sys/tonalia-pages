@@ -296,6 +296,21 @@ button.tonalia-robot-wa {cursor:pointer;font-weight:700;}
 .tonalia-robot-resize {inset:0 0 0 auto;width:9px;height:auto;cursor:ew-resize;}
 .tonalia-robot-resize::after {display:none;}
 .tonalia-robot-panel .tonalia-robot-form {padding-bottom:calc(.8rem + env(safe-area-inset-bottom,0px));}
+
+/* Mismo lenguaje que «Cotiza tu video»: núcleo negro y color sólo en el contorno. */
+.tonalia-robot {
+    border:1.5px solid transparent;
+    background:linear-gradient(#030506,#030506) padding-box,
+        conic-gradient(from -65deg,#4dfca1 0%,#f9ee66 25%,#fef8bf 33%,#ff55bf 49%,#ef38c8 67%,#4dfca1 94%) border-box;
+    box-shadow:-2px 0 13px #4dfca156,0 -2px 12px #f9ee6645,2px 3px 16px #ef38c85c;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.tonalia-robot::before,.tonalia-robot::after {content:none;}
+.tonalia-robot:hover {box-shadow:-3px 0 17px #4dfca176,0 -3px 14px #f9ee665e,3px 3px 20px #ef38c876;}
+.tonalia-robot-panel {
+    background:#080914;border-right-color:#1c1e2e;box-shadow:5px 0 22px #0007;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+}
 </style>
 </head>
 <body class="antialiased">
