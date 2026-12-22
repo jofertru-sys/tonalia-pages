@@ -208,3 +208,31 @@ body:has(#tonalia-robot[open]) #tonalia-experience{background:transparent!import
  #tonalia-experience .ai-logo-copy{display:none}
  #tonalia-experience .ai-logo-marquee{mask-image:none}
 }
+
+/* Full-width logo marquee, bounded by the actual landing content (including sidebar). */
+#tonalia-experience #ai-ecosystem .ai-ecosystem-inner{width:100%;max-width:none}
+#tonalia-experience #ai-ecosystem .ai-ecosystem-copy,#tonalia-experience #ai-ecosystem .ai-logo-controls,#tonalia-experience #ai-ecosystem .ai-logo-credit{width:min(100%,1200px);margin-inline:auto;box-sizing:border-box}
+#tonalia-experience #ai-ecosystem .ai-logo-marquee{width:100%;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+/* Four neon aquariums: original brand orb and only functional visual connections. */
+#tonalia-experience .flow-aquariums{width:min(100%,1140px);margin:auto;overflow:visible}
+#tonalia-experience .flow-aquariums .integrate-art{display:block;width:100%;height:auto;max-height:52vh;overflow:visible}
+#tonalia-experience .flow-tank-ring{fill:none;stroke:var(--tank);stroke-width:1.8;filter:drop-shadow(0 0 6px var(--tank))}
+#tonalia-experience .flow-tank-label{font-family:inherit;font-size:13px;letter-spacing:1.9px;text-transform:uppercase;fill:#fff;font-weight:600}
+#tonalia-experience .flow-wire-base{stroke:var(--wire);stroke-width:1.3;opacity:.17}
+#tonalia-experience .flow-wire-live{stroke:var(--wire);stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1));filter:drop-shadow(0 0 5px var(--wire))}
+#tonalia-experience .flow-wire-pulse{stroke:white;stroke-width:3;stroke-dasharray:5 95;opacity:clamp(0,calc((var(--p,1) - .91)*12),.9);animation:flowPulse 3s linear infinite;animation-play-state:paused}
+#tonalia-experience .flow-swimmer{animation:flowSwim var(--swim-duration) ease-in-out var(--swim-delay) infinite alternate;animation-play-state:paused}
+#tonalia-experience .exp-integration.flow-visible .flow-swimmer,#tonalia-experience .exp-integration.flow-visible .flow-wire-pulse{animation-play-state:running}
+#tonalia-experience .flow-brand{opacity:calc(.72 + .28 * var(--p,1))}
+@keyframes flowSwim{0%{transform:translate(0,0)}45%{transform:translate(var(--swim-x),var(--swim-y))}100%{transform:translate(calc(-1 * var(--swim-x)),calc(-1 * var(--swim-y)))}}
+@keyframes flowPulse{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){
+ #tonalia-experience .flow-swimmer,#tonalia-experience .flow-wire-pulse{animation:none!important}
+ #tonalia-experience .flow-wire-pulse{display:none}
+}
+@media(max-width:1099px),(max-height:690px){
+ #tonalia-experience .flow-aquariums .integrate-art{max-height:none}
+}
+
+#tonalia-experience #ai-ecosystem:has(#ai-logo-pause:checked) .ai-logo-marquee{mask-image:none;-webkit-mask-image:none}
+@media(prefers-reduced-motion:reduce){#tonalia-experience #ai-ecosystem .ai-logo-marquee{mask-image:none;-webkit-mask-image:none}}

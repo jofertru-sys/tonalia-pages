@@ -39,6 +39,8 @@
  media.addEventListener?.('change',schedule);desktop.addEventListener?.('change',schedule);
  if(title&&'ResizeObserver' in window)new ResizeObserver(schedule).observe(title);
  title?.addEventListener('animationend',schedule);document.fonts?.ready.then(schedule);schedule();
+ const flow=root.querySelector('.exp-integration');
+ if(flow&&'IntersectionObserver' in window)new IntersectionObserver(entries=>{for(const e of entries)flow.classList.toggle('flow-visible',e.isIntersecting);},{threshold:.07}).observe(flow);
  // Repeat only the three existing cards; original links are keyboard reachable.
  const projects=root.querySelector('#proyectos');
  const group=projects?.querySelector('.project-marquee-group');
