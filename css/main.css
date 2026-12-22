@@ -1935,11 +1935,15 @@ body {
 /* Composición editorial del hero: dos frases, sin partir el acento cromático. */
 @media (min-width: 760px) {
   .hero.hero-minimal .hero-copy { container-type:inline-size; width:100%; min-width:0; }
-  .hero.hero-minimal .hero-title { font-size:clamp(2.65rem,10.1cqi,5.25rem)!important; line-height:1.02!important; }
+  .hero.hero-minimal .hero-title { font-size:clamp(2.65rem,11.8cqi,6.4rem)!important; max-width:100%!important; line-height:.98!important; }
   .hero.hero-minimal .hero-title > [data-hero-typewriter-segment]:first-child {display:block;}
   .hero.hero-minimal .hero-title-accent {white-space:nowrap;}
   .hero.hero-minimal .hero-typewriter-caret {position:absolute;}
 }
 @container (max-width: 390px) {
-  .hero.hero-minimal .hero-title {font-size:clamp(1.85rem,10.1cqi,2.65rem)!important;}
+  .hero.hero-minimal .hero-title {font-size:clamp(1.85rem,11.8cqi,2.9rem)!important;}
+}
+
+@media (min-width:1351px) and (orientation:landscape) {
+  body:not(:has(#tonalia-robot[open])) .hero.hero-minimal > .hero-minimal-grid {grid-template-columns:minmax(0,62fr) minmax(0,38fr);}
 }
