@@ -198,13 +198,13 @@ body:has(#tonalia-robot[open]) #tonalia-experience{background:transparent!import
 #tonalia-experience .ai-logo-credit{font-size:.72rem;color:#b4bac8;line-height:1.5;padding:0 1.5rem;margin:.6rem 0 0}
 #tonalia-experience .ai-logo-credit a{color:inherit;text-decoration:underline}
 #tonalia-experience #ai-ecosystem:has(#ai-logo-pause:checked) .ai-logo-track{animation:none;width:100%}
-#tonalia-experience #ai-ecosystem:has(#ai-logo-pause:checked) .ai-logo-group:not(.ai-logo-copy){flex-wrap:wrap;justify-content:center;padding:0 1.5rem}
+#tonalia-experience #ai-ecosystem:has(#ai-logo-pause:checked) .ai-logo-group:not(.ai-logo-copy){width:100%;flex:0 0 100%;box-sizing:border-box;flex-wrap:wrap;justify-content:center;padding:0 1.5rem}
 #tonalia-experience #ai-ecosystem:has(#ai-logo-pause:checked) .ai-logo-copy{display:none}
 #tonalia-experience #ai-ecosystem:has(#ai-logo-pause:checked) .ai-logo-marquee{mask-image:none}
 @media(prefers-reduced-motion:reduce){
  #tonalia-experience .ai-logo-controls{display:none}
  #tonalia-experience .ai-logo-track{animation:none;width:100%}
- #tonalia-experience .ai-logo-group:not(.ai-logo-copy){flex-wrap:wrap;justify-content:center;padding:0 1.5rem}
+ #tonalia-experience .ai-logo-group:not(.ai-logo-copy){width:100%;flex:0 0 100%;box-sizing:border-box;flex-wrap:wrap;justify-content:center;padding:0 1.5rem}
  #tonalia-experience .ai-logo-copy{display:none}
  #tonalia-experience .ai-logo-marquee{mask-image:none}
 }
