@@ -221,6 +221,11 @@ body:has(#contact-modal[aria-hidden="false"]) .tonalia-robot-wrap {visibility:hi
 .tonalia-tools-menu button:hover,.tonalia-tools-menu button[aria-pressed="true"] {background:#293f64;}
 .tonalia-robot-panel .tonalia-mode-status {margin:0 0 .28rem 1rem;color:#c7f5db;font-size:.76rem;}
 button.tonalia-robot-wa {cursor:pointer;font-weight:700;}
+
+.tonalia-robot-draft {white-space:pre-wrap;overflow-wrap:anywhere;padding:.55rem .7rem;margin:.55rem 0;border-left:2px solid #73ddb5;background:#0813199e;border-radius:.45rem;color:#f3fffb;font:inherit;}
+.tonalia-robot-confirm {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem;}
+.tonalia-robot-confirm button {min-height:42px;padding:.3rem .65rem;border-radius:.55rem;border:1px solid #a5c4f082;background:#203655;color:#fff;font-weight:650;cursor:pointer;}
+.tonalia-robot-confirm button:hover {background:#2b4e78;}
 </style>
 </head>
 <body class="antialiased">
@@ -851,13 +856,54 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const event of ['pointerup','pointercancel','lostpointercapture']) grip.addEventListener(event, () => { drag = undefined; });
     function scrollToReply() { messages.scrollTop = messages.scrollHeight; }
 
+    function clearReply() {
+        answer.hidden = true; answer.replaceChildren(); list.replaceChildren();
+        userBubble.hidden = true; userBubble.textContent = '';
+    }
+    function reply(text) {
+        answer.hidden = false; answer.textContent = text; list.replaceChildren(); scrollToReply();
+    }
+    function editWhatsApp() {
+        const text = draftText;
+        if (text === null) return;
+        draftText = null; field.value = text;
+        reply('Claro, haz el cambio en la caja. Te mostraré el nuevo borrador antes de abrir WhatsApp.');
+        field.focus({preventScroll:true});
+    }
+    function confirmWhatsApp() {
+        const text = draftText;
+        if (text === null) return;
+        draftText = null; field.value = '';
+        const target = new URL(whatsappURL);
+        target.searchParams.set('text', text);
+        const link = document.createElement('a');
+        link.href = target.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.className = 'tonalia-robot-wa'; link.textContent = 'Abrir borrador en WhatsApp';
+        reply('El borrador está listo. Confirma el envío en WhatsApp; desde aquí no se ha enviado. ');
+        answer.append(link); scrollToReply(); link.click();
+    }
+    function showDraft(text) {
+        draftText = text; field.value = '';
+        reply('Así quedaría tu mensaje:');
+        const exact = document.createElement('pre');
+        exact.className = 'tonalia-robot-draft'; exact.textContent = text;
+        const actions = document.createElement('span'); actions.className = 'tonalia-robot-confirm';
+        for (const [label, handler] of [['Sí, así está bien', confirmWhatsApp], ['Quiero editarlo', editWhatsApp]]) {
+            const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+            b.addEventListener('click', handler); actions.append(b);
+        }
+        answer.append(exact, document.createTextNode('¿Quieres continuar con el mensaje tal cual o hacer un cambio?'), actions);
+        scrollToReply();
+    }
+
+
     const toolsToggle = root.querySelector('.tonalia-tools-toggle');
     const toolsMenu = root.querySelector('#tonalia-tools-menu');
     const modeStatus = root.querySelector('.tonalia-mode-status');
     const inputLabel = root.querySelector('#tonalia-robot-input-a11y');
     const field = form.elements.question, send = form.querySelector('.tonalia-robot-send');
     const whatsappURL = 'https://wa.me/525567673177';
-    let mode = 'guide';
+    let mode = 'guide', draftText = null;
     function toolsOpen(open) {
         toolsMenu.hidden = !open; toolsToggle.setAttribute('aria-expanded', String(open));
         if (open) toolsMenu.querySelector('[aria-pressed="true"]').focus();
@@ -873,6 +919,9 @@ document.addEventListener('DOMContentLoaded', () => {
         toolsMenu.querySelectorAll('[data-option]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.option === mode)));
         modeStatus.hidden = !wa;
         modeStatus.textContent = wa ? 'WhatsApp · Tú confirmas el envío en la app.' : '';
+        draftText = null;
+        clearReply();
+        if (wa) reply('Dime qué mensaje quieres enviar. Incluye tu nombre, el nombre de tu negocio si aplica y qué necesitas. No compartas contraseñas ni datos bancarios.');
         toolsOpen(false); field.focus({preventScroll:true});
     }
     toolsToggle.addEventListener('click', () => toolsOpen(toolsMenu.hidden));
@@ -908,14 +957,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const input = form.elements.question.value.trim();
         if (!input) return;
         if (mode === 'whatsapp') {
-            const target = new URL(whatsappURL);
-            target.searchParams.set('text', input);
-            const draft = document.createElement('a');
-            draft.href = target.href; draft.target = '_blank'; draft.rel = 'noopener noreferrer';
-            draft.className = 'tonalia-robot-wa'; draft.textContent = 'Abrir borrador en WhatsApp';
-            answer.hidden = false;
-            answer.replaceChildren(document.createTextNode('Tu mensaje quedó listo para abrirlo en WhatsApp. No se ha enviado. '), draft);
-            list.replaceChildren(); scrollToReply(); draft.click(); return;
+            const decision = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!,.]/g,'').replace(/\s+/g,' ').trim();
+            if (draftText !== null) {
+                if (/^(?:si(?: mandalo(?: asi)?(?: por favor)?| envialo(?: asi)?(?: por favor)?| asi esta bien)?|mandalo(?: asi)?(?: por favor)?|envialo(?: asi)?(?: por favor)?|asi esta bien|confirmo)$/.test(decision)) { confirmWhatsApp(); return; }
+                if (/^(?:no|editar|editalo|cambiar|quiero editar(?:lo)?|quiero (?:hacer un cambio|cambiarlo))$/.test(decision)) { editWhatsApp(); return; }
+            }
+            showDraft(field.value); return;
         }
         const q = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
         if (!q) return;
