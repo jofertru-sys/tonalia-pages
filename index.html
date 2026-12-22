@@ -8,7 +8,7 @@
     <link rel="preload" as="image" href="./hero-1920.webp" imagesrcset="./hero-768.webp 768w, ./hero-1280.webp 1280w, ./hero-1920.webp 1920w" imagesizes="100vw" type="image/webp">
     <link rel="stylesheet" href="./css/tokens.css?v=css-arch-20260615">
     <link rel="stylesheet" href="./css/components.css?v=privacy-clean-20260724">
-    <link rel="stylesheet" href="./css/navbar.css?v=cartita-blanca-20261221">
+    <link rel="stylesheet" href="./css/navbar.css?v=navbar-etapa1-20261222">
     <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
     <link rel="stylesheet" href="./css/main.css?v=hero-tablet-2">
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=tonalia-1">
@@ -951,11 +951,11 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
 
 
 
-    <script src="./js/script.js?v=privacy-clean-20260724"></script>
+    <script src="./js/script.js?v=navbar-etapa1-20261222"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  fetch('./components/navbar.html?v=correo-clientes-20261221')
+  fetch('./components/navbar.html?v=navbar-etapa1-20261222')
     .then(r => r.text())
     .then(html => {
       document.getElementById('navbar-container').innerHTML = resolveSiteComponentLinks(html);

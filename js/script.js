@@ -83,6 +83,41 @@ function closeNavbarMobileMenu() {
   menu.classList.remove('is-open');
 }
 
+function initNavbarDisclosures(navbarContainer) {
+  const disclosures = [...navbarContainer.querySelectorAll('.tonalia-nav-disclosure')];
+  const closeOthers = (except = null) => disclosures.forEach(item => { if (item !== except) item.open = false; });
+  disclosures.forEach(item => item.addEventListener('toggle', () => {
+    if (item.open) closeOthers(item);
+  }));
+  navbarContainer.addEventListener('click', event => {
+    if (event.target.closest('.tonalia-nav-panel a')) closeOthers();
+    if (event.target.closest('.mobile-menu-toggle')) closeOthers();
+  });
+  document.addEventListener('click', event => {
+    if (!navbarContainer.contains(event.target)) closeOthers();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = disclosures.find(item => item.open);
+    if (open) { open.open = false; open.querySelector('summary').focus(); }
+  });
+  const field = navbarContainer.querySelector('#tonalia-nav-search-input');
+  if (field) {
+    const entries = [...navbarContainer.querySelectorAll('.tonalia-nav-search-results li')];
+    const empty = navbarContainer.querySelector('.tonalia-nav-search-empty');
+    const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    field.addEventListener('input', () => {
+      const q = normalize(field.value.trim());
+      let count = 0;
+      entries.forEach(item => {
+        item.hidden = !normalize(item.textContent).includes(q);
+        if (!item.hidden) count++;
+      });
+      empty.hidden = count > 0;
+    });
+  }
+}
+
 function initMobileNavbarMenu() {
   const navbarContainer = document.querySelector('#navbar-container');
   if (!navbarContainer || navbarContainer.dataset.mobileMenuInitialized === 'true') return;
@@ -92,6 +127,8 @@ function initMobileNavbarMenu() {
   if (!toggle || !menu) return;
 
   navbarContainer.dataset.mobileMenuInitialized = 'true';
+  initNavbarDisclosures(navbarContainer);
+
   menu.hidden = true;
   toggle.setAttribute('aria-expanded', 'false');
 
