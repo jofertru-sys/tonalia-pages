@@ -255,6 +255,24 @@ button.tonalia-robot-wa {cursor:pointer;font-weight:700;}
     mask-composite:exclude;
 }
 .tonalia-robot > svg {stroke-width:1.25;filter:drop-shadow(0 1px 2px #000c) drop-shadow(0 0 3px #ffffff63);}
+
+/* Misma línea central para +, campo y flecha; el área táctil no se reduce. */
+.tonalia-robot-form .tonalia-robot-inputrow {align-items:center;min-height:46px;gap:.22rem;padding:0 .16rem;}
+.tonalia-robot-form .tonalia-robot-inputrow textarea {min-height:44px;margin:0;padding:.67rem 0;line-height:1.32;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle,
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send {
+    position:relative;isolation:isolate;display:grid;place-items:center;align-self:center;flex:0 0 44px;
+    width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;
+}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle::before,
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send::before {
+    content:"";position:absolute;width:32px;height:32px;inset:6px;border-radius:50%;z-index:-1;pointer-events:none;
+}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle::before {border:1px solid #a7cae172;background:#c7e3ff1e;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle:hover::before,
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle[aria-expanded="true"]::before {background:#c7e3ff42;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send::before {border:1px solid #8fe6ff;background:linear-gradient(148deg,#22b8ff,#1641c6);box-shadow:0 0 9px #15aaff8c,inset 0 1px 2px #c8f7ff76;}
+.tonalia-robot-form .tonalia-robot-inputrow button > svg {width:18px;height:18px;display:block;}
 </style>
 </head>
 <body class="antialiased">
@@ -818,7 +836,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="tonalia-robot-head"><button class="tonalia-robot-close" type="button" aria-label="Cerrar asistente"><span class="tonalia-aqua-dot" aria-hidden="true">&times;</span></button><h2 id="tonalia-robot-title">Tonali, agente de información</h2><button class="tonalia-robot-expand" type="button" aria-label="Ampliar o reducir la ventana" aria-pressed="false" title="Ampliar o reducir la ventana"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div>
         <span class="tonalia-robot-resize" aria-hidden="true" title="Arrastra para ajustar el tamaño"></span>
         <hr class="tonalia-robot-divider" aria-hidden="true">
-        <div class="tonalia-robot-messages"><p class="tonalia-robot-bubble"><span class="tonalia-robot-sr">Hola, soy Tonali. Puedo ayudarte a encontrar una sección. </span><span class="tonalia-robot-type" aria-hidden="true">Hola, soy Tonali. Puedo ayudarte a encontrar una sección.</span> <span class="tonalia-robot-offer">Si prefieres hablar con un asesor, ¿quieres <button class="tonalia-robot-wa" data-tonalia-mode="whatsapp" type="button">escribirle por WhatsApp</button>?</span></p>
+        <div class="tonalia-robot-messages"><p class="tonalia-robot-bubble"><span class="tonalia-robot-sr">Hola, soy Tonali. ¿Puedo ayudarte a encontrar la información que buscas? ¿Tienes dudas sobre nuestros servicios o qué podemos ofrecerle a tu pyme? </span><span class="tonalia-robot-type" aria-hidden="true">Hola, soy Tonali. ¿Puedo ayudarte a encontrar la información que buscas? ¿Tienes dudas sobre nuestros servicios o qué podemos ofrecerle a tu pyme?</span> <span class="tonalia-robot-offer">¿O prefieres <button class="tonalia-robot-wa" data-tonalia-mode="whatsapp" type="button">escribirnos directamente por WhatsApp</button>? Te puedo ayudar.</span></p>
         <p class="tonalia-robot-bubble tonalia-robot-bubble--user" hidden></p>
         <div aria-live="polite" aria-atomic="true"><div class="tonalia-robot-answer tonalia-robot-bubble" hidden></div><ul class="tonalia-robot-results"></ul></div></div>
         <form class="tonalia-robot-form">
@@ -861,7 +879,7 @@ document.addEventListener('DOMContentLoaded', () => {
         function type() {
             if (!root.open || i >= greeting.length) { finishGreeting(); return; }
             intro.textContent = greeting.slice(0, ++i);
-            timer = setTimeout(type, 24);
+            timer = setTimeout(type, 16);
         }
         type();
     });
@@ -986,7 +1004,7 @@ document.addEventListener('DOMContentLoaded', () => {
         modeStatus.textContent = wa ? 'WhatsApp · Tú confirmas el envío en la app.' : '';
         draftText = null; handoff = null;
         clearReply();
-        if (wa) reply('Dime qué mensaje quieres enviar. Incluye tu nombre, el nombre de tu negocio si aplica y qué necesitas. No compartas contraseñas ni datos bancarios.');
+        if (wa) reply('Dime qué mensaje quieres enviar. Incluye tu nombre, el nombre de tu negocio si aplica y qué necesitas. Te mostraré el borrador para que lo confirmes o lo edites. Después se abrirá WhatsApp y ahí podrás tocar Enviar. No compartas contraseñas ni datos bancarios.');
         toolsOpen(false); field.focus({preventScroll:true});
     }
     toolsToggle.addEventListener('click', () => toolsOpen(toolsMenu.hidden));
@@ -1035,6 +1053,8 @@ document.addEventListener('DOMContentLoaded', () => {
             showDraft(field.value); return;
         }
         const q = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+        const brief = q.replace(/[¿?¡!,.]/g,'').replace(/\s+/g,' ').trim();
+        if (/^(?:(?:si ){1,2}(?:(?:me )?(?:puedes ayudar|ayudas)|ayudame)(?: por favor)?|si(?: por favor)?|ayudame por favor)$/.test(brief)) { setMode('whatsapp'); return; }
         if (!q) return;
         userBubble.textContent = input;
         userBubble.hidden = false; answer.hidden = false;
