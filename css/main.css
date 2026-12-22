@@ -1868,3 +1868,9 @@ body {
         font-size: clamp(2.7rem, 6vw, 5rem) !important;
     }
 }
+
+/* Etapa 2: diámetro del orbe de escritorio, 75% del original. */
+@media (min-width: 1100px) and (orientation: landscape) {
+    .hero.hero-minimal > .hero-sphere,
+    .hero.hero-minimal::after { scale: .75; transform-origin: center; }
+}
