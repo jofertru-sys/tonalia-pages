@@ -119,10 +119,22 @@
  #tonalia-experience .scroll-hero-track .hero-sphere,#tonalia-experience .scroll-hero-track>.hero::after{scale:calc(.75 + .60 * var(--p,0))}
  #tonalia-experience .scroll-hero-track .hero-minimal-grid{translate:0 calc(-24px * var(--p,0));opacity:clamp(.15,calc(1 - 1.02 * var(--p,0)),1)}
  #tonalia-experience .scroll-hero-track .hero-minimal-grid:focus-within{opacity:1}
- #tonalia-experience .exp-creation{min-height:192svh}
+ #tonalia-experience .exp-creation{min-height:210svh;--p:0;--entry:0;--title-scale:calc(.10 + .20 * var(--entry,0) + .70 * clamp(0,calc(var(--p,0) / .52),1));--first-hide:clamp(0,calc((var(--p,0) - .65) / .28),1)}
  #tonalia-experience .exp-creation .creation-art{transform:scale(calc(.82 + .48 * var(--p,1)));transform-origin:47.7% 50%}
- #tonalia-experience .exp-creation .human-hand{transform:translateX(calc((1 - var(--p,1)) * -225px))}
- #tonalia-experience .exp-creation .machine-hand{transform:translateX(calc((1 - var(--p,1)) * 225px))}
- #tonalia-experience .exp-creation .exp-scene-heading{translate:0 calc((1 - var(--p,1)) * 20px);opacity:calc(.67 + .33 * var(--p,1))}
+ #tonalia-experience .exp-creation .human-hand{transform:translate(calc(-225px + 235px * var(--p,0)),calc(-16px * var(--p,0)))}
+ #tonalia-experience .exp-creation .machine-hand{transform:translate(calc(225px - 233px * var(--p,0)),calc(5px * var(--p,0)))}
+ #tonalia-experience .exp-creation .exp-scene-heading{translate:none;opacity:1}
+ #tonalia-experience .exp-creation #creation-title{transform:scale(var(--title-scale));transform-origin:50% 50%}
+ #tonalia-experience .exp-creation .creation-title-first{display:inline-block;clip-path:inset(0 0 calc(var(--first-hide) * 100%) 0);opacity:calc(1 - var(--first-hide));transform:translateY(calc(-.35em * var(--first-hide)))}
+ #tonalia-experience .exp-creation .creation-title-second{display:inline-block;transform:translateY(calc(-.48em * var(--first-hide)))}
+ #tonalia-experience .exp-creation .creation-spark{opacity:clamp(0,calc((var(--p,0) - .87) / .13),1)}
 }
 body:has(#tonalia-robot[open]) #tonalia-experience{background:transparent!important}
+
+/* Centro del giro alineado con el punto medio de los dos renglones del hero. */
+@media(min-width:1351px) and (orientation:landscape){
+ #tonalia-experience .scroll-hero-track>.hero>.hero-sphere,#tonalia-experience .scroll-hero-track>.hero::after{top:var(--orb-title-y,50%);transform:translateY(-50%)}
+}
+@media(min-width:1100px) and (max-width:1350px) and (orientation:landscape){
+ #tonalia-experience .scroll-hero-track>.hero>.hero-sphere{translate:0 var(--orb-grid-shift,0px)}
+}
