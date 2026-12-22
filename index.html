@@ -899,16 +899,52 @@ document.addEventListener('DOMContentLoaded', () => {
         reply('Claro, haz el cambio en la caja. Te mostraré el nuevo borrador antes de abrir WhatsApp.');
         field.focus({preventScroll:true});
     }
+
+    function whatsappLink(url) {
+        const link = document.createElement('a');
+        link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.className = 'tonalia-robot-wa'; link.textContent = 'Abrir borrador en WhatsApp';
+        link.addEventListener('click', () => {
+            handoff = {url, left:false, asked:false};
+        });
+        return link;
+    }
+    function answerSent(ok) {
+        if (!handoff?.asked) return;
+        const url = handoff.url;
+        handoff = null; field.value = '';
+        if (ok) {
+            reply('Gracias por confirmarlo. El equipo de TonalIA te responderá por WhatsApp en cuanto pueda.');
+            return;
+        }
+        reply('Si el chat no abrió, vuelve a abrir el borrador. En computadora, elige WhatsApp Web o la app. Cuando veas tu texto en el chat, pulsa Enviar. ');
+        answer.append(whatsappLink(url)); scrollToReply();
+    }
+    function afterWhatsApp() {
+        if (mode !== 'whatsapp' || !handoff?.left || handoff.asked || document.visibilityState === 'hidden') return;
+        handoff.asked = true;
+        reply('¿Pudiste enviar el mensaje en WhatsApp?');
+        const actions = document.createElement('span'); actions.className = 'tonalia-robot-confirm';
+        for (const [label,ok] of [['Sí, ya lo envié',true],['No, tuve un problema',false]]) {
+            const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+            b.addEventListener('click', () => answerSent(ok)); actions.append(b);
+        }
+        answer.append(actions); scrollToReply();
+    }
+    window.addEventListener('blur', () => { if (handoff) handoff.left = true; });
+    window.addEventListener('focus', afterWhatsApp);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') { if (handoff) handoff.left = true; }
+        else afterWhatsApp();
+    });
     function confirmWhatsApp() {
         const text = draftText;
         if (text === null) return;
         draftText = null; field.value = '';
         const target = new URL(whatsappURL);
         target.searchParams.set('text', text);
-        const link = document.createElement('a');
-        link.href = target.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
-        link.className = 'tonalia-robot-wa'; link.textContent = 'Abrir borrador en WhatsApp';
-        reply('El borrador está listo. Confirma el envío en WhatsApp; desde aquí no se ha enviado. ');
+        const link = whatsappLink(target.href);
+        reply('Al abrirse WhatsApp, pulsa Enviar en ese chat. El equipo de TonalIA te responderá por WhatsApp en cuanto pueda. Si no abrió, toca aquí: ');
         answer.append(link); scrollToReply(); link.click();
     }
     function showDraft(text) {
@@ -921,7 +957,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
             b.addEventListener('click', handler); actions.append(b);
         }
-        answer.append(exact, document.createTextNode('¿Quieres continuar con el mensaje tal cual o hacer un cambio?'), actions);
+        answer.append(exact, document.createTextNode('Si confirmas, se abrirá WhatsApp con tu borrador. Ahí toca Enviar. ¿Quieres continuar tal cual o hacer un cambio?'), actions);
         scrollToReply();
     }
 
@@ -932,7 +968,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputLabel = root.querySelector('#tonalia-robot-input-a11y');
     const field = form.elements.question, send = form.querySelector('.tonalia-robot-send');
     const whatsappURL = 'https://wa.me/525567673177';
-    let mode = 'guide', draftText = null;
+    let mode = 'guide', draftText = null, handoff = null;
     function toolsOpen(open) {
         toolsMenu.hidden = !open; toolsToggle.setAttribute('aria-expanded', String(open));
         if (open) toolsMenu.querySelector('[aria-pressed="true"]').focus();
@@ -948,7 +984,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toolsMenu.querySelectorAll('[data-option]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.option === mode)));
         modeStatus.hidden = !wa;
         modeStatus.textContent = wa ? 'WhatsApp · Tú confirmas el envío en la app.' : '';
-        draftText = null;
+        draftText = null; handoff = null;
         clearReply();
         if (wa) reply('Dime qué mensaje quieres enviar. Incluye tu nombre, el nombre de tu negocio si aplica y qué necesitas. No compartas contraseñas ni datos bancarios.');
         toolsOpen(false); field.focus({preventScroll:true});
@@ -987,6 +1023,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!input) return;
         if (mode === 'whatsapp') {
             const decision = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!,.]/g,'').replace(/\s+/g,' ').trim();
+            if (handoff?.asked) {
+                if (/^(?:si|si (?:ya )?lo envie|ya lo envie|lo envie|si pude)$/.test(decision)) { answerSent(true); return; }
+                if (/^(?:no|no pude(?: enviarlo)?|tuve un problema|no (?:se|me) (?:abrio|envio))$/.test(decision)) { answerSent(false); return; }
+                handoff = null;
+            }
             if (draftText !== null) {
                 if (/^(?:si(?: mandalo(?: asi)?(?: por favor)?| envialo(?: asi)?(?: por favor)?| asi esta bien)?|mandalo(?: asi)?(?: por favor)?|envialo(?: asi)?(?: por favor)?|asi esta bien|confirmo)$/.test(decision)) { confirmWhatsApp(); return; }
                 if (/^(?:no|editar|editalo|cambiar|quiero editar(?:lo)?|quiero (?:hacer un cambio|cambiarlo))$/.test(decision)) { editWhatsApp(); return; }
