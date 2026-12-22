@@ -28,8 +28,8 @@
         @media (max-width: 480px) { .tonalia-contact-field-grid { grid-template-columns: minmax(0,1fr); } }
     </style>
 
-<style id="tonalia-whatsapp-style">
-.tonalia-whatsapp,#close-modal {
+<style id="tonalia-robot-style">
+.tonalia-robot,#close-modal {
     isolation:isolate;
     display:grid;
     place-items:center;
@@ -41,7 +41,7 @@
     -webkit-backdrop-filter:blur(12px) saturate(148%);
     transition: transform .18s ease, filter .18s ease;
 }
-.tonalia-whatsapp::before,#close-modal::before {
+.tonalia-robot::before,#close-modal::before {
     content:"";
     position:absolute;
     inset:8% 13% 49%;
@@ -49,24 +49,24 @@
     pointer-events:none;
     background:linear-gradient(180deg,rgba(255,255,255,.67),rgba(255,255,255,.035));
 }
-.tonalia-whatsapp > svg,#close-modal > span {
+.tonalia-robot > svg,#close-modal > span {
     position:relative;
     filter:drop-shadow(0 1px 2px #0008);
 }
-.tonalia-whatsapp {
-    position:fixed;
-    z-index:30;
-    right:max(1rem,env(safe-area-inset-right));
-    bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+.tonalia-robot {
+    position:relative;
+    margin-inline-start:auto;
+    cursor:pointer;
+    list-style:none;
     width:58px;
     height:58px;
-    border:1px solid #b2ffdfb5;
-    background:radial-gradient(ellipse at 50% 108%,rgba(23,137,101,.30),transparent 65%),linear-gradient(156deg,rgba(3,33,26,.36),rgba(5,44,34,.32) 32%,rgba(0,8,7,.54) 72%,rgba(4,31,24,.34));
-    box-shadow:inset 0 1px 2px #e6fff47d,inset 0 -2px 6px #002b23a3,0 5px 16px #0008,0 0 15px #48e0aa28;
+    border:1px solid #f1eaffc2;
+    background:linear-gradient(146deg,#0d17275e,#08091699 74%),linear-gradient(120deg,#22d3ee82 0%,#38bdf861 43%,#a78bfa85 72%,#e879f993 100%);
+    box-shadow:inset 0 1px 2px #f3eeff78,inset 0 -2px 6px #101020a3,0 5px 16px #0008,0 0 15px #a78bfa40;
     text-decoration:none;
 }
-.tonalia-whatsapp::before {inset:9% 15% 58%;background:linear-gradient(180deg,rgba(203,255,236,.24),rgba(11,61,47,0));}
-.tonalia-whatsapp > svg {width:29px;height:29px;stroke-width:1.8;}
+.tonalia-robot::before {inset:9% 15% 58%;background:linear-gradient(180deg,rgba(225,247,255,.26),rgba(22,17,54,0));}
+.tonalia-robot > svg {width:29px;height:29px;stroke-width:1.8;}
 #close-modal {
     width:44px;
     height:44px;
@@ -75,12 +75,31 @@
     box-shadow:inset 0 1px 2px #ffe4edb5,inset 0 -2px 5px #63122eaa,0 4px 11px #0007;
 }
 #close-modal > span {font-size:1.65rem;font-weight:600;line-height:1;}
-.tonalia-whatsapp:hover,#close-modal:hover {filter:brightness(1.13);transform:translateY(-1px);}
-.tonalia-whatsapp:active,#close-modal:active {transform:scale(.96);}
-.tonalia-whatsapp:focus-visible,#close-modal:focus-visible {outline:2px solid #fff;outline-offset:4px;}
-body:has(#contact-modal[aria-hidden="false"]) .tonalia-whatsapp {visibility:hidden;}
-@media(prefers-reduced-motion:reduce){.tonalia-whatsapp,#close-modal{transition:none;}}
-@media print{.tonalia-whatsapp{display:none;}}
+.tonalia-robot:hover,#close-modal:hover {filter:brightness(1.13);transform:translateY(-1px);}
+.tonalia-robot:active,#close-modal:active {transform:scale(.96);}
+.tonalia-robot:focus-visible,#close-modal:focus-visible {outline:2px solid #fff;outline-offset:4px;}
+body:has(#contact-modal[aria-hidden="false"]) .tonalia-robot {visibility:hidden;}
+@media(prefers-reduced-motion:reduce){.tonalia-robot,#close-modal{transition:none;}}
+@media print{.tonalia-robot{display:none;}}
+
+.tonalia-robot::-webkit-details-marker {display:none}
+.tonalia-robot-wrap {position:fixed;z-index:40;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom,0px));pointer-events:none}
+.tonalia-robot,.tonalia-robot-panel {pointer-events:auto}
+body:has(#contact-modal[aria-hidden="false"]) .tonalia-robot-wrap {visibility:hidden}
+.tonalia-robot-panel {position:absolute;bottom:calc(100% + .75rem);inset-inline-end:0;width:min(22rem,calc(100vw - 2rem));max-height:calc(100dvh - 6.5rem - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;border:1px solid #b7adf362;border-radius:1.15rem;padding:1rem;color:#f6f4ff;background:#101322f2;box-shadow:0 12px 40px #0009;backdrop-filter:blur(16px)}
+.tonalia-robot-panel p {margin:.5rem 0;color:#e5e3f1;font-size:.9rem;line-height:1.45}
+.tonalia-robot-head {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.tonalia-robot-head h2 {font-size:1.05rem;font-weight:750}
+.tonalia-robot-close {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:1.5rem;line-height:1;color:white;border:1px solid #fec6d9a3;background:linear-gradient(158deg,#dc829cb3,#891c45c4 54%,#451027b8);box-shadow:inset 0 1px 3px #ffebf481;cursor:pointer}
+.tonalia-robot-form label {display:block;margin:.6rem 0 .3rem;font-size:.88rem;font-weight:700}
+.tonalia-robot-inputrow {display:flex;gap:.4rem}
+.tonalia-robot-inputrow input {flex:1;min-width:0;border:1px solid #acb4de8f;background:#080a16;color:#fff;border-radius:.6rem;padding:.6rem;font-size:16px}
+.tonalia-robot-inputrow button,.tonalia-robot-wa {min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:#262345;border:1px solid #b3a0fa91;border-radius:.65rem;padding:.45rem .7rem;font-weight:700;font-size:.85rem;text-decoration:none;cursor:pointer}
+.tonalia-robot-wa {width:100%;margin-top:.55rem}
+.tonalia-robot-panel :focus-visible {outline:2px solid #bff4ff;outline-offset:3px}
+.tonalia-robot-results {display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.tonalia-robot-results a {display:inline-flex;align-items:center;min-height:40px;padding:.25rem .55rem;border-radius:.45rem;color:#c3f6ff;background:#173141;text-decoration:underline;font-size:.85rem}
+@media print{.tonalia-robot-wrap{display:none}}
 </style>
 </head>
 <body class="antialiased">
@@ -636,8 +655,53 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 
-<a id="tonalia-whatsapp" class="tonalia-whatsapp" href="https://wa.me/525567673177" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp de TonalIA en otra pestaña">
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.8a8.8 8.8 0 0 1-12.9 7.8L3 21l1.4-4.8a8.8 8.8 0 1 1 16.4-4.4Z"/><path d="M8.7 8c.3-.3.7-.3 1 .1l1 1.5c.2.3.1.6-.1.9l-.6.6c.5 1 1.4 1.9 2.5 2.4l.7-.6c.3-.2.6-.3.9-.1l1.6.9c.4.2.5.7.2 1.1-.4.6-1.1 1-1.9.9-3.3-.5-5.8-2.9-6.3-5.9-.1-.8.3-1.4 1-1.8Z"/></svg>
-</a>
+<details id="tonalia-robot" class="tonalia-robot-wrap">
+    <summary class="tonalia-robot" aria-label="Abrir o cerrar el asistente TonalIA" aria-controls="tonalia-robot-panel">
+        <svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V4m-8 8H2m18 0h2m-13 4c1.5 1.4 4.5 1.4 6 0"/><circle cx="12" cy="3.2" r=".85" fill="currentColor"/><circle cx="8.6" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15.4" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+    </summary>
+    <section class="tonalia-robot-panel" id="tonalia-robot-panel" aria-labelledby="tonalia-robot-title">
+        <div class="tonalia-robot-head"><h2 id="tonalia-robot-title">Asistente TonalIA</h2><button class="tonalia-robot-close" type="button" aria-label="Cerrar asistente">&times;</button></div>
+        <p>Hola. ¿Qué sección estás buscando?</p>
+        <form class="tonalia-robot-form">
+            <label for="tonalia-robot-question">Tu pregunta</label>
+            <div class="tonalia-robot-inputrow"><input id="tonalia-robot-question" name="question" type="search" placeholder="Ej. ¿Dónde configuro mi correo?" maxlength="200" autocomplete="off" required><button type="submit">Buscar</button></div>
+        </form>
+        <div aria-live="polite" aria-atomic="true"><p class="tonalia-robot-answer"></p><ul class="tonalia-robot-results"></ul></div>
+        <a class="tonalia-robot-wa" href="https://wa.me/525567673177" target="_blank" rel="noopener noreferrer">Hablar con un asesor por WhatsApp</a>
+    </section>
+</details>
+<script id="tonalia-robot-code">
+(() => {
+    const root = document.querySelector('#tonalia-robot');
+    const summary = root.querySelector('summary'), form = root.querySelector('form');
+    const answer = root.querySelector('.tonalia-robot-answer'), list = root.querySelector('ul');
+    const routes = [
+        [/correo|buzon|smtp|imap|outlook|thunderbird|contrasena/, 'Guía de correo', '/correo/'],
+        [/blog|articulo|notas|publicaciones/, 'Blog', '/blog/'],
+        [/proyecto|portafolio|casos/, 'Proyectos', '#proyectos-titulo'],
+        [/solucion|servicio|automatiz|integrac/, 'Soluciones', '#soluciones'],
+        [/metodo|como trabajan|mision/, 'Cómo trabajamos', '#mision'],
+        [/sector|clientes|industri/, 'Sectores', '#sectores'],
+        [/contact|cotiz|presupuesto|costo/, 'Contacto', '#contact'],
+        [/privacidad|aviso/, 'Aviso de privacidad', '/aviso-de-privacidad.html'],
+    ];
+    function close() { root.open = false; summary.focus({preventScroll:true}); }
+    root.querySelector('.tonalia-robot-close').addEventListener('click', close);
+    root.addEventListener('keydown', event => { if (root.open && event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); } });
+    list.addEventListener('click', event => { if (event.target.closest('a')) close(); });
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const q = form.elements.question.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+        if (!q) return;
+        const matches = routes.filter(([pattern]) => pattern.test(q));
+        const suggestions = matches.length ? matches.slice(0,3) : [routes[3],routes[6]];
+        answer.textContent = matches.length ? 'Te llevo aquí:' : 'No encontré una sección exacta. Prueba con estas opciones o escribe por WhatsApp.';
+        list.replaceChildren(...suggestions.map(([,label,href]) => {
+            const li=document.createElement('li'), a=document.createElement('a');
+            a.href=href; a.textContent=label; li.append(a); return li;
+        }));
+    });
+})();
+</script>
 </body>
 </html>
