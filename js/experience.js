@@ -39,5 +39,21 @@
  media.addEventListener?.('change',schedule);desktop.addEventListener?.('change',schedule);
  if(title&&'ResizeObserver' in window)new ResizeObserver(schedule).observe(title);
  title?.addEventListener('animationend',schedule);document.fonts?.ready.then(schedule);schedule();
+ // Repeat only the three existing cards; original links are keyboard reachable.
+ const projects=root.querySelector('#proyectos');
+ const group=projects?.querySelector('.project-marquee-group');
+ const track=group?.parentElement;
+ if(group&&track){
+   for(let i=0;i<2;i++){
+     const copy=group.cloneNode(true);
+     copy.classList.add('project-marquee-copy');
+     copy.setAttribute('aria-hidden','true');
+     copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+     copy.querySelectorAll('[aria-labelledby]').forEach(e=>e.removeAttribute('aria-labelledby'));
+     copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
+     track.append(copy);
+   }
+   projects.classList.add('project-marquee-ready');
+ }
  document.getElementById('open-tonali-from-landing')?.addEventListener('click',()=>{const d=document.getElementById('tonalia-robot');if(d&&!d.open)d.querySelector('summary')?.click();});
 })();
