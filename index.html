@@ -178,6 +178,28 @@ body:has(#contact-modal[aria-hidden="false"]) .tonalia-robot-wrap {visibility:hi
 .tonalia-robot-resize::after {content:"";display:block;margin:3px;width:7px;height:7px;border-top:1px solid #c7dcff99;border-left:1px solid #c7dcff99;border-radius:.2rem 0 0 0;}
 .tonalia-robot-sr {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .tonalia-robot-type[data-typing]::after {content:"";margin-left:.11rem;border-right:1px solid #8eeaff;}
+
+/* Compositor de Tonali: campo y envío en una sola cápsula */
+.tonalia-robot-form .tonalia-robot-inputrow {
+    display:flex;align-items:flex-end;gap:.5rem;padding:.35rem .4rem .35rem .95rem;
+    min-height:54px;border:1px solid #d2e4ff72;border-radius:28px;
+    background:linear-gradient(160deg,#16243ecd,#0a1024ba);
+    box-shadow:inset 0 1px 1px #c9dfff20;
+}
+.tonalia-robot-form .tonalia-robot-inputrow:focus-within {border-color:#7ddaff;box-shadow:0 0 0 2px #3abdff38;}
+.tonalia-robot-form .tonalia-robot-inputrow textarea {
+    display:block;border:0;border-radius:0;background:transparent;box-shadow:none;
+    padding:.57rem 0;min-height:40px;max-height:7rem;resize:none;field-sizing:content;
+    font:inherit;font-size:16px;line-height:1.35;color:#fafcff;
+}
+.tonalia-robot-form .tonalia-robot-inputrow textarea:focus {outline:none;}
+.tonalia-robot-form .tonalia-robot-inputrow textarea::placeholder {color:#c4d4ec;opacity:1;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send {
+    align-self:flex-end;width:44px;height:44px;min-height:44px;border:1px solid #8fe6ff;
+    background:radial-gradient(ellipse at 50% 0%,#4edbffb0,transparent 68%),linear-gradient(158deg,#068ee9,#1747c7);
+    color:#fff;box-shadow:0 0 12px #15aaff8c,inset 0 1px 2px #c8f7ff76;
+}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send:hover {filter:brightness(1.16);}
 </style>
 </head>
 <body class="antialiased">
@@ -738,15 +760,15 @@ document.addEventListener('DOMContentLoaded', () => {
         <svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V4m-8 8H2m18 0h2m-13 4c1.5 1.4 4.5 1.4 6 0"/><circle cx="12" cy="3.2" r=".85" fill="currentColor"/><circle cx="8.6" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15.4" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
     </summary>
     <section class="tonalia-robot-panel" id="tonalia-robot-panel" aria-labelledby="tonalia-robot-title">
-        <div class="tonalia-robot-head"><button class="tonalia-robot-close" type="button" aria-label="Cerrar asistente"><span class="tonalia-aqua-dot" aria-hidden="true">&times;</span></button><h2 id="tonalia-robot-title">Asistente TonalIA</h2><button class="tonalia-robot-expand" type="button" aria-label="Ampliar o reducir la ventana" aria-pressed="false" title="Ampliar o reducir la ventana"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div>
+        <div class="tonalia-robot-head"><button class="tonalia-robot-close" type="button" aria-label="Cerrar asistente"><span class="tonalia-aqua-dot" aria-hidden="true">&times;</span></button><h2 id="tonalia-robot-title">Tonali</h2><button class="tonalia-robot-expand" type="button" aria-label="Ampliar o reducir la ventana" aria-pressed="false" title="Ampliar o reducir la ventana"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div>
         <span class="tonalia-robot-resize" aria-hidden="true" title="Arrastra para ajustar el tamaño"></span>
         <hr class="tonalia-robot-divider" aria-hidden="true">
-        <div class="tonalia-robot-messages"><p class="tonalia-robot-bubble"><span class="tonalia-robot-sr">Hola. Puedo ayudarte a encontrar una sección. </span><span class="tonalia-robot-type" aria-hidden="true">Hola. Puedo ayudarte a encontrar una sección.</span> <span class="tonalia-robot-offer">Si prefieres hablar con un asesor, ¿quieres <a class="tonalia-robot-wa" href="https://wa.me/525567673177" target="_blank" rel="noopener noreferrer">escribirle por WhatsApp</a>?</span></p>
+        <div class="tonalia-robot-messages"><p class="tonalia-robot-bubble"><span class="tonalia-robot-sr">Hola, soy Tonali. Puedo ayudarte a encontrar una sección. </span><span class="tonalia-robot-type" aria-hidden="true">Hola, soy Tonali. Puedo ayudarte a encontrar una sección.</span> <span class="tonalia-robot-offer">Si prefieres hablar con un asesor, ¿quieres <a class="tonalia-robot-wa" href="https://wa.me/525567673177" target="_blank" rel="noopener noreferrer">escribirle por WhatsApp</a>?</span></p>
         <p class="tonalia-robot-bubble tonalia-robot-bubble--user" hidden></p>
         <div aria-live="polite" aria-atomic="true"><p class="tonalia-robot-answer tonalia-robot-bubble" hidden></p><ul class="tonalia-robot-results"></ul></div></div>
         <form class="tonalia-robot-form">
-            <label for="tonalia-robot-question">Escribe un mensaje</label>
-            <div class="tonalia-robot-inputrow"><textarea id="tonalia-robot-question" name="question" rows="2" placeholder="¿En qué te puedo ayudar?" maxlength="200" autocomplete="off" required></textarea><button class="tonalia-robot-send" type="submit" aria-label="Enviar mensaje al asistente" title="Enviar mensaje"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button></div>
+            <span id="tonalia-robot-input-a11y" class="tonalia-robot-sr">Chatea con nuestro agente</span>
+            <div class="tonalia-robot-inputrow"><textarea id="tonalia-robot-question" name="question" rows="1" aria-labelledby="tonalia-robot-input-a11y" placeholder="Chatea con nuestro agente" maxlength="200" autocomplete="off" required></textarea><button class="tonalia-robot-send" type="submit" aria-label="Enviar mensaje al asistente" title="Enviar mensaje"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
         </form>
     </section>
 </details>
@@ -816,6 +838,11 @@ document.addEventListener('DOMContentLoaded', () => {
     root.querySelector('.tonalia-robot-close').addEventListener('click', close);
     root.addEventListener('keydown', event => { if (root.open && event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); } });
     list.addEventListener('click', event => { if (event.target.closest('a')) close(); });
+    form.elements.question.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+            event.preventDefault(); form.requestSubmit();
+        }
+    });
     form.addEventListener('submit', event => {
         event.preventDefault();
         const input = form.elements.question.value.trim();
