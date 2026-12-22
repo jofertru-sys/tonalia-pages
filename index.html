@@ -396,7 +396,10 @@ body:has(#tonalia-robot[open]) #navbar-container .tonalia-nav-actions {margin-in
     content:"";position:absolute;top:0;bottom:0;right:1px;width:1px;pointer-events:none;
     background:linear-gradient(180deg,transparent 2%,rgba(var(--electric-cyan-rgb,34,211,238),.28) 36%,rgba(var(--neon-magenta-rgb,217,70,239),.25) 66%,transparent 98%);
 }
-.tonalia-robot-panel .tonalia-robot-divider {display:none;}
+.tonalia-robot-panel .tonalia-robot-divider {
+    display:block;left:10px;right:10px;height:1px;
+    background:linear-gradient(90deg,transparent 0%,rgba(var(--electric-cyan-rgb,34,211,238),.5) 38%,rgba(var(--neon-magenta-rgb,217,70,239),.52) 51%,rgba(var(--neon-amber-rgb,245,158,11),.45) 65%,transparent 100%);
+}
 .tonalia-robot-resize {width:21px;right:0;}
 .tonalia-robot-resize::after {
     top:50%;right:0;width:4px;height:54px;transform:translateY(-50%);border:0;border-radius:999px;
