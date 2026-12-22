@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TonalIA</title>
     <script src="./js/tailwindcss-browser.js?v=local-20260724"></script>
-    <link rel="preload" as="image" href="./hero-1920.webp" imagesrcset="./hero-768.webp 768w, ./hero-1280.webp 1280w, ./hero-1920.webp 1920w" imagesizes="100vw" type="image/webp">
     <link rel="stylesheet" href="./css/tokens.css?v=css-arch-20260615">
     <link rel="stylesheet" href="./css/components.css?v=privacy-clean-20260724">
     <link rel="stylesheet" href="./css/navbar.css?v=nav-mail-outline-20261222">
     <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
     <link rel="stylesheet" href="./css/main.css?v=recursos-etapa5-20261222">
+    <link rel="stylesheet" href="./css/experience.css?v=1">
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=tonalia-1">
     <style>
         #contact-modal { backdrop-filter: blur(9px); background: rgba(0, 0, 0, .58); }
@@ -456,335 +456,33 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
     <!-- Nav -->
     <div id="navbar-container"></div>
 
-    <!-- Hero -->
-    <section class="hero hero-minimal relative min-h-screen px-6 overflow-hidden">
-        <div class="hero-minimal-bg" aria-hidden="true"></div>
-        <img class="hero-sphere" src="./assets/hero-logo-neon.png" alt="" aria-hidden="true">
-        <div class="hero-minimal-grid md:grid md:grid-cols-2 md:items-center md:gap-16">
-            <div class="hero-copy">
-                <h1 class="hero-title hero-title-typewriter animate-fade-in-up" aria-label="Menos costos. Más posibilidades.">
-                    <span data-hero-typewriter-segment>Menos costos. </span><span class="hero-title-accent" data-hero-typewriter-segment>Más posibilidades.</span><span class="hero-typewriter-caret" aria-hidden="true"></span>
-                </h1>
-                <p class="hero-subtitle animate-fade-in-up [animation-delay:160ms]">
-                    Conectamos la inteligencia artificial con las herramientas que ya usas, para que tu equipo recupere tiempo para lo que importa.
-                </p>
-                <div class="hero-actions animate-fade-in-up [animation-delay:260ms]">
-                    <a href="#contact" class="tonalia-button tonalia-button-primary">Solicita un diagnóstico</a>
-                    <a href="#capabilities" class="tonalia-button tonalia-button-secondary">Ver soluciones</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Ecosystem Marquee -->
-    <section id="ai-ecosystem" class="ai-ecosystem" aria-labelledby="ai-ecosystem-title">
-        <div class="ai-ecosystem-inner">
-            <div class="ai-ecosystem-copy">
-                <p class="ai-ecosystem-kicker" id="ai-ecosystem-title">Ecosistema IA conectado</p>
-                <p class="ai-ecosystem-lede">Compatible con herramientas y modelos líderes del ecosistema IA.</p>
-            </div>
-            <div class="ai-ecosystem-marquee" aria-hidden="true">
-                <div class="ai-ecosystem-track">
-                    <span class="ai-ecosystem-badge">OpenAI</span>
-                    <span class="ai-ecosystem-badge">Anthropic</span>
-                    <span class="ai-ecosystem-badge">Google Gemini</span>
-                    <span class="ai-ecosystem-badge">Meta AI</span>
-                    <span class="ai-ecosystem-badge">Mistral AI</span>
-                    <span class="ai-ecosystem-badge">Perplexity</span>
-                    <span class="ai-ecosystem-badge">NVIDIA</span>
-                    <span class="ai-ecosystem-badge">Hugging Face</span>
-                    <span class="ai-ecosystem-badge">LangChain</span>
-                    <span class="ai-ecosystem-badge">Zapier</span>
-                    <span class="ai-ecosystem-badge">Make</span>
-                    <span class="ai-ecosystem-badge">WhatsApp Business</span>
-                    <span class="ai-ecosystem-badge">Notion</span>
-                    <span class="ai-ecosystem-badge">Slack</span>
-                    <span class="ai-ecosystem-badge">Google Workspace</span>
-                    <span class="ai-ecosystem-badge">Microsoft 365</span>
-                    <span class="ai-ecosystem-badge">OpenAI</span>
-                    <span class="ai-ecosystem-badge">Anthropic</span>
-                    <span class="ai-ecosystem-badge">Google Gemini</span>
-                    <span class="ai-ecosystem-badge">Meta AI</span>
-                    <span class="ai-ecosystem-badge">Mistral AI</span>
-                    <span class="ai-ecosystem-badge">Perplexity</span>
-                    <span class="ai-ecosystem-badge">NVIDIA</span>
-                    <span class="ai-ecosystem-badge">Hugging Face</span>
-                    <span class="ai-ecosystem-badge">LangChain</span>
-                    <span class="ai-ecosystem-badge">Zapier</span>
-                    <span class="ai-ecosystem-badge">Make</span>
-                    <span class="ai-ecosystem-badge">WhatsApp Business</span>
-                    <span class="ai-ecosystem-badge">Notion</span>
-                    <span class="ai-ecosystem-badge">Slack</span>
-                    <span class="ai-ecosystem-badge">Google Workspace</span>
-                    <span class="ai-ecosystem-badge">Microsoft 365</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <span id="problema" class="nav-anchor" aria-hidden="true"></span>
-
-    <!-- Pain Points / Essence -->
-    <section id="essence" class="py-32 px-6 max-w-5xl mx-auto">
-        <div class="grid md:grid-cols-2 gap-8 lg:gap-12 md:items-stretch">
-            <div class="animate-fade-in-up">
-                <h3 class="text-4xl md:text-5xl font-medium leading-tight mb-8">
-                    Tu negocio no necesita más herramientas.<br><span style="color: #ffb23f; text-shadow: 0 0 10px rgba(255, 178, 63, 0.18);">Necesita que trabajen juntas.</span>
-                </h3>
-                <p class="text-lg text-gray-400 font-light leading-relaxed">Muchos negocios ya usan formularios, WhatsApp, correo, hojas de cálculo o CRM. El problema es que cada pieza vive por separado: los mensajes se pierden, el seguimiento depende de la memoria y las tareas repetitivas consumen horas que podrían usarse para atender mejor a los clientes.</p>
-            </div>
-            <div class="glass flex w-full flex-col justify-center gap-6 p-6 lg:p-8 rounded-[2rem] animate-fade-in-up [animation-delay:300ms]">
-                <div class="flex items-start space-x-4">
-                    <span class="text-[#FF00AA]/70 text-xl">✕</span>
-                    <p class="text-lg text-gray-300 font-light leading-relaxed">Tareas manuales que roban tiempo cada semana.</p>
-                </div>
-                <div class="flex items-start space-x-4">
-                    <span class="text-[#FF00AA]/70 text-xl">✕</span>
-                    <p class="text-lg text-gray-300 font-light leading-relaxed">Mensajes e información repartidos entre varias plataformas.</p>
-                </div>
-                <div class="flex items-start space-x-4">
-                    <span class="text-[#FF00AA]/70 text-xl">✕</span>
-                    <p class="text-lg text-gray-300 font-light leading-relaxed">Seguimiento incompleto que deja oportunidades sin atender.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <span id="soluciones" class="nav-anchor" aria-hidden="true"></span>
-
-    <!-- Capabilities / Bento Grid: etapa 3, oferta comercial -->
-    <section id="capabilities" class="py-16 px-6 text-center bg-[#02030c]" aria-labelledby="offer-solutions-title">
-        <div class="max-w-6xl mx-auto w-full">
-            <div class="text-center mb-20">
-                <h3 id="offer-solutions-title" class="text-4xl md:text-5xl font-semibold">Soluciones <span style="color: #3fffa3; text-shadow: 0 0 10px rgba(63, 255, 163, 0.18);">integradas</span></h3>
-                <p class="offer-intro text-gray-400 font-light">Agentes que trabajan. Personas que deciden.</p>
-            </div>
-            <div class="bento-grid offer-solutions-grid mt-16 mx-auto">
-                <article class="bento-item bento-item-large solution-automation glass rounded-[2rem]" id="oferta-automation" data-editorial-id="web.offer.automation">
-                    <div class="bento-header">
-                        <div class="icon-matte"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h10m0 0-3-3m3 3-3 3M17 17H7m0 0 3-3m-3 3 3 3"/></svg></div>
-                        <h4 class="text-2xl font-medium mb-4">Automatización e integración</h4>
-                    </div>
-                    <p class="text-gray-400 font-light leading-relaxed">Haz que tus herramientas trabajen juntas. Conecta formularios, hojas de cálculo, correos y sistemas para evitar capturas dobles y dedicar menos tiempo a tareas repetitivas.</p>
-                    <div class="solution-chips"><span class="solution-chip offer-status">A medida</span><span class="solution-chip">Procesos</span><span class="solution-chip">Integraciones</span><span class="solution-chip">Seguimiento</span></div>
-                </article>
-                <article class="bento-item solution-ai glass rounded-[2rem]" id="oferta-command" data-editorial-id="web.offer.command">
-                    <div class="bento-header">
-                        <div class="icon-matte"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 9h18M8 13h3v3H8zM14 13h3m-3 3h3"/></svg></div>
-                        <h4 class="text-2xl font-medium mb-4">TonalIA Command</h4>
-                    </div>
-                    <p class="text-gray-400 font-light leading-relaxed">Agentes por departamento y un espacio para preguntar, consultar tareas y tomar decisiones. Los tableros con chat se están preparando.</p>
-                    <div class="solution-chips"><span class="solution-chip offer-status">En desarrollo</span><span class="solution-chip">Agentes</span><span class="solution-chip">Tableros</span></div>
-                </article>
-                <article class="bento-item solution-web glass rounded-[2rem]" id="oferta-desk" data-editorial-id="web.offer.desk">
-                    <div class="bento-header">
-                        <div class="icon-matte"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v12H8l-4 4V5zM8 9h8M8 13h5"/></svg></div>
-                        <h4 class="text-2xl font-medium mb-4">TonalIA Desk</h4>
-                    </div>
-                    <p class="text-gray-400 font-light leading-relaxed">Una forma de ordenar solicitudes, incidencias y seguimiento. Trabajamos en un servicio de soporte administrado con responsables y prioridades claras.</p>
-                    <div class="solution-chips"><span class="solution-chip offer-status">Piloto interno</span><span class="solution-chip">Soporte</span><span class="solution-chip">Incidencias</span></div>
-                </article>
-                <article class="bento-item solution-connected glass rounded-[2rem]" id="oferta-audit" data-editorial-id="web.offer.audit">
-                    <div class="bento-header">
-                        <div class="icon-matte"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h9l3 3v15H6zM14 3v4h4M9 12l2 2 4-4M9 17h6"/></svg></div>
-                        <h4 class="text-2xl font-medium mb-4">TonalIA Audit</h4>
-                    </div>
-                    <p class="text-gray-400 font-light leading-relaxed">Revisa documentos, respaldos y sistemas para encontrar pendientes e inconsistencias con evidencia. Tu equipo decide qué corregir.</p>
-                    <div class="solution-chips"><span class="solution-chip offer-status">A medida</span><span class="solution-chip">Documentos</span><span class="solution-chip">Revisión</span></div>
-                </article>
-                <article class="bento-item solution-ai glass rounded-[2rem]" id="oferta-vault" data-editorial-id="web.offer.vault">
-                    <div class="bento-header">
-                        <div class="icon-matte"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 11V8a5 5 0 1 1 10 0v3M5 11h14v10H5zM12 15v3"/></svg></div>
-                        <h4 class="text-2xl font-medium mb-4">TonalIA Vault</h4>
-                    </div>
-                    <p class="text-gray-400 font-light leading-relaxed">Exploramos opciones de IA privada o dedicada según tus necesidades, presupuesto y controles de acceso. La solución se define y valida contigo.</p>
-                    <div class="solution-chips"><span class="solution-chip offer-status">Diseño a medida</span><span class="solution-chip">Privacidad</span><span class="solution-chip">Control</span></div>
-                </article>
-            </div>
-            <span id="servicios" class="nav-anchor" aria-hidden="true"></span>
-            <div class="text-center offer-services-head">
-                <h3 id="offer-services-title" class="text-4xl md:text-5xl font-semibold">Servicios <span style="color: #f847cf; text-shadow: 0 0 10px rgba(248, 71, 207, 0.18);">que te acompañan</span></h3>
-                <p class="offer-intro text-gray-400 font-light">Lo esencial para que tu negocio esté conectado y siga funcionando.</p>
-            </div>
-            <div class="bento-grid offer-services-grid mx-auto" aria-labelledby="offer-services-title">
-                <article class="bento-item solution-automation glass rounded-[2rem]" id="oferta-web" data-editorial-id="web.offer.web">
-                    <div class="bento-header">
-                        <div class="icon-matte"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 9h18M8 13l-2 2 2 2M16 13l2 2-2 2"/></svg></div>
-                        <h4 class="text-2xl font-medium mb-4">Desarrollo web</h4>
-                    </div>
-                    <p class="text-gray-400 font-light leading-relaxed">Construimos sitios profesionales y conectamos las herramientas que tu negocio necesita. Cada proyecto se prueba y se entrega con el alcance acordado.</p>
-                    <div class="solution-chips"><span class="solution-chip offer-status">Disponible a medida</span><span class="solution-chip">Sitios</span><span class="solution-chip">Sistemas</span></div>
-                </article>
-                <article class="bento-item solution-web glass rounded-[2rem]" id="oferta-hosting" data-editorial-id="web.offer.hosting">
-                    <div class="bento-header">
-                        <div class="icon-matte"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 7l9 6 9-6"/></svg></div>
-                        <h4 class="text-2xl font-medium mb-4">Hosting y correo administrado</h4>
-                    </div>
-                    <p class="text-gray-400 font-light leading-relaxed">Te ayudamos a administrar dominios, alojamiento y correo en los servicios contratados por tu empresa. Sujeto a las condiciones del proveedor y a las pruebas de entrega.</p>
-                    <div class="solution-chips"><span class="solution-chip offer-status">En validación</span><span class="solution-chip">Dominios</span><span class="solution-chip">Correo</span></div>
-                </article>
-                <article class="bento-item solution-connected glass rounded-[2rem]" id="oferta-equipment" data-editorial-id="web.offer.equipment">
-                    <div class="bento-header">
-                        <div class="icon-matte"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18v12H3zM8 20h8M12 16v4M7 8h2m2 0h6M7 12h2m2 0h6"/></svg></div>
-                        <h4 class="text-2xl font-medium mb-4">Equipos y sucursales</h4>
-                    </div>
-                    <p class="text-gray-400 font-light leading-relaxed">Organiza el inventario y conoce el estado técnico de tus equipos. Revisiones y soporte remoto con autorización, sin vigilar a las personas.</p>
-                    <div class="solution-chips"><span class="solution-chip offer-status">A medida</span><span class="solution-chip">Inventario</span><span class="solution-chip">Continuidad</span></div>
-                </article>
-            </div>
-        </div>
-    </section>
-    <!-- Selected Works -->
-    <span id="enfoque" class="nav-anchor" aria-hidden="true"></span>
-
-    <section id="work" class="py-32 px-6 bg-[#000108]">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-20">
-                <h3 class="text-4xl md:text-5xl font-semibold"><span class="text-white">Enfoque humano</span> <span style="color: #f847cf; text-shadow: 0 0 10px rgba(248, 71, 207, 0.18);">y no solo tecnología</span></h3>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-12">
-                <!-- Project 1 -->
-                <div class="group editorial-card animate-fade-in-up">
-                    <div class="editorial-card-image-wrapper">
-                        <div class="work-frame overflow-hidden rounded-[var(--tonalia-radius-card)] h-48 md:h-56 bg-[#050816]">
-                            <img src="./assets/projects/project-office-1.jpg" alt="Project 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
-                        </div>
-                        <div class="editorial-image-overlay"></div>
-                    </div>
-                    <div class="editorial-card-content">
-                        <h4 class="text-2xl font-medium mb-1">Integración de Sistemas</h4>
-                        <p class="metric font-medium  mb-3">Procesos conectados</p>
-                        <p class="text-gray-300 font-light">                    Integramos tus plataformas y aplicaciones, eliminando silos de información para procesos fluidos.</p>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="group editorial-card animate-fade-in-up [animation-delay:200ms]">
-                    <div class="editorial-card-image-wrapper">
-                        <div class="work-frame overflow-hidden rounded-[var(--tonalia-radius-card)] h-48 md:h-56 bg-[#050816]">
-                            <img src="./assets/projects/project-office-2.jpg" alt="Project 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
-                        </div>
-                        <div class="editorial-image-overlay"></div>
-                    </div>
-                    <div class="editorial-card-content">
-                        <h4 class="text-2xl font-medium mb-1">Consultoría Tecnológica</h4>
-                        <p class="metric font-medium  mb-3">Transformación sostenible</p>
-                        <p class="text-gray-300 font-light">                    Asesoramos a empresas en su transformación digital con soluciones prácticas y sostenibles.</p>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="group editorial-card animate-fade-in-up [animation-delay:400ms]">
-                    <div class="editorial-card-image-wrapper">
-                        <div class="work-frame overflow-hidden rounded-[var(--tonalia-radius-card)] h-48 md:h-56 bg-[#050816]">
-                            <img src="./assets/projects/project-ai.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
-                        </div>
-                        <div class="editorial-image-overlay"></div>
-                    </div>
-                    <div class="editorial-card-content">
-                        <h4 class="text-2xl font-medium mb-1">Análisis antes de implementar</h4>
-                        <p class="metric font-medium  mb-3">Impacto operativo real</p>
-                        <p class="text-gray-300 font-light">                    Analizamos a fondo tus procesos, identificando cuellos de botella para diseñar soluciones con impacto real, no solo tendencias.</p>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="group editorial-card animate-fade-in-up [animation-delay:600ms]">
-                    <div class="editorial-card-image-wrapper">
-                        <div class="work-frame overflow-hidden rounded-[var(--tonalia-radius-card)] h-48 md:h-56 bg-[#050816]">
-                            <img src="./assets/projects/project-tech.jpg" alt="Project 4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
-                        </div>
-                        <div class="editorial-image-overlay"></div>
-                    </div>
-                    <div class="editorial-card-content">
-                        <h4 class="text-2xl font-medium mb-1">Estrategia, automatización e IA</h4>
-                        <p class="metric font-medium  mb-3">Problemas concretos</p>
-                        <p class="text-gray-300 font-light">                    Estrategia, Automatización e IA: Maximizamos tu productividad y eficiencia operativa a través de soluciones inteligentes.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Etapa 4: industrias y Academia -->
-    <span id="industrias" class="nav-anchor" aria-hidden="true"></span>
-    <section id="market-offer" class="py-16 px-6 text-center" aria-labelledby="industry-title">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 id="industry-title" class="text-4xl md:text-5xl font-semibold">Cada industria. <span class="market-accent-cyan">Sus propios retos.</span></h2>
-                <p class="market-intro text-gray-400 font-light">Ejemplos de lo que podemos diseñar contigo; no representan clientes ni resultados medidos.</p>
-            </div>
-            <div class="bento-grid market-grid">
-                <article class="bento-item market-card" style="--market-rgb:57,255,136" data-editorial-id="web.industry.contabilidad">
-                    <h3 class="text-2xl font-semibold">Contabilidad y conciliación</h3>
-                    <p class="text-gray-400 font-light">Reúne facturas, pagos y movimientos para detectar diferencias y preparar revisiones. La validación final sigue en manos de tu contador.</p>
-                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
-                </article>
-                <article class="bento-item market-card" style="--market-rgb:34,211,238" data-editorial-id="web.industry.logistica">
-                    <h3 class="text-2xl font-semibold">Logística y comercio exterior</h3>
-                    <p class="text-gray-400 font-light">Ordena documentos, fechas y seguimiento de embarques para detectar excepciones y saber qué necesita atención.</p>
-                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
-                </article>
-                <article class="bento-item market-card" style="--market-rgb:217,70,239" data-editorial-id="web.industry.sucursales">
-                    <h3 class="text-2xl font-semibold">Negocios multisucursal</h3>
-                    <p class="text-gray-400 font-light">Conecta reportes de sucursales, inventario y soporte. Identifica pendientes y compara la información disponible sin multiplicar hojas de cálculo.</p>
-                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
-                </article>
-                <article class="bento-item market-card" style="--market-rgb:245,158,11" data-editorial-id="web.industry.inmobiliarias">
-                    <h3 class="text-2xl font-semibold">Inmobiliarias</h3>
-                    <p class="text-gray-400 font-light">Organiza consultas, citas y expedientes. Da seguimiento a las oportunidades sin depender de la memoria ni duplicar datos.</p>
-                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
-                </article>
-            </div>
-            <span id="academia" class="nav-anchor" aria-hidden="true"></span>
-            <div class="text-center market-academy-head">
-                <h2 id="academy-title" class="text-4xl md:text-5xl font-semibold">Aprende a crear <span class="market-accent-pink">tus propios agentes.</span></h2>
-                <p class="market-intro text-gray-400 font-light">TonalIA Academia · Aprendizaje para personas y equipos que quieren entender y aplicar la IA.</p>
-            </div>
-            <article class="bento-item market-card market-academy" style="--market-rgb:217,70,239" aria-labelledby="academy-card-title" data-editorial-id="web.academy">
-                <h3 id="academy-card-title" class="text-2xl font-semibold">Aprende haciendo</h3>
-                <p>Estamos preparando cursos en línea, capacitación empresarial y seminarios. El primer tema será cómo construir y utilizar agentes con Hermes.</p>
-                <div class="solution-chips"><span class="solution-chip">En preparación</span><span class="solution-chip">Cursos</span><span class="solution-chip">Talleres</span><span class="solution-chip">Seminarios</span></div>
-                <div class="market-actions"><a class="tonalia-button tonalia-button-secondary" href="./blog/">Explora el blog</a><a class="tonalia-button tonalia-button-primary" href="#contact">Conversemos</a></div>
-            </article>
-        </div>
-    </section>
-
-    <!-- Etapa 5: recursos, calculadora y demostración ficticia -->
-    <span id="recursos" class="nav-anchor" aria-hidden="true"></span>
-    <section id="resource-panel" class="py-16 px-6 text-center" aria-labelledby="resource-title">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 id="resource-title" class="text-4xl md:text-5xl font-semibold">Pregunta. Calcula. <span class="resource-accent">Decide.</span></h2>
-                <p class="resource-intro text-gray-400 font-light">Explora las posibilidades de tu negocio antes de invertir.</p>
-            </div>
-            <div class="resource-grid">
-                <article class="bento-item resource-card" style="--resource-rgb:34,211,238" aria-labelledby="calc-title">
-                    <div class="resource-card-head">
-                        <h3 id="calc-title" class="text-2xl font-semibold">Calcula el valor de tu tiempo</h3>
-                        <span class="solution-chip">Ejemplo editable</span>
-                    </div>
-                    <p class="resource-caption">Introduce tus propios supuestos. Los valores iniciales son ficticios y no son una cotización de TonalIA.</p>
-                    <form id="tonalia-savings-form" autocomplete="off">
-                        <div class="resource-fields">
-                            <label>Costo mensual total por puesto (MXN)<input name="salary" type="number" min="0" max="1000000000" step="1" value="18000" required></label>
-                            <label>Horas de trabajo al mes<input name="hours" type="number" min="1" max="744" step="1" value="160" required></label>
-                            <label>Horas que esperas liberar al mes<input name="freed" type="number" min="0" max="744" step="1" value="20" required></label>
-                            <label>Inversión inicial estimada (MXN)<input name="initial" type="number" min="0" max="1000000000" step="1" value="12000" required></label>
-                            <label>Mensualidad estimada (MXN)<input name="monthly" type="number" min="0" max="1000000000" step="1" value="1200" required></label>
-                        </div>
-                        <button type="reset" class="resource-reset">Restablecer ejemplo</button>
-                        <p id="resource-calc-error" class="resource-error" role="status" hidden>Revisa los valores: las horas liberadas no pueden superar las horas trabajadas.</p>
-                        <div class="resource-results" aria-live="polite">
-                            <div><span>Valor mensual del tiempo</span><output id="resource-time">—</output></div>
-                            <div><span>Valor neto mensual estimado</span><output id="resource-net">—</output></div>
-                            <div><span>Recuperación estimada</span><output id="resource-payback">—</output></div>
-                        </div>
-                    </form>
-                    <p class="resource-disclaimer">Valor = costo mensual × horas liberadas ÷ horas trabajadas. Neto = valor − mensualidad. Recuperación = inversión inicial ÷ neto positivo. Es capacidad de trabajo equivalente, no ahorro de efectivo garantizado. No incluye impuestos ni otros costos. No guardamos los datos de este cálculo.</p>
-                </article>
-                <article id="demo-command" class="bento-item resource-card" style="--resource-rgb:217,70,239" aria-labelledby="demo-title">
+<!-- Inicio experiencia visual · contenido editable desde Obsidian -->
+<main id="tonalia-experience">
+<section class="exp-act exp-brand" data-act="1" aria-labelledby="exp-title">
+<div class="exp-stage exp-brand-stage">
+<div class="exp-brand-geometry" aria-hidden="true"><svg viewBox="0 0 700 700" fill="none" stroke="#b3a17d"><circle cx="350" cy="350" r="306"/><circle cx="350" cy="350" r="247"/><circle cx="350" cy="350" r="178"/><circle cx="350" cy="172" r="178"/><circle cx="350" cy="528" r="178"/><path d="M350 44L615 503H85Z M350 656L85 197H615Z"/><path d="M44 350H656M350 44V656" opacity=".4"/></svg><img src="./assets/hero-logo-neon.png" alt="" decoding="async"></div>
+<div class="exp-brand-copy"><p class="exp-kicker">Inteligencia · tecnología · humanidad</p><h1 id="exp-title">Menos costos.<br><em>Más posibilidades.</em></h1><p class="exp-lead">Conectamos la inteligencia artificial con las herramientas que ya usas, para que tu equipo recupere tiempo para lo que importa.</p><a class="exp-cta" href="#contact">Solicita un diagnóstico <span aria-hidden="true">↗</span></a><a class="exp-secondary" href="#soluciones">Ver soluciones ↓</a></div>
+<div class="exp-caption"><span>I / VII</span><span>Desplázate para descubrir</span></div>
+</div></section>
+<span id="problema" class="nav-anchor" aria-hidden="true"></span><section id="essence" class="exp-act exp-creation exp-pinned" data-act="2" aria-labelledby="creation-title"><div class="exp-stage">
+<div class="exp-scene-heading"><p class="exp-kicker">II · Inteligencia y agentes</p><h2 id="creation-title">Agentes que trabajan.<br><em>Personas que deciden.</em></h2></div>
+<div class="creation-visual"><svg class="creation-art" viewBox="0 180 1400 450" role="img" aria-label="Dos manos inspiradas en La creación de Adán se acercan sin tocarse">
+<defs><clipPath id="human-cut"><path d="M0 350 Q60 336 92 311 L146 296 Q184 278 222 260 Q273 249 319 264 L389 275 L450 277 Q502 277 529 313 L578 332 Q602 343 624 382 L658 420 Q654 432 642 430 L614 411 L588 384 L589 428 L611 477 Q603 490 582 478 L565 459 L559 482 Q544 494 533 480 L518 453 Q501 491 480 492 L461 481 L459 469 Q423 471 393 449 L341 426 Q302 401 288 363 Q276 353 261 378 L181 439 L0 587 Z"/></clipPath>
+<clipPath id="machine-cut"><path d="M1400 210 L1350 230 L1279 247 L1202 269 L1142 269 L1087 288 L1035 310 L965 313 L912 333 L857 350 L812 360 L771 356 Q749 356 733 370 L682 386 Q670 399 682 408 Q708 420 736 406 L771 398 Q799 390 832 405 L847 432 L815 449 Q794 463 808 477 Q812 489 827 490 L852 487 L831 514 L829 550 Q830 575 847 575 Q861 575 864 551 L880 525 L895 501 L902 499 L900 536 Q900 562 920 565 L937 553 L941 523 Q960 543 970 524 L978 510 L970 486 L989 472 Q1045 450 1085 423 L1140 421 L1220 433 L1300 433 L1400 435 Z"/></clipPath>
+<filter id="cool-hand"><feColorMatrix type="matrix" values=".38 .45 .17 0 .01 .25 .55 .20 0 .03 .18 .55 .27 0 .10 0 0 0 1 0"/></filter>
+<radialGradient id="spark-light"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffe9b0"/><stop offset=".45" stop-color="#deb274" stop-opacity=".55"/><stop offset="1" stop-color="#dfbc75" stop-opacity="0"/></radialGradient></defs>
+<g class="human-hand"><image href="./assets/experience/creacion-adan.webp" width="1400" height="1047" clip-path="url(#human-cut)"/></g>
+<g class="machine-hand"><image href="./assets/experience/creacion-adan.webp" width="1400" height="1047" clip-path="url(#machine-cut)" filter="url(#cool-hand)"/><g clip-path="url(#machine-cut)" fill="none" stroke="#cde6ef" stroke-width="2" opacity=".55"><path d="M680 397H757L800 382H875L970 343H1060L1120 307H1400M840 469L920 433H1008L1072 401H1400M861 551L872 505L965 462H1115L1155 412M1014 357L1050 379H1219L1260 340H1400"/><circle cx="875" cy="382" r="6"/><circle cx="970" cy="343" r="6"/><circle cx="1008" cy="433" r="6"/><circle cx="1115" cy="462" r="6"/></g></g>
+<g class="creation-spark"><circle cx="668" cy="404" r="100" fill="url(#spark-light)"/><path d="M668 375V433M639 404H697M649 385L687 423M649 423L687 385" stroke="#fff1c2" stroke-width="2" stroke-linecap="round"/><circle cx="668" cy="404" r="5" fill="white"/></g></svg><div class="creation-labels"><span>Inteligencia humana</span><span>Inteligencia artificial</span></div></div>
+<div class="exp-scene-foot"><p>La tecnología no sustituye el criterio humano. Lo amplifica.</p><p class="exp-credit">Detalle de <a href="https://commons.wikimedia.org/wiki/File:Creation_of_Adam_(Michelangelo)_Detail.jpg" target="_blank" rel="noopener">La creación de Adán</a>, Miguel Ángel · dominio público. Adaptación visual de TonalIA.</p></div>
+</div></section>
+<span id="soluciones" class="nav-anchor" aria-hidden="true"></span><section id="capabilities" class="exp-act exp-integration exp-pinned" data-act="3" aria-labelledby="integration-title"><div class="exp-stage">
+<div class="exp-scene-heading"><p class="exp-kicker">III · Automatización e integración</p><h2 id="integration-title">Que tus herramientas<br><em>trabajen por ti.</em></h2></div>
+<div class="flow-visual"><svg viewBox="0 0 1000 440" class="integrate-art" aria-hidden="true"><defs><linearGradient id="flow-gold"><stop stop-color="#9b7f4e"/><stop offset=".55" stop-color="#fbe5b0"/><stop offset="1" stop-color="#76979a"/></linearGradient><radialGradient id="flow-core"><stop stop-color="#fef0c6"/><stop offset=".15" stop-color="#bd9d62"/><stop offset="1" stop-color="#c6a467" stop-opacity="0"/></radialGradient></defs><g stroke="#6e634e" opacity=".27" fill="none"><circle cx="500" cy="220" r="180"/><circle cx="500" cy="220" r="130"/><circle cx="500" cy="220" r="76"/><circle cx="500" cy="90" r="130"/><circle cx="500" cy="350" r="130"/><path d="M500 28L666 316H334Z M500 412L334 124H666Z"/></g><g class="flow-lines" fill="none" stroke="url(#flow-gold)" stroke-width="2" stroke-linecap="round"><path pathLength="1" d="M100 95H255Q285 95 310 125L433 202"/><path pathLength="1" d="M100 345H255Q285 345 310 315L433 238"/><path pathLength="1" d="M900 95H745Q715 95 690 125L567 202"/><path pathLength="1" d="M900 345H745Q715 345 690 315L567 238"/><path pathLength="1" d="M500 45V145M500 295V395"/></g><circle class="flow-spark" cx="500" cy="220" r="104" fill="url(#flow-core)"/><circle cx="500" cy="220" r="42" fill="#10100f" stroke="#d5be8e"/><path d="M500 194L523 220L500 246L477 220Z" fill="none" stroke="#f4d89c" stroke-width="2"/><g fill="#e7d5b0" stroke="#574b33" stroke-width="1" class="flow-endpoints"><circle cx="100" cy="95" r="10"/><circle cx="100" cy="345" r="10"/><circle cx="900" cy="95" r="10"/><circle cx="900" cy="345" r="10"/><circle cx="500" cy="45" r="7"/><circle cx="500" cy="395" r="7"/></g></svg><div class="flow-labels"><span>Correo</span><span>Documentos</span><span>Registros</span><span>Seguimiento</span></div></div>
+<div class="exp-scene-foot"><p>Conecta los procesos que ya existen. Menos capturas repetidas, menos errores y más tiempo.</p><a class="experience-link" href="./blog/servicios/automatizacion/">Descubre la automatización <span aria-hidden="true">↗</span></a></div>
+</div></section>
+<section class="exp-act exp-command" data-act="4" aria-labelledby="command-title"><div class="exp-stage exp-command-grid"><div><p class="exp-kicker">IV · Command · En desarrollo</p><h2 id="command-title">Tu empresa<br>tiene respuestas.<br><em>Solo pregunta.</em></h2><p class="exp-lead">Imagina consultar las tareas, los indicadores y las excepciones de tu departamento desde un solo lugar.</p><a class="experience-link" href="./blog/servicios/command/">Conoce Command <span aria-hidden="true">↗</span></a></div>
+<div class="exp-command-screen"><article id="demo-command" class="bento-item resource-card" style="--resource-rgb:217,70,239" aria-labelledby="demo-title">
                     <div class="resource-card-head"><h3 id="demo-title" class="text-2xl font-semibold">Una mirada a Command</h3><span class="solution-chip">Demo ficticia</span></div>
                     <p class="resource-caption">Así podría verse un espacio de trabajo con indicadores y conversación. Simulación local; no está conectada a una IA ni a datos reales.</p>
                     <div class="resource-demo-board" aria-label="Indicadores ficticios de ejemplo">
@@ -801,20 +499,10 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
                             <button type="button" data-resource-demo="next">¿Qué sigue?</button>
                         </div>
                     </div>
-                </article>
-            </div>
-            <div class="resource-links">
-                <a href="./blog/" class="tonalia-button tonalia-button-secondary">Artículos y recursos gratuitos</a>
-                <a href="./correo/" class="tonalia-button tonalia-button-secondary">Guías de correo</a>
-                <a href="#contact" class="tonalia-button tonalia-button-primary">Hablemos de tu negocio</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Clients / Social Proof -->
-    <span id="sectores" class="nav-anchor" aria-hidden="true"></span>
-
-    <section id="clients" class="sectors-panel" aria-labelledby="sectors-title">
+                </article></div></div></section>
+<span id="enfoque" class="nav-anchor" aria-hidden="true"></span><span id="servicios" class="nav-anchor" aria-hidden="true"></span><section id="work" class="exp-act exp-web" data-act="5" aria-labelledby="web-title"><div class="exp-stage exp-web-grid"><div class="exp-web-copy"><p class="exp-kicker">V · Diseño y dirección creativa</p><h2 id="web-title">Tu negocio.<br><em>Abierto al mundo.</em></h2><p class="exp-lead">Sitios profesionales, identidad visual y experiencias digitales creadas a medida. La forma importa tanto como la función.</p><a class="experience-link" href="./blog/servicios/desarrollo-web/">Diseña tu presencia digital <span aria-hidden="true">↗</span></a></div><div class="exp-photo"><img src="./assets/projects/project-office-2.jpg" alt="Espacio de trabajo contemporáneo, imagen ilustrativa" loading="lazy" decoding="async"><div class="exp-photo-overlay"></div><span>Dirección visual · imagen ilustrativa</span></div></div></section>
+<section class="exp-directory" aria-labelledby="directory-title"><p class="exp-kicker">Explora nuestra oferta</p><h2 id="directory-title">Soluciones para negocios reales</h2><div class="exp-directory-list"><a id="oferta-automation" class="experience-link" href="./blog/servicios/automatizacion/"><span id="web.offer.automation" class="exp-compat-anchor" aria-hidden="true"></span>Automatización e integración <span aria-hidden="true">↗</span></a><a id="oferta-command" class="experience-link" href="./blog/servicios/command/"><span id="web.offer.command" class="exp-compat-anchor" aria-hidden="true"></span>TonalIA Command <span aria-hidden="true">↗</span></a><a id="oferta-desk" class="experience-link" href="./blog/servicios/desk/"><span id="web.offer.desk" class="exp-compat-anchor" aria-hidden="true"></span>TonalIA Desk <span aria-hidden="true">↗</span></a><a id="oferta-audit" class="experience-link" href="./blog/servicios/audit/"><span id="web.offer.audit" class="exp-compat-anchor" aria-hidden="true"></span>TonalIA Audit <span aria-hidden="true">↗</span></a><a id="oferta-vault" class="experience-link" href="./blog/servicios/vault/"><span id="web.offer.vault" class="exp-compat-anchor" aria-hidden="true"></span>TonalIA Vault <span aria-hidden="true">↗</span></a><a id="oferta-web" class="experience-link" href="./blog/servicios/desarrollo-web/"><span id="web.offer.web" class="exp-compat-anchor" aria-hidden="true"></span>Desarrollo web <span aria-hidden="true">↗</span></a><a id="oferta-hosting" class="experience-link" href="./blog/servicios/hosting-correo/"><span id="web.offer.hosting" class="exp-compat-anchor" aria-hidden="true"></span>Hosting y correo administrado · En validación <span aria-hidden="true">↗</span></a><a id="oferta-equipment" class="experience-link" href="./blog/servicios/equipos-sucursales/"><span id="web.offer.equipment" class="exp-compat-anchor" aria-hidden="true"></span>Equipos y sucursales <span aria-hidden="true">↗</span></a></div></section>
+<span id="sectores" class="nav-anchor" aria-hidden="true"></span><section class="exp-act exp-ecosystem" data-act="6" aria-labelledby="ecosystem-title"><div class="exp-stage"><div class="exp-scene-heading"><p class="exp-kicker">VI · Ecosistema TonalIA</p><h2 id="ecosystem-title">Distintas ideas.<br><em>Un mismo universo.</em></h2></div><section id="clients" class="sectors-panel" aria-labelledby="sectors-title">
         <div class="sectors-inner">
             <div class="sectors-heading">
                 <h2 id="sectors-title" class="ai-ecosystem-kicker">Sectores</h2>
@@ -871,12 +559,130 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
                 </aside>
             </div>
         </div>
-    </section>
+    </section></div></section>
+<div class="exp-reference"><p class="exp-kicker">Explora a tu ritmo</p><section id="ai-ecosystem" class="ai-ecosystem" aria-labelledby="ai-ecosystem-title">
+        <div class="ai-ecosystem-inner">
+            <div class="ai-ecosystem-copy">
+                <p class="ai-ecosystem-kicker" id="ai-ecosystem-title">Ecosistema IA conectado</p>
+                <p class="ai-ecosystem-lede">Compatible con herramientas y modelos líderes del ecosistema IA.</p>
+            </div>
+            <div class="ai-ecosystem-marquee" aria-hidden="true">
+                <div class="ai-ecosystem-track">
+                    <span class="ai-ecosystem-badge">OpenAI</span>
+                    <span class="ai-ecosystem-badge">Anthropic</span>
+                    <span class="ai-ecosystem-badge">Google Gemini</span>
+                    <span class="ai-ecosystem-badge">Meta AI</span>
+                    <span class="ai-ecosystem-badge">Mistral AI</span>
+                    <span class="ai-ecosystem-badge">Perplexity</span>
+                    <span class="ai-ecosystem-badge">NVIDIA</span>
+                    <span class="ai-ecosystem-badge">Hugging Face</span>
+                    <span class="ai-ecosystem-badge">LangChain</span>
+                    <span class="ai-ecosystem-badge">Zapier</span>
+                    <span class="ai-ecosystem-badge">Make</span>
+                    <span class="ai-ecosystem-badge">WhatsApp Business</span>
+                    <span class="ai-ecosystem-badge">Notion</span>
+                    <span class="ai-ecosystem-badge">Slack</span>
+                    <span class="ai-ecosystem-badge">Google Workspace</span>
+                    <span class="ai-ecosystem-badge">Microsoft 365</span>
+                    <span class="ai-ecosystem-badge">OpenAI</span>
+                    <span class="ai-ecosystem-badge">Anthropic</span>
+                    <span class="ai-ecosystem-badge">Google Gemini</span>
+                    <span class="ai-ecosystem-badge">Meta AI</span>
+                    <span class="ai-ecosystem-badge">Mistral AI</span>
+                    <span class="ai-ecosystem-badge">Perplexity</span>
+                    <span class="ai-ecosystem-badge">NVIDIA</span>
+                    <span class="ai-ecosystem-badge">Hugging Face</span>
+                    <span class="ai-ecosystem-badge">LangChain</span>
+                    <span class="ai-ecosystem-badge">Zapier</span>
+                    <span class="ai-ecosystem-badge">Make</span>
+                    <span class="ai-ecosystem-badge">WhatsApp Business</span>
+                    <span class="ai-ecosystem-badge">Notion</span>
+                    <span class="ai-ecosystem-badge">Slack</span>
+                    <span class="ai-ecosystem-badge">Google Workspace</span>
+                    <span class="ai-ecosystem-badge">Microsoft 365</span>
+                </div>
+            </div>
+        </div>
+    </section><span id="industrias" class="nav-anchor" aria-hidden="true"></span><section id="market-offer" class="py-16 px-6 text-center" aria-labelledby="industry-title">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 id="industry-title" class="text-4xl md:text-5xl font-semibold">Cada industria. <span class="market-accent-cyan">Sus propios retos.</span></h2>
+                <p class="market-intro text-gray-400 font-light">Ejemplos de lo que podemos diseñar contigo; no representan clientes ni resultados medidos.</p>
+            </div>
+            <div class="bento-grid market-grid">
+                <article class="bento-item market-card" style="--market-rgb:57,255,136" data-editorial-id="web.industry.contabilidad">
+                    <h3 class="text-2xl font-semibold">Contabilidad y conciliación</h3>
+                    <p class="text-gray-400 font-light">Reúne facturas, pagos y movimientos para detectar diferencias y preparar revisiones. La validación final sigue en manos de tu contador.</p>
+                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
+                </article>
+                <article class="bento-item market-card" style="--market-rgb:34,211,238" data-editorial-id="web.industry.logistica">
+                    <h3 class="text-2xl font-semibold">Logística y comercio exterior</h3>
+                    <p class="text-gray-400 font-light">Ordena documentos, fechas y seguimiento de embarques para detectar excepciones y saber qué necesita atención.</p>
+                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
+                </article>
+                <article class="bento-item market-card" style="--market-rgb:217,70,239" data-editorial-id="web.industry.sucursales">
+                    <h3 class="text-2xl font-semibold">Negocios multisucursal</h3>
+                    <p class="text-gray-400 font-light">Conecta reportes de sucursales, inventario y soporte. Identifica pendientes y compara la información disponible sin multiplicar hojas de cálculo.</p>
+                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
+                </article>
+                <article class="bento-item market-card" style="--market-rgb:245,158,11" data-editorial-id="web.industry.inmobiliarias">
+                    <h3 class="text-2xl font-semibold">Inmobiliarias</h3>
+                    <p class="text-gray-400 font-light">Organiza consultas, citas y expedientes. Da seguimiento a las oportunidades sin depender de la memoria ni duplicar datos.</p>
+                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
+                </article>
+            </div>
+            <span id="academia" class="nav-anchor" aria-hidden="true"></span>
+            <div class="text-center market-academy-head">
+                <h2 id="academy-title" class="text-4xl md:text-5xl font-semibold">Aprende a crear <span class="market-accent-pink">tus propios agentes.</span></h2>
+                <p class="market-intro text-gray-400 font-light">TonalIA Academia · Aprendizaje para personas y equipos que quieren entender y aplicar la IA.</p>
+            </div>
+            <article class="bento-item market-card market-academy" style="--market-rgb:217,70,239" aria-labelledby="academy-card-title" data-editorial-id="web.academy">
+                <h3 id="academy-card-title" class="text-2xl font-semibold">Aprende haciendo</h3>
+                <p>Estamos preparando cursos en línea, capacitación empresarial y seminarios. El primer tema será cómo construir y utilizar agentes con Hermes.</p>
+                <div class="solution-chips"><span class="solution-chip">En preparación</span><span class="solution-chip">Cursos</span><span class="solution-chip">Talleres</span><span class="solution-chip">Seminarios</span></div>
+                <div class="market-actions"><a class="tonalia-button tonalia-button-secondary" href="./blog/">Explora el blog</a><a class="tonalia-button tonalia-button-primary" href="#contact">Conversemos</a></div>
+            </article>
+        </div>
+    </section><span id="recursos" class="nav-anchor" aria-hidden="true"></span><section id="resource-panel" class="py-16 px-6 text-center" aria-labelledby="resource-title">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 id="resource-title" class="text-4xl md:text-5xl font-semibold">Pregunta. Calcula. <span class="resource-accent">Decide.</span></h2>
+                <p class="resource-intro text-gray-400 font-light">Explora las posibilidades de tu negocio antes de invertir.</p>
+            </div>
+            <div class="resource-grid">
+                <article class="bento-item resource-card" style="--resource-rgb:34,211,238" aria-labelledby="calc-title">
+                    <div class="resource-card-head">
+                        <h3 id="calc-title" class="text-2xl font-semibold">Calcula el valor de tu tiempo</h3>
+                        <span class="solution-chip">Ejemplo editable</span>
+                    </div>
+                    <p class="resource-caption">Introduce tus propios supuestos. Los valores iniciales son ficticios y no son una cotización de TonalIA.</p>
+                    <form id="tonalia-savings-form" autocomplete="off">
+                        <div class="resource-fields">
+                            <label>Costo mensual total por puesto (MXN)<input name="salary" type="number" min="0" max="1000000000" step="1" value="18000" required></label>
+                            <label>Horas de trabajo al mes<input name="hours" type="number" min="1" max="744" step="1" value="160" required></label>
+                            <label>Horas que esperas liberar al mes<input name="freed" type="number" min="0" max="744" step="1" value="20" required></label>
+                            <label>Inversión inicial estimada (MXN)<input name="initial" type="number" min="0" max="1000000000" step="1" value="12000" required></label>
+                            <label>Mensualidad estimada (MXN)<input name="monthly" type="number" min="0" max="1000000000" step="1" value="1200" required></label>
+                        </div>
+                        <button type="reset" class="resource-reset">Restablecer ejemplo</button>
+                        <p id="resource-calc-error" class="resource-error" role="status" hidden>Revisa los valores: las horas liberadas no pueden superar las horas trabajadas.</p>
+                        <div class="resource-results" aria-live="polite">
+                            <div><span>Valor mensual del tiempo</span><output id="resource-time">—</output></div>
+                            <div><span>Valor neto mensual estimado</span><output id="resource-net">—</output></div>
+                            <div><span>Recuperación estimada</span><output id="resource-payback">—</output></div>
+                        </div>
+                    </form>
+                    <p class="resource-disclaimer">Valor = costo mensual × horas liberadas ÷ horas trabajadas. Neto = valor − mensualidad. Recuperación = inversión inicial ÷ neto positivo. Es capacidad de trabajo equivalente, no ahorro de efectivo garantizado. No incluye impuestos ni otros costos. No guardamos los datos de este cálculo.</p>
+                </article>
 
-    <!-- Methodology -->
-    <span id="mision" class="nav-anchor" aria-hidden="true"></span>
-
-    <section id="method" class="py-32 px-6 max-w-5xl mx-auto text-center">
+            </div>
+            <div class="resource-links">
+                <a href="./blog/" class="tonalia-button tonalia-button-secondary">Artículos y recursos gratuitos</a>
+                <a href="./correo/" class="tonalia-button tonalia-button-secondary">Guías de correo</a>
+                <a href="#contact" class="tonalia-button tonalia-button-primary">Hablemos de tu negocio</a>
+            </div>
+        </div>
+    </section><span id="mision" class="nav-anchor" aria-hidden="true"></span><section id="method" class="py-32 px-6 max-w-5xl mx-auto text-center">
         <p class="ai-ecosystem-kicker mb-4">Nosotros · TonalIA</p>
         <h2 class="text-4xl md:text-5xl font-semibold mb-12 md:mb-16 text-white">Misión y <span style="color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.18);">procesos</span></h2>
         <p class="text-gray-400 font-light leading-relaxed max-w-2xl mx-auto mb-12">TonalIA nace de una idea sencilla: la tecnología tiene sentido cuando ayuda a las personas. Trabajamos con pequeñas y medianas empresas, entendiendo primero su operación y proponiendo soluciones que puedan mantener, medir y decidir por sí mismas.</p>
@@ -902,9 +708,9 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
                 <p class="text-sm text-gray-500">Diseñamos capacidades tecnológicas adaptadas a la realidad operativa de cada cliente.</p>
             </div>
         </div>
-    </section>
-
-    <section id="contact" class="contact-section">
+    </section></div>
+<section class="exp-act exp-conversation" data-act="7" aria-labelledby="conversation-title"><div class="exp-stage"><p class="exp-kicker">VII · Conversación</p><h2 id="conversation-title">Todo empieza<br><em>con una pregunta.</em></h2><p class="exp-lead">Cuéntanos qué necesitas resolver. Tonali puede ayudarte a encontrar información, o podemos conversar directamente.</p><button type="button" class="exp-cta" id="open-tonali-from-landing">Conversa con Tonali <span aria-hidden="true">↗</span></button><a class="exp-secondary" href="#contact">Contacta a TonalIA ↓</a></div></section>
+<section id="contact" class="contact-section">
         <div class="contact-container">
             <div class="contact-grid">
                 <div class="contact-form-card glass">
@@ -961,6 +767,7 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
             </div>
         </div>
     </section>
+</main>
     <div id="footer-container"></div>
     <!-- Contact Modal -->
     <div id="contact-modal" class="fixed inset-0 flex items-center justify-center z-50 p-4 hidden opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contact-modal-title">
@@ -968,7 +775,7 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
             <button id="close-modal" class="absolute top-4 right-4" type="button" aria-label="Cerrar formulario"><span aria-hidden="true">&times;</span></button>
             <h2 id="contact-modal-title" class="text-3xl font-bold text-center mb-6">Contacta a TonalIA</h2>
             <p class="text-gray-400 text-center mb-5">Déjanos tus datos y cuéntanos cómo podemos ayudarte.</p>
-            
+
             <form id="tonalia-contact-form" class="tonalia-contact-fields" autocomplete="on" aria-describedby="tonalia-contact-status">
     <div class="tonalia-contact-field-grid">
         <label>Nombre <input name="name" autocomplete="name" maxlength="100" required></label>
@@ -1393,5 +1200,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 })();
 </script>
+<script src="./js/experience.js?v=1" defer></script>
 </body>
 </html>
