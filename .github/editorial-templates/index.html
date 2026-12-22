@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{T:txt.tonalia.f0b05bf7}}</title>
+    <script src="./js/tailwindcss-browser.js?v=local-20260724"></script>
+    <link rel="stylesheet" href="./css/tokens.css?v=css-arch-20260615">
+    <link rel="stylesheet" href="./css/components.css?v=privacy-clean-20260724">
+    <link rel="stylesheet" href="./css/navbar.css?v=nav-mail-outline-20261222">
+    <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
+    <link rel="stylesheet" href="./css/main.css?v=recursos-etapa5-20261222">
+    <link rel="stylesheet" href="./css/experience.css?v=2">
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=tonalia-1">
+    <style>
+        #contact-modal { backdrop-filter: blur(9px); background: rgba(0, 0, 0, .58); }
+        #contact-modal .glass { max-height: min(90dvh, 52rem); overflow-y: auto; overscroll-behavior: contain; max-width: 38rem; padding: clamp(1.15rem, 4vw, 2rem); background: #0a1020; border: 1px solid #34516a; }
+        .tonalia-contact-fields { display: grid; gap: .8rem; }
+        .tonalia-contact-field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+        .tonalia-contact-fields label { display: grid; gap: .35rem; color: #e2e8f0; font-size: .9rem; }
+        .tonalia-contact-fields :is(input:not([type=checkbox]),select,textarea) { width: 100%; min-width: 0; padding: .65rem .75rem; background: #121d33; border: 1px solid #465b77; border-radius: 10px; color: #f4f8ff; font: inherit; }
+        .tonalia-contact-fields :is(input,select,textarea):focus-visible { outline: 2px solid #8be8fb; outline-offset: 2px; }
+        .tonalia-contact-fields fieldset { border: 1px solid #465b77; border-radius: 10px; padding: .6rem .75rem .75rem; }
+        .tonalia-contact-fields .tonalia-contact-consent { display: flex; align-items: flex-start; gap: .55rem; }
+        .tonalia-contact-fields a { color: #8be8fb; text-decoration: underline; }
+        .tonalia-contact-fields .tonalia-contact-status { color: #ffe4a9; font-size: .82rem; }
+        .tonalia-contact-fields button:disabled { cursor: not-allowed; opacity: .6; }
+        @media (max-width: 480px) { .tonalia-contact-field-grid { grid-template-columns: minmax(0,1fr); } }
+    </style>
+
+<style id="tonalia-robot-style">
+.tonalia-robot,#close-modal {
+    isolation:isolate;
+    display:grid;
+    place-items:center;
+    aspect-ratio:1;
+    padding:0;
+    border-radius:50%;
+    color:#fff;
+    backdrop-filter:blur(12px) saturate(148%);
+    -webkit-backdrop-filter:blur(12px) saturate(148%);
+    transition: transform .18s ease, filter .18s ease;
+}
+.tonalia-robot::before,#close-modal::before {
+    content:"";
+    position:absolute;
+    inset:8% 13% 49%;
+    border-radius:50%;
+    pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.67),rgba(255,255,255,.035));
+}
+.tonalia-robot > svg,#close-modal > span {
+    position:relative;
+    filter:drop-shadow(0 1px 2px #0008);
+}
+.tonalia-robot {
+    position:relative;
+    margin-inline-start:auto;
+    cursor:pointer;
+    list-style:none;
+    width:58px;
+    height:58px;
+    border:1px solid #f1eaffc2;
+    background:linear-gradient(146deg,#0d17275e,#08091699 74%),linear-gradient(120deg,#22d3ee82 0%,#38bdf861 43%,#a78bfa85 72%,#e879f993 100%);
+    box-shadow:inset 0 1px 2px #f3eeff78,inset 0 -2px 6px #101020a3,0 5px 16px #0008,0 0 15px #a78bfa40;
+    text-decoration:none;
+}
+.tonalia-robot::before {inset:9% 15% 58%;background:linear-gradient(180deg,rgba(225,247,255,.26),rgba(22,17,54,0));}
+.tonalia-robot > svg {width:29px;height:29px;stroke-width:1.8;}
+#close-modal {
+    width:44px;
+    height:44px;
+    border:1px solid #ffc1cab5;
+    background:radial-gradient(ellipse at 50% 114%,#ffb097b0,transparent 62%),linear-gradient(160deg,#ff9dabc2,#c83457e6 44%,#7a163be8 75%,#b42752dd);
+    box-shadow:inset 0 1px 2px #ffe4edb5,inset 0 -2px 5px #63122eaa,0 4px 11px #0007;
+}
+#close-modal > span {font-size:1.65rem;font-weight:600;line-height:1;}
+.tonalia-robot:hover,#close-modal:hover {filter:brightness(1.13);transform:translateY(-1px);}
+.tonalia-robot:active,#close-modal:active {transform:scale(.96);}
+.tonalia-robot:focus-visible,#close-modal:focus-visible {outline:2px solid #fff;outline-offset:4px;}
+body:has(#contact-modal[aria-hidden="false"]) .tonalia-robot {visibility:hidden;}
+@media(prefers-reduced-motion:reduce){.tonalia-robot,#close-modal{transition:none;}}
+@media print{.tonalia-robot{display:none;}}
+
+.tonalia-robot::-webkit-details-marker {display:none}
+.tonalia-robot-wrap {position:fixed;z-index:40;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom,0px));pointer-events:none}
+.tonalia-robot,.tonalia-robot-panel {pointer-events:auto}
+body:has(#contact-modal[aria-hidden="false"]) .tonalia-robot-wrap {visibility:hidden}
+.tonalia-robot-panel {position:absolute;bottom:calc(100% + .75rem);inset-inline-end:0;width:min(22rem,calc(100vw - 2rem));max-height:calc(100dvh - 6.5rem - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;border:1px solid #b7adf362;border-radius:1.15rem;padding:1rem;color:#f6f4ff;background:#101322f2;box-shadow:0 12px 40px #0009;backdrop-filter:blur(16px)}
+.tonalia-robot-panel p {margin:.5rem 0;color:#e5e3f1;font-size:.9rem;line-height:1.45}
+.tonalia-robot-head {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.tonalia-robot-head h2 {font-size:1.05rem;font-weight:750}
+.tonalia-robot-close {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:1.5rem;line-height:1;color:white;border:1px solid #fec6d9a3;background:linear-gradient(158deg,#dc829cb3,#891c45c4 54%,#451027b8);box-shadow:inset 0 1px 3px #ffebf481;cursor:pointer}
+.tonalia-robot-form label {display:block;margin:.6rem 0 .3rem;font-size:.88rem;font-weight:700}
+.tonalia-robot-inputrow {display:flex;gap:.4rem}
+.tonalia-robot-inputrow input {flex:1;min-width:0;border:1px solid #acb4de8f;background:#080a16;color:#fff;border-radius:.6rem;padding:.6rem;font-size:16px}
+.tonalia-robot-inputrow button,.tonalia-robot-wa {min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:#262345;border:1px solid #b3a0fa91;border-radius:.65rem;padding:.45rem .7rem;font-weight:700;font-size:.85rem;text-decoration:none;cursor:pointer}
+.tonalia-robot-wa {width:100%;margin-top:.55rem}
+.tonalia-robot-panel :focus-visible {outline:2px solid #bff4ff;outline-offset:3px}
+.tonalia-robot-results {display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.tonalia-robot-results a {display:inline-flex;align-items:center;min-height:40px;padding:.25rem .55rem;border-radius:.45rem;color:#c3f6ff;background:#173141;text-decoration:underline;font-size:.85rem}
+@media print{.tonalia-robot-wrap{display:none}}
+
+/* Vidrio neón y conversación */
+.tonalia-robot {
+    border-color:#eae5ffd6;
+    background:radial-gradient(circle at 7% 25%,rgba(0,247,255,.62),transparent 60%),radial-gradient(circle at 91% 30%,rgba(233,49,255,.58),transparent 56%),radial-gradient(circle at 54% 101%,rgba(83,49,255,.52),transparent 65%),rgba(7,9,21,.24);
+    box-shadow:inset 1px 0 9px #10e7ff9e,inset -2px -1px 9px #ec57ff9c,0 0 16px #677cff74,0 5px 12px #0007;
+}
+.tonalia-robot::before {inset:9% 15% 58%;background:linear-gradient(180deg,#e5fbff5c,transparent);}
+.tonalia-robot-panel {width:min(24rem,calc(100vw - 2rem));padding:clamp(.9rem,4vw,1.3rem);}
+.tonalia-robot-head h2 {font-size:1.15rem;}
+.tonalia-robot-divider {
+    height:2px;margin:.55rem 0 1rem;border:0;
+    background:linear-gradient(90deg,#22d3ee 0%,#d946ef 9%,#f59e0b 18%,#8585a550 29%,#8585a550 100%);
+}
+.tonalia-robot-close {
+    position:relative;isolation:isolate;flex:none;border-color:#ffb5c7b5;
+    background:radial-gradient(ellipse at 50% 114%,#fa426b75,transparent 66%),linear-gradient(157deg,#ef335d86,#9e0c32af 58%,#440c22b5);
+    backdrop-filter:blur(10px) saturate(145%);
+    -webkit-backdrop-filter:blur(10px) saturate(145%);
+    box-shadow:inset 0 1px 2px #ffd2df90,inset 0 -2px 5px #54102188,0 0 9px #ff3c6744;
+}
+.tonalia-robot-close::before {content:"";pointer-events:none;position:absolute;inset:9% 15% 52%;border-radius:50%;background:linear-gradient(180deg,#ffd4e16e,transparent);z-index:-1;}
+.tonalia-robot-panel .tonalia-robot-bubble {width:fit-content;max-width:100%;padding:.65rem .8rem;margin:.4rem 0 .7rem;border:1px solid #b7adf33b;border-radius:.85rem .85rem .85rem .3rem;background:#252840a8;}
+.tonalia-robot-panel .tonalia-robot-bubble--user {margin-inline-start:auto;border-radius:.85rem .85rem .3rem .85rem;background:#263451a8;overflow-wrap:anywhere;}
+.tonalia-robot-panel .tonalia-robot-bubble[hidden] {display:none;}
+.tonalia-robot-wa {display:inline;min-height:unset;width:auto;padding:0;margin:0;border:0;background:none;color:#a9f3ff;font-size:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.18em;}
+.tonalia-robot-form {margin-top:1.15rem;}
+.tonalia-robot-inputrow {align-items:stretch;gap:.65rem;}
+.tonalia-robot-inputrow textarea {flex:1;min-width:0;resize:vertical;min-height:64px;border:1px solid #acb4de8f;background:#080a16;color:#fff;border-radius:.8rem;padding:.75rem .85rem;font:inherit;font-size:16px;}
+.tonalia-robot-inputrow .tonalia-robot-send {align-self:end;flex:none;width:46px;height:46px;padding:0;border-radius:50%;background:linear-gradient(145deg,#1b5b75,#3c2668);border-color:#a3e9ff93;}
+
+/* Ventana Aqua del asistente */
+.tonalia-robot-wrap:not([open]) .tonalia-robot-panel {display:none;}
+.tonalia-robot-wrap[open] {z-index:1001;}
+.tonalia-robot-panel {
+    width:min(var(--robot-width,27rem),calc(100vw - 2rem - env(safe-area-inset-right,0px)));
+    height:min(var(--robot-height,30rem),calc(100dvh - 10.5rem - env(safe-area-inset-bottom,0px)));
+    max-height:none;
+    padding:0;
+    display:flex;flex-direction:column;overflow:hidden;
+    border:1px solid #d9e3ff88;border-radius:1.15rem;
+    background:linear-gradient(155deg,rgba(38,44,67,.65),rgba(9,12,26,.65) 56%,rgba(24,15,40,.59));
+    -webkit-backdrop-filter:blur(23px) saturate(150%);
+    backdrop-filter:blur(23px) saturate(150%);
+    box-shadow:inset 0 1px 1px #e8edff61,0 18px 48px #0009;
+}
+
+.tonalia-robot-head {
+    flex:none;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;justify-items:center;
+    min-height:46px;padding:0 .5rem;background:linear-gradient(180deg,#e7edff2b,#b5c7ff09);
+}
+.tonalia-robot-head h2 {margin:0;text-align:center;grid-column:2;grid-row:1;color:#f5f7ff;font-weight:680;font-size:.95rem;}
+.tonalia-robot-head .tonalia-robot-close {
+    grid-column:1;grid-row:1;position:relative;
+    width:36px;height:36px;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+}
+.tonalia-robot-head .tonalia-robot-close::before {content:none;}
+.tonalia-robot-close .tonalia-aqua-dot {
+    display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:white;font:650 12px/1 system-ui;
+    background:radial-gradient(ellipse at 50% 20%,#ffdce3f2 0%,#ff719bc9 22%,transparent 42%),radial-gradient(ellipse at 51% 108%,#ff638fbc,transparent 61%),linear-gradient(155deg,#de295fda,#930a35d1 80%);
+    border:1px solid #ff99b5e6;box-shadow:inset 0 1px 2px #fff2f8b5,0 0 5px #ff406460,0 1px 3px #2503109c;
+}
+.tonalia-robot-close:hover .tonalia-aqua-dot {filter:brightness(1.17);}
+.tonalia-robot-expand {grid-column:3;grid-row:1;width:36px;height:36px;display:grid;place-items:center;border:0;color:#f0eeff;background:none;border-radius:.4rem;cursor:pointer;}
+.tonalia-robot-expand:hover {background:#e8eaff28;}
+.tonalia-robot-divider {flex:none;margin:0 1rem;}
+.tonalia-robot-messages {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:.95rem 1rem;}
+.tonalia-robot-panel .tonalia-robot-bubble {background:#151a30a3;}
+.tonalia-robot-form {flex:none;margin:0;padding:.65rem 1rem 1rem;border-top:1px solid #d9deff38;background:#07091836;}
+.tonalia-robot-form label {margin:0 0 .35rem;text-align:center;}
+.tonalia-robot-inputrow {align-items:center;}
+.tonalia-robot-inputrow textarea {min-height:64px;max-height:clamp(5rem,19dvh,10rem);background:#080c1ba8;}
+.tonalia-robot-inputrow .tonalia-robot-send {align-self:center;}
+.tonalia-robot-resize {position:absolute;inset:0 auto auto 0;width:13px;height:13px;cursor:nwse-resize;touch-action:none;}
+.tonalia-robot-resize::after {content:"";display:block;margin:3px;width:7px;height:7px;border-top:1px solid #c7dcff99;border-left:1px solid #c7dcff99;border-radius:.2rem 0 0 0;}
+.tonalia-robot-sr {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.tonalia-robot-type[data-typing]::after {content:"";margin-left:.11rem;border-right:1px solid #8eeaff;}
+
+/* Compositor de Tonali: campo y envío en una sola cápsula */
+.tonalia-robot-form .tonalia-robot-inputrow {
+    display:flex;align-items:flex-end;gap:.5rem;padding:.35rem .4rem .35rem .95rem;
+    min-height:54px;border:1px solid #d2e4ff72;border-radius:28px;
+    background:linear-gradient(160deg,#16243ecd,#0a1024ba);
+    box-shadow:inset 0 1px 1px #c9dfff20;
+}
+.tonalia-robot-form .tonalia-robot-inputrow:focus-within {border-color:#7ddaff;box-shadow:0 0 0 2px #3abdff38;}
+.tonalia-robot-form .tonalia-robot-inputrow textarea {
+    display:block;border:0;border-radius:0;background:transparent;box-shadow:none;
+    padding:.57rem 0;min-height:40px;max-height:7rem;resize:none;field-sizing:content;
+    font:inherit;font-size:16px;line-height:1.35;color:#fafcff;
+}
+.tonalia-robot-form .tonalia-robot-inputrow textarea:focus {outline:none;}
+.tonalia-robot-form .tonalia-robot-inputrow textarea::placeholder {color:#c4d4ec;opacity:1;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send {
+    align-self:flex-end;width:44px;height:44px;min-height:44px;border:1px solid #8fe6ff;
+    background:radial-gradient(ellipse at 50% 0%,#4edbffb0,transparent 68%),linear-gradient(158deg,#068ee9,#1747c7);
+    color:#fff;box-shadow:0 0 12px #15aaff8c,inset 0 1px 2px #c8f7ff76;
+}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send:hover {filter:brightness(1.16);}
+
+.tonalia-robot-form {position:relative;}
+.tonalia-robot-form .tonalia-robot-inputrow {padding-inline-start:.4rem;gap:.55rem;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle {
+    display:grid;place-items:center;align-self:flex-end;flex:none;width:44px;height:44px;
+    padding:0;border-radius:50%;border:1px solid #a7cae15e;background:#c7e3ff19;color:#edfaff;
+}
+.tonalia-robot-form .tonalia-tools-toggle:hover,.tonalia-robot-form .tonalia-tools-toggle[aria-expanded="true"] {background:#c7e3ff32;}
+.tonalia-robot-form .tonalia-tools-menu[hidden] {display:none;}
+.tonalia-tools-menu {
+    position:absolute;bottom:calc(100% - .25rem);inset-inline-start:1rem;z-index:3;
+    display:grid;gap:.2rem;min-width:13rem;padding:.3rem;border-radius:.85rem;border:1px solid #d0dcff72;
+    background:#111a30f5;box-shadow:0 8px 24px #0009;
+}
+.tonalia-tools-menu button {
+    display:block;width:100%;min-height:42px;padding:.42rem .65rem;border-radius:.55rem;background:none;border:0;
+    color:#f2f8ff;text-align:start;font-size:.86rem;cursor:pointer;
+}
+.tonalia-tools-menu button:hover,.tonalia-tools-menu button[aria-pressed="true"] {background:#293f64;}
+.tonalia-robot-panel .tonalia-mode-status {margin:0 0 .28rem 1rem;color:#c7f5db;font-size:.76rem;}
+button.tonalia-robot-wa {cursor:pointer;font-weight:700;}
+
+.tonalia-robot-draft {white-space:pre-wrap;overflow-wrap:anywhere;padding:.55rem .7rem;margin:.55rem 0;border-left:2px solid #73ddb5;background:#0813199e;border-radius:.45rem;color:#f3fffb;font:inherit;}
+.tonalia-robot-confirm {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem;}
+.tonalia-robot-confirm button {min-height:42px;padding:.3rem .65rem;border-radius:.55rem;border:1px solid #a5c4f082;background:#203655;color:#fff;font-weight:650;cursor:pointer;}
+.tonalia-robot-confirm button:hover {background:#2b4e78;}
+
+.tonalia-robot-panel .tonalia-robot-form {border-top:0;background:none;padding:.1rem 1rem .8rem;}
+.tonalia-robot-form .tonalia-robot-inputrow {min-height:46px;padding:.075rem .16rem;gap:.4rem;border-radius:999px;}
+.tonalia-robot-form .tonalia-robot-inputrow textarea {min-height:40px;padding:.55rem 0;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send,.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle {width:44px;height:44px;min-height:44px;}
+.tonalia-robot-answer {font-size:.9rem;line-height:1.45;}
+
+/* Orbe de Tonali: núcleo oscuro y borde encendido, como el giro de la portada. */
+.tonalia-robot {
+    border-color:rgba(247,255,240,.83);
+    background:
+        radial-gradient(ellipse at 14% 52%,rgba(33,246,145,.44),transparent 58%),
+        radial-gradient(ellipse at 66% 3%,rgba(255,225,74,.40),transparent 54%),
+        radial-gradient(ellipse at 88% 86%,rgba(255,24,181,.47),transparent 57%),
+        rgba(10,9,18,.52);
+    box-shadow:
+        inset 2px 0 8px #39ff9fb2,inset 0 3px 8px #fff05372,inset -3px -2px 9px #ff35be9e,
+        -3px 0 12px #22ff8d75,1px -3px 12px #ffe95b62,3px 3px 13px #ff1bac87,0 6px 16px #0008;
+}
+.tonalia-robot::before {inset:10% 15% 59%;background:linear-gradient(180deg,rgba(255,255,225,.30),transparent);}
+.tonalia-robot::after {
+    content:"";position:absolute;inset:-1px;padding:1.5px;border-radius:inherit;pointer-events:none;
+    background:conic-gradient(from -66deg,#76ffc3,#faffad 17%,#fff25f 29%,#fff4e5 38%,#ff6adc 49%,#ff37b4 65%,#ffd7f7 73%,#76ffc3 89%,#76ffc3);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+}
+.tonalia-robot > svg {stroke-width:1.25;filter:drop-shadow(0 1px 2px #000c) drop-shadow(0 0 3px #ffffff63);}
+
+/* Misma línea central para +, campo y flecha; el área táctil no se reduce. */
+.tonalia-robot-form .tonalia-robot-inputrow {align-items:center;min-height:46px;gap:.22rem;padding:0 .16rem;}
+.tonalia-robot-form .tonalia-robot-inputrow textarea {min-height:44px;margin:0;padding:.67rem 0;line-height:1.32;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle,
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send {
+    position:relative;isolation:isolate;display:grid;place-items:center;align-self:center;flex:0 0 44px;
+    width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;
+}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle::before,
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send::before {
+    content:"";position:absolute;width:32px;height:32px;inset:6px;border-radius:50%;z-index:-1;pointer-events:none;
+}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle::before {border:1px solid #a7cae172;background:#c7e3ff1e;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle:hover::before,
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle[aria-expanded="true"]::before {background:#c7e3ff42;}
+.tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send::before {border:1px solid #8fe6ff;background:linear-gradient(148deg,#22b8ff,#1641c6);box-shadow:0 0 9px #15aaff8c,inset 0 1px 2px #c8f7ff76;}
+.tonalia-robot-form .tonalia-robot-inputrow button > svg {width:18px;height:18px;display:block;}
+
+/* Tonali se abre como barra lateral izquierda, sin bloquear el sitio. */
+.tonalia-robot-wrap {
+    left:max(1rem,env(safe-area-inset-left,0px));right:auto;
+    bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+}
+.tonalia-robot-wrap[open] {left:0;right:auto;top:0;bottom:0;}
+.tonalia-robot-wrap[open] > .tonalia-robot {display:none;}
+.tonalia-robot-panel {
+    position:fixed;top:0;bottom:auto;left:0;right:auto;
+    height:100dvh;max-height:none;
+    width:min(var(--robot-width,25rem),calc(100vw - 1.75rem));
+    border:0;border-right:1px solid #222435;border-radius:0;
+    padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);
+    background:linear-gradient(162deg,rgba(14,15,27,.89),rgba(6,7,16,.85) 65%,rgba(14,10,24,.88));
+    box-shadow:1px 0 0 #04040a,9px 0 34px #0008;
+    backdrop-filter:blur(20px) saturate(112%);-webkit-backdrop-filter:blur(20px) saturate(112%);
+}
+
+.tonalia-robot-head {background:linear-gradient(180deg,#b1a0f114,#b5c7ff03);}
+.tonalia-robot-resize {inset:0 0 0 auto;width:9px;height:auto;cursor:ew-resize;}
+.tonalia-robot-resize::after {display:none;}
+.tonalia-robot-panel .tonalia-robot-form {padding-bottom:calc(.8rem + env(safe-area-inset-bottom,0px));}
+
+/* Mismo lenguaje que «Cotiza tu video»: núcleo negro y color sólo en el contorno. */
+.tonalia-robot {
+    border:1.5px solid transparent;
+    background:linear-gradient(#030506,#030506) padding-box,
+        conic-gradient(from -65deg,#4dfca1 0%,#f9ee66 25%,#fef8bf 33%,#ff55bf 49%,#ef38c8 67%,#4dfca1 94%) border-box;
+    box-shadow:-2px 0 13px #4dfca156,0 -2px 12px #f9ee6645,2px 3px 16px #ef38c85c;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.tonalia-robot::before,.tonalia-robot::after {content:none;}
+.tonalia-robot:hover {box-shadow:-3px 0 17px #4dfca176,0 -3px 14px #f9ee665e,3px 3px 20px #ef38c876;}
+.tonalia-robot-panel {
+    background:#080914;border-right-color:#1c1e2e;box-shadow:5px 0 22px #0007;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+
+/* Experimento de portada: logo en Tonali y panel acoplado en pantallas amplias. */
+body:has(#tonalia-robot[open]) #navbar-container .tonalia-navbar-inner > div:has(> .nav-brand) {display:none;}
+body:has(#tonalia-robot[open]) #navbar-container .tonalia-navbar-links {margin-left:0;}
+body:has(#tonalia-robot[open]) #navbar-container .tonalia-nav-actions {margin-inline-start:auto;}
+.tonalia-robot-panel {background:#000;border-right-color:#191919;}
+.tonalia-robot-head {min-height:58px;background:#000;}
+.tonalia-robot-brand {display:block;width:auto;height:26px;max-width:min(100%,132px);object-fit:contain;margin:auto;}
+@media (min-width:1100px) {
+    html:has(#tonalia-robot[open]) {
+        --tonali-sidebar-width:clamp(286px,var(--tonali-drag-width,var(--tonali-preferred-width,25rem)),calc(100vw - 47rem));
+        --tonali-page-span:calc(100vw - var(--tonali-sidebar-width));
+    }
+
+    body:has(#tonalia-robot[open]) {padding-left:var(--tonali-sidebar-width);}
+    #tonalia-robot[open] .tonalia-robot-panel {width:var(--tonali-sidebar-width);max-width:none;}
+    body:has(#tonalia-robot[open]) #navbar-container .tonalia-navbar {
+        left:var(--tonali-sidebar-width);right:0;width:auto!important;
+    }
+    body:has(#tonalia-robot[open]) .hero.hero-minimal::after,
+    body:has(#tonalia-robot[open]) .hero-sphere {
+        right:max(1rem,calc((var(--tonali-page-span) - 1400px)/2));
+        width:clamp(240px,calc(var(--tonali-page-span)*.48),680px);
+    }
+}
+
+/* El logo sólo cambia de lugar cuando Tonali está abierto. */
+.tonalia-robot-head {grid-template-columns:40px minmax(0,1fr) 40px;}
+.tonalia-robot-head .tonalia-robot-close {
+    color:#c9cbd8;border:0;border-radius:7px;background:none;box-shadow:none;
+    filter:none;transform:none;
+}
+.tonalia-robot-head .tonalia-robot-close:hover {background:#171822;color:#fff;transform:none;}
+.tonalia-robot-close > svg {display:block;}
+.tonalia-robot-resize {z-index:2;width:10px;outline:0;}
+.tonalia-robot-resize::after {
+    display:block;position:absolute;top:calc(50% - 15px);right:2px;width:2px;height:30px;margin:0;
+    border:0;border-radius:4px;background:#4d5065;
+}
+.tonalia-robot-resize:hover::after,.tonalia-robot-resize:focus-visible::after {background:#c5c8dd;}
+.tonalia-robot-resize:focus-visible {outline:1px solid #b8bed7;outline-offset:-2px;}
+
+/* Una sola altura para el navbar de portada y la cabecera de Tonali. */
+:root {--tonalia-header-rail:64px;--tonalia-header-rule-inset:2px;}
+#navbar-container .tonalia-navbar,
+#navbar-container .tonalia-navbar-inner {min-height:var(--tonalia-header-rail);}
+#navbar-container .tonalia-navbar-inner,
+#navbar-container .tonalia-navbar-links,
+#navbar-container .tonalia-nav-actions {align-items:center;}
+#navbar-container .tonalia-navbar-links a,#navbar-container .tonalia-navbar-links a:hover,
+#navbar-container .mobile-menu a,#navbar-container .mobile-menu a:hover {
+    color:#fff;font-weight:700;opacity:1;line-height:1.2;
+}
+#navbar-container .mobile-menu-toggle {color:#fff;}
+#navbar-container .tonalia-nav-actions .tonalia-nav-vercel-cta {font-weight:750;}
+#navbar-container .tonalia-navbar::after {
+    bottom:var(--tonalia-header-rule-inset);height:1px;
+    transform:none;
+}
+#navbar-container.is-scrolled .tonalia-navbar::after {opacity:.78;}
+.tonalia-robot-head {min-height:var(--tonalia-header-rail);height:var(--tonalia-header-rail);}
+.tonalia-robot-head .tonalia-robot-close,
+.tonalia-robot-head h2 {align-self:center;}
+.tonalia-robot-brand {height:36px;max-width:min(100%,168px);}
+.tonalia-robot-divider {
+    position:absolute;top:calc(env(safe-area-inset-top,0px) + var(--tonalia-header-rail) - var(--tonalia-header-rule-inset) - 1px);
+    left:0;right:0;height:1px;margin:0;pointer-events:none;
+}
+@media(max-width:768px) {
+    :root {--tonalia-header-rail:52px;}
+    .tonalia-robot-brand {height:32px;}
+    #navbar-container.is-scrolled .tonalia-navbar::after {opacity:0;}
+}
+
+.tonalia-robot > svg[data-tonali-icon="ardilla"] {width:34px;height:34px;stroke-width:1.45;}
+
+/* Divisor del ecosistema girado: sin marco de celdas alrededor del panel. */
+.tonalia-robot-panel {
+    border-right:0;
+    box-shadow:5px 0 20px rgba(0,0,0,.35);
+}
+.tonalia-robot-panel::after {
+    content:"";position:absolute;top:0;bottom:0;right:1px;width:1px;pointer-events:none;
+    background:linear-gradient(180deg,transparent 2%,rgba(var(--electric-cyan-rgb,34,211,238),.28) 36%,rgba(var(--neon-magenta-rgb,217,70,239),.25) 66%,transparent 98%);
+}
+.tonalia-robot-panel .tonalia-robot-divider {
+    display:block;left:10px;right:10px;height:1px;
+    background:linear-gradient(90deg,transparent 0%,rgba(var(--electric-cyan-rgb,34,211,238),.5) 38%,rgba(var(--neon-magenta-rgb,217,70,239),.52) 51%,rgba(var(--neon-amber-rgb,245,158,11),.45) 65%,transparent 100%);
+}
+.tonalia-robot-resize {width:21px;right:0;}
+.tonalia-robot-resize::after {
+    top:50%;right:0;width:4px;height:54px;transform:translateY(-50%);border:0;border-radius:999px;
+    background:linear-gradient(180deg,transparent,#22d3ee 19%,#d946ef 49%,#f59e0b 82%,transparent);
+    box-shadow:0 0 8px #b658e14f;
+}
+.tonalia-robot-resize:hover::after,.tonalia-robot-resize:focus-visible::after {
+    background:linear-gradient(180deg,transparent,#81f5ff 15%,#ee88ff 48%,#ffd780 85%,transparent);
+    box-shadow:0 0 11px #d987fa8c;
+}
+.tonalia-robot-resize:focus-visible {outline:none;}
+body:has(#tonalia-robot[open]) #navbar-container .tonalia-navbar::after {
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 96%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 96%,transparent);
+}
+
+/* Las curvas del hero forman un solo lienzo, también detrás de Tonali. */
+body:has(#tonalia-robot[open]) {isolation:isolate;}
+body:has(#tonalia-robot[open])::before {
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201920%201080%22%20preserveAspectRatio%3D%22none%22%20aria-hidden%3D%22true%22%3E%20%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M1998%2072%20C1788%2096%201608%20198%201390%20292%20C1202%20374%201058%20336%20874%20372%20C690%20408%20566%20538%20382%20690%20C190%20848%2044%20928%20-150%201038%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.2%22%20stroke-opacity%3D%220.34%22%2F%3E%20%3Cpath%20d%3D%22M2004%20132%20C1796%20158%201604%20248%201396%20346%20C1204%20436%201062%20402%20864%20450%20C676%20496%20538%20628%20336%20758%20C148%20880%2020%20970%20-180%201080%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%221.06%22%20stroke-opacity%3D%220.27%22%2F%3E%20%3Cpath%20d%3D%22M1992%20206%20C1788%20230%201610%20318%201392%20426%20C1192%20524%201028%20504%20820%20560%20C620%20614%20472%20724%20248%20822%20C60%20904%20-74%201012%20-210%201130%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.21%22%2F%3E%20%3Cpath%20d%3D%22M2008%20288%20C1802%20306%201646%20398%201410%20512%20C1188%20620%201016%20590%20790%20646%20C574%20700%20410%20800%20168%20884%20C-18%20948%20-132%201050%20-230%201164%22%20stroke%3D%22%23e879f9%22%20stroke-width%3D%220.98%22%20stroke-opacity%3D%220.27%22%2F%3E%20%3Cpath%20d%3D%22M1994%20336%20C1804%20358%201648%20462%201432%20562%20C1222%20660%201058%20628%20862%20704%20C672%20778%20494%20884%20278%20942%20C72%20998%20-82%201064%20-250%201186%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%220.86%22%20stroke-opacity%3D%220.21%22%2F%3E%20%3Cpath%20d%3D%22M2002%20432%20C1790%20454%201632%20528%201390%20642%20C1168%20746%20990%20724%20770%20790%20C566%20852%20394%20934%20168%20984%20C-12%201024%20-118%201092%20-260%201210%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%220.82%22%20stroke-opacity%3D%220.20%22%2F%3E%20%3Cpath%20d%3D%22M1998%20586%20C1794%20604%201626%20664%201384%20748%20C1160%20826%20974%20806%20754%20864%20C528%20924%20346%201004%20116%201048%20C-52%201080%20-142%201136%20-260%201228%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%220.96%22%20stroke-opacity%3D%220.25%22%2F%3E%20%3Cpath%20d%3D%22M2006%20684%20C1788%20694%201620%20748%201362%20828%20C1118%20904%20928%20896%20698%20940%20C462%20986%20288%201058%2054%201088%20C-82%201106%20-168%201162%20-274%201242%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%220.86%22%20stroke-opacity%3D%220.21%22%2F%3E%20%3Cpath%20d%3D%22M1988%20790%20C1772%20792%201592%20842%201328%20914%20C1080%20982%20876%20980%20628%201014%20C396%201046%20214%201094%20-18%201122%20C-124%201134%20-198%201182%20-286%201260%22%20stroke%3D%22%23e879f9%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.17%22%2F%3E%20%3Cpath%20d%3D%22M1996%20902%20C1768%20900%201576%20930%201302%20990%20C1032%201048%20816%201054%20558%201078%20C330%201100%20122%201124%20-88%201152%20C-168%201162%20-222%201200%20-298%201276%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%220.76%22%20stroke-opacity%3D%220.15%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") center top / 100% 100% no-repeat;
+    opacity:.86;
+}
+body:has(#tonalia-robot[open]) .hero.hero-minimal {background:transparent!important;}
+body:has(#tonalia-robot[open]) .hero.hero-minimal::before {background:none!important;opacity:0;}
+body:has(#tonalia-robot[open]) .tonalia-robot-panel {
+    background:rgba(0,0,0,.32);backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
+    background:linear-gradient(160deg,rgba(10,15,25,.52),rgba(3,5,6,.45));
+}
+
+/* Globos negros al estilo Mensajes de Apple: las colitas marcan quién habla. */
+.tonalia-robot-panel .tonalia-robot-bubble {
+    position:relative;background:#000;
+    border-radius:15px 15px 15px 5px;
+}
+.tonalia-robot-panel .tonalia-robot-bubble::after {
+    content:"";position:absolute;display:block;width:18px;height:19px;
+    bottom:-1px;left:-10px;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2218%22%20height%3D%2219%22%20viewBox%3D%220%200%2018%2019%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M10%200H18V18H1C8%2015%209%209%2010%200Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23b7adf3%22%20stroke-opacity%3D%22.23%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M10%20.5C9%209%208%2015%201%2018.5H17.5%22%2F%3E%3C%2Fsvg%3E") no-repeat center / 100% 100%;
+}
+.tonalia-robot-panel .tonalia-robot-bubble--user {
+    background:#000;border-radius:15px 15px 5px 15px;
+    margin-inline-start:auto;
+}
+.tonalia-robot-panel .tonalia-robot-bubble--user::after {
+    left:auto;right:-10px;transform:scaleX(-1);
+}
+</style>
+</head>
+<body class="antialiased">
+
+    <!-- Nav -->
+    <div id="navbar-container"></div>
+
+<!-- Inicio experiencia visual · contenido editable desde Obsidian -->
+<main id="tonalia-experience">
+<section class="exp-act exp-brand" data-act="1" aria-labelledby="exp-title">
+<div class="exp-stage exp-brand-stage">
+<div class="exp-brand-geometry" aria-hidden="true"><svg viewBox="0 0 700 700" fill="none" stroke="#b3a17d"><circle cx="350" cy="350" r="306"/><circle cx="350" cy="350" r="247"/><circle cx="350" cy="350" r="178"/><circle cx="350" cy="172" r="178"/><circle cx="350" cy="528" r="178"/><path d="M350 44L615 503H85Z M350 656L85 197H615Z"/><path d="M44 350H656M350 44V656" opacity=".4"/></svg><img src="./assets/hero-logo-neon.png" alt="" decoding="async"></div>
+<div class="exp-brand-copy"><p class="exp-kicker">{{T:txt.inteligencia-tecnologia-humanidad.65c58b4c}}</p><h1 id="exp-title">{{T:txt.menos-costos.c9cd148d}}<br><em>{{T:txt.mas-posibilidades.0e75441f}}</em></h1><p class="exp-lead">{{T:txt.conectamos-la-inteligencia-artificial-con-.50e1aec1}}</p><a class="exp-cta" href="#contact">{{T:txt.solicita-un-diagnostico.bd803e23}} <span aria-hidden="true">↗</span></a><a class="exp-secondary" href="#soluciones">{{T:txt.ver-soluciones.17bf7e30}}</a></div>
+<div class="exp-caption"><span>{{T:txt.i-vii.576273e9}}</span><span>{{T:txt.desplazate-para-descubrir.c10a0ff2}}</span></div>
+</div></section>
+<span id="problema" class="nav-anchor" aria-hidden="true"></span><section id="essence" class="exp-act exp-creation exp-pinned" data-act="2" aria-labelledby="creation-title"><div class="exp-stage">
+<div class="exp-scene-heading"><p class="exp-kicker">{{T:txt.ii-inteligencia-y-agentes.ebc402a1}}</p><h2 id="creation-title">{{T:txt.agentes-que-trabajan.ec1ac0bc}}<br><em>{{T:txt.personas-que-deciden.cc3acc01}}</em></h2></div>
+<div class="creation-visual"><svg class="creation-art" viewBox="0 180 1400 450" role="img" aria-label="{{A:txt.dos-manos-inspiradas-en-la-creacion-de-ada.65c77618}}">
+<defs><clipPath id="human-cut"><path d="M0 350 Q60 336 92 311 L146 296 Q184 278 222 260 Q273 249 319 264 L389 275 L450 277 Q502 277 529 313 L578 332 Q602 343 624 382 L658 420 Q654 432 642 430 L614 411 L588 384 L589 428 L611 477 Q603 490 582 478 L565 459 L559 482 Q544 494 533 480 L518 453 Q501 491 480 492 L461 481 L459 469 Q423 471 393 449 L341 426 Q302 401 288 363 Q276 353 261 378 L181 439 L0 587 Z"/></clipPath>
+<clipPath id="machine-cut"><path d="M1400 210 L1350 230 L1279 247 L1202 269 L1142 269 L1087 288 L1035 310 L965 313 L912 333 L857 350 L812 360 L771 356 Q749 356 733 370 L682 386 Q670 399 682 408 Q708 420 736 406 L771 398 Q799 390 832 405 L847 432 L815 449 Q794 463 808 477 Q812 489 827 490 L852 487 L831 514 L829 550 Q830 575 847 575 Q861 575 864 551 L880 525 L895 501 L902 499 L900 536 Q900 562 920 565 L937 553 L941 523 Q960 543 970 524 L978 510 L970 486 L989 472 Q1045 450 1085 423 L1140 421 L1220 433 L1300 433 L1400 435 Z"/></clipPath>
+<filter id="cool-hand"><feColorMatrix type="matrix" values=".38 .45 .17 0 .01 .25 .55 .20 0 .03 .18 .55 .27 0 .10 0 0 0 1 0"/></filter>
+<radialGradient id="spark-light"><stop stop-color="#fff"/><stop offset=".16" stop-color="#ffe9b0"/><stop offset=".45" stop-color="#deb274" stop-opacity=".55"/><stop offset="1" stop-color="#dfbc75" stop-opacity="0"/></radialGradient></defs>
+<g class="human-hand"><image href="./assets/experience/creacion-adan.webp" width="1400" height="1047" clip-path="url(#human-cut)"/></g>
+<g class="machine-hand"><image href="./assets/experience/creacion-adan.webp" width="1400" height="1047" clip-path="url(#machine-cut)" filter="url(#cool-hand)"/><g clip-path="url(#machine-cut)" fill="none" stroke="#cde6ef" stroke-width="2" opacity=".55"><path d="M680 397H757L800 382H875L970 343H1060L1120 307H1400M840 469L920 433H1008L1072 401H1400M861 551L872 505L965 462H1115L1155 412M1014 357L1050 379H1219L1260 340H1400"/><circle cx="875" cy="382" r="6"/><circle cx="970" cy="343" r="6"/><circle cx="1008" cy="433" r="6"/><circle cx="1115" cy="462" r="6"/></g></g>
+<g class="creation-spark"><circle cx="668" cy="404" r="100" fill="url(#spark-light)"/><path d="M668 375V433M639 404H697M649 385L687 423M649 423L687 385" stroke="#fff1c2" stroke-width="2" stroke-linecap="round"/><circle cx="668" cy="404" r="5" fill="white"/></g></svg><div class="creation-labels"><span>{{T:txt.inteligencia-humana.798eea06}}</span><span>{{T:txt.inteligencia-artificial.47960b78}}</span></div></div>
+<div class="exp-scene-foot"><p>{{T:txt.la-tecnologia-no-sustituye-el-criterio-hum.3f17bfe3}}</p><p class="exp-credit">{{T:txt.detalle-de.6ca49f6f}} <a href="https://commons.wikimedia.org/wiki/File:Creation_of_Adam_(Michelangelo)_Detail.jpg" target="_blank" rel="noopener">{{T:txt.la-creacion-de-adan.59a2c730}}</a>{{T:txt.miguel-angel-dominio-publico-adaptacion-vi.3672a6c0}}</p></div>
+</div></section>
+<span id="soluciones" class="nav-anchor" aria-hidden="true"></span><section id="capabilities" class="exp-act exp-integration exp-pinned" data-act="3" aria-labelledby="integration-title"><div class="exp-stage">
+<div class="exp-scene-heading"><p class="exp-kicker">{{T:txt.iii-automatizacion-e-integracion.847b47ac}}</p><h2 id="integration-title">{{T:txt.que-tus-herramientas.4f3b22c1}}<br><em>{{T:txt.trabajen-por-ti.590c3ec9}}</em></h2></div>
+<div class="flow-visual"><svg viewBox="0 0 1000 440" class="integrate-art" aria-hidden="true"><defs><linearGradient id="flow-gold"><stop stop-color="#9b7f4e"/><stop offset=".55" stop-color="#fbe5b0"/><stop offset="1" stop-color="#76979a"/></linearGradient><radialGradient id="flow-core"><stop stop-color="#fef0c6"/><stop offset=".15" stop-color="#bd9d62"/><stop offset="1" stop-color="#c6a467" stop-opacity="0"/></radialGradient></defs><g stroke="#6e634e" opacity=".27" fill="none"><circle cx="500" cy="220" r="180"/><circle cx="500" cy="220" r="130"/><circle cx="500" cy="220" r="76"/><circle cx="500" cy="90" r="130"/><circle cx="500" cy="350" r="130"/><path d="M500 28L666 316H334Z M500 412L334 124H666Z"/></g><g class="flow-lines" fill="none" stroke="url(#flow-gold)" stroke-width="2" stroke-linecap="round"><path pathLength="1" d="M100 95H255Q285 95 310 125L433 202"/><path pathLength="1" d="M100 345H255Q285 345 310 315L433 238"/><path pathLength="1" d="M900 95H745Q715 95 690 125L567 202"/><path pathLength="1" d="M900 345H745Q715 345 690 315L567 238"/><path pathLength="1" d="M500 45V145M500 295V395"/></g><circle class="flow-spark" cx="500" cy="220" r="104" fill="url(#flow-core)"/><circle cx="500" cy="220" r="42" fill="#10100f" stroke="#d5be8e"/><path d="M500 194L523 220L500 246L477 220Z" fill="none" stroke="#f4d89c" stroke-width="2"/><g fill="#e7d5b0" stroke="#574b33" stroke-width="1" class="flow-endpoints"><circle cx="100" cy="95" r="10"/><circle cx="100" cy="345" r="10"/><circle cx="900" cy="95" r="10"/><circle cx="900" cy="345" r="10"/><circle cx="500" cy="45" r="7"/><circle cx="500" cy="395" r="7"/></g></svg><div class="flow-labels"><span>{{T:txt.correo.98f00c3e}}</span><span>{{T:txt.documentos.364da6cb}}</span><span>{{T:txt.registros.8f024413}}</span><span>{{T:txt.seguimiento.42b94ff8}}</span></div></div>
+<div class="exp-scene-foot"><p>{{T:txt.conecta-los-procesos-que-ya-existen-menos-.4c33f776}}</p><a class="experience-link" href="./blog/servicios/automatizacion/">{{T:txt.descubre-la-automatizacion.2aeccd7d}} <span aria-hidden="true">↗</span></a></div>
+</div></section>
+<section class="exp-act exp-command" data-act="4" aria-labelledby="command-title"><div class="exp-stage exp-command-grid"><div><p class="exp-kicker">{{T:txt.iv-command-en-desarrollo.c4857841}}</p><h2 id="command-title">{{T:txt.tu-empresa.b003ec1d}}<br>{{T:txt.tiene-respuestas.d0af2b0e}}<br><em>{{T:txt.solo-pregunta.1e128c2f}}</em></h2><p class="exp-lead">{{T:txt.imagina-consultar-las-tareas-los-indicador.1e419808}}</p><a class="experience-link" href="./blog/servicios/command/">{{T:txt.conoce-command.6a3a043c}} <span aria-hidden="true">↗</span></a></div>
+<div class="exp-command-screen"><article id="demo-command" class="bento-item resource-card" style="--resource-rgb:217,70,239" aria-labelledby="demo-title">
+                    <div class="resource-card-head"><h3 id="demo-title" class="text-2xl font-semibold">{{T:txt.una-mirada-a-command.2f99ad9c}}</h3><span class="solution-chip">{{T:txt.demo-ficticia.794aab90}}</span></div>
+                    <p class="resource-caption">{{T:txt.asi-podria-verse-un-espacio-de-trabajo-con.918aa7b8}}</p>
+                    <div class="resource-demo-board" aria-label="{{A:txt.indicadores-ficticios-de-ejemplo.8d309be5}}">
+                        <div><span>{{T:txt.solicitudes-abiertas.bd019647}}</span><strong>12</strong></div>
+                        <div><span>{{T:txt.revision-pendiente.df857d02}}</span><strong>3</strong></div>
+                        <div><span>{{T:txt.tareas-de-ejemplo-cerradas.fb606a30}}</span><strong>8</strong></div>
+                    </div>
+                    <div class="resource-demo-chat">
+                        <p class="resource-demo-label">{{T:txt.tonali-demostracion.791c1fde}}</p>
+                        <p id="resource-demo-answer" aria-live="polite">{{T:txt.hola-elige-una-pregunta-de-ejemplo-para-ex.cac4d90b}}</p>
+                        <div class="resource-demo-prompts">
+                            <button type="button" data-resource-demo="attention">{{T:txt.que-necesita-atencion.ff408296}}</button>
+                            <button type="button" data-resource-demo="tasks">{{T:txt.como-vamos.5a13fc0b}}</button>
+                            <button type="button" data-resource-demo="next">{{T:txt.que-sigue.af283e40}}</button>
+                        </div>
+                    </div>
+                </article></div></div></section>
+<span id="enfoque" class="nav-anchor" aria-hidden="true"></span><span id="servicios" class="nav-anchor" aria-hidden="true"></span><section id="work" class="exp-act exp-web" data-act="5" aria-labelledby="web-title"><div class="exp-stage exp-web-grid"><div class="exp-web-copy"><p class="exp-kicker">{{T:txt.v-diseno-y-direccion-creativa.537688fa}}</p><h2 id="web-title">{{T:txt.tu-negocio.d3f2157f}}<br><em>{{T:txt.abierto-al-mundo.cbe73e2d}}</em></h2><p class="exp-lead">{{T:txt.sitios-profesionales-identidad-visual-y-ex.16a518c1}}</p><a class="experience-link" href="./blog/servicios/desarrollo-web/">{{T:txt.disena-tu-presencia-digital.adda893c}} <span aria-hidden="true">↗</span></a></div><div class="exp-photo"><img src="./assets/projects/project-office-2.jpg" alt="{{A:txt.espacio-de-trabajo-contemporaneo-imagen-il.27d0e04a}}" loading="lazy" decoding="async"><div class="exp-photo-overlay"></div><span>{{T:txt.direccion-visual-imagen-ilustrativa.05e5a34c}}</span></div></div></section>
+<section class="exp-directory" aria-labelledby="directory-title"><p class="exp-kicker">{{T:txt.explora-nuestra-oferta.4826c287}}</p><h2 id="directory-title">{{T:txt.soluciones-para-negocios-reales.96d1c27e}}</h2><div class="exp-directory-list"><a id="oferta-automation" class="experience-link" href="./blog/servicios/automatizacion/"><span id="web.offer.automation" class="exp-compat-anchor" aria-hidden="true"></span>{{T:txt.automatizacion-e-integracion.9288fc29}} <span aria-hidden="true">↗</span></a><a id="oferta-command" class="experience-link" href="./blog/servicios/command/"><span id="web.offer.command" class="exp-compat-anchor" aria-hidden="true"></span>{{T:txt.tonalia-command.da78a944}} <span aria-hidden="true">↗</span></a><a id="oferta-desk" class="experience-link" href="./blog/servicios/desk/"><span id="web.offer.desk" class="exp-compat-anchor" aria-hidden="true"></span>{{T:txt.tonalia-desk.c064144b}} <span aria-hidden="true">↗</span></a><a id="oferta-audit" class="experience-link" href="./blog/servicios/audit/"><span id="web.offer.audit" class="exp-compat-anchor" aria-hidden="true"></span>{{T:txt.tonalia-audit.7566bf51}} <span aria-hidden="true">↗</span></a><a id="oferta-vault" class="experience-link" href="./blog/servicios/vault/"><span id="web.offer.vault" class="exp-compat-anchor" aria-hidden="true"></span>{{T:txt.tonalia-vault.e1291225}} <span aria-hidden="true">↗</span></a><a id="oferta-web" class="experience-link" href="./blog/servicios/desarrollo-web/"><span id="web.offer.web" class="exp-compat-anchor" aria-hidden="true"></span>{{T:txt.desarrollo-web.2649b3c6}} <span aria-hidden="true">↗</span></a><a id="oferta-hosting" class="experience-link" href="./blog/servicios/hosting-correo/"><span id="web.offer.hosting" class="exp-compat-anchor" aria-hidden="true"></span>{{T:txt.hosting-y-correo-administrado-en-validacio.7651e6b6}} <span aria-hidden="true">↗</span></a><a id="oferta-equipment" class="experience-link" href="./blog/servicios/equipos-sucursales/"><span id="web.offer.equipment" class="exp-compat-anchor" aria-hidden="true"></span>{{T:txt.equipos-y-sucursales.9f65731a}} <span aria-hidden="true">↗</span></a></div></section>
+<span id="sectores" class="nav-anchor" aria-hidden="true"></span><section class="exp-act exp-ecosystem" data-act="6" aria-labelledby="ecosystem-title"><div class="exp-stage"><div class="exp-scene-heading"><p class="exp-kicker">{{T:txt.vi-ecosistema-tonalia.f9204ce6}}</p><h2 id="ecosystem-title">{{T:txt.distintas-ideas.48ced395}}<br><em>{{T:txt.un-mismo-universo.8c87a1a3}}</em></h2></div><section id="clients" class="sectors-panel" aria-labelledby="sectors-title">
+        <div class="sectors-inner">
+            <div class="sectors-heading">
+                <h2 id="sectors-title" class="ai-ecosystem-kicker">{{T:txt.sectores.62051e7f}}</h2>
+                <p class="sectors-lede">{{T:txt.proyectos-donde-aplicamos-la-ia.2db0ea29}}</p>
+            </div>
+            <input class="sectors-pause-input" type="checkbox" id="sectors-pause">
+            <label class="sectors-pause-label" for="sectors-pause">{{T:txt.pausar-movimiento.c466116e}}</label>
+            <div class="sectors-window">
+                <div class="sectors-track">
+                    <ul class="sectors-group" role="list">
+                        <li class="sectors-chip sectors-chip--green">{{T:txt.bienestar-holistico-y-espiritualidad.20a563a3}}</li>
+                        <li class="sectors-chip sectors-chip--cyan">{{T:txt.cursos-en-linea-y-talleres.42b1c9f0}}</li>
+                        <li class="sectors-chip sectors-chip--pink">{{T:txt.creadores-de-video-y-divulgadores.123d485d}}</li>
+                        <li class="sectors-chip sectors-chip--amber">{{T:txt.investigacion-independiente.5c68445c}}</li>
+                        <li class="sectors-chip sectors-chip--cyan">{{T:txt.archivos-y-proyectos-culturales.9f34aac1}}</li>
+                    </ul>
+                    <ul class="sectors-group sectors-group--repeat" aria-hidden="true">
+                        <li class="sectors-chip sectors-chip--green">{{T:txt.bienestar-holistico-y-espiritualidad.20a563a3}}</li>
+                        <li class="sectors-chip sectors-chip--cyan">{{T:txt.cursos-en-linea-y-talleres.42b1c9f0}}</li>
+                        <li class="sectors-chip sectors-chip--pink">{{T:txt.creadores-de-video-y-divulgadores.123d485d}}</li>
+                        <li class="sectors-chip sectors-chip--amber">{{T:txt.investigacion-independiente.5c68445c}}</li>
+                        <li class="sectors-chip sectors-chip--cyan">{{T:txt.archivos-y-proyectos-culturales.9f34aac1}}</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="proyectos" style="grid-column: 1 / -1; scroll-margin-top: 6rem;" role="group" aria-labelledby="proyectos-titulo">
+                <h3 id="proyectos-titulo" class="text-2xl md:text-3xl font-semibold text-white mt-8">{{T:txt.proyectos-de-tonalia.8b77e85f}}</h3>
+                <aside class="sector-project" aria-labelledby="sector-project-name">
+                    <img class="portfolio-avatar" src="./assets/projects/nahualia-avatar-circle.png" alt="" width="384" height="384" loading="lazy" decoding="async">
+                    <div>
+                        <p class="sector-project-label">{{T:txt.un-proyecto-de-tonalia.f6a1a1e7}}</p>
+                        <h4 id="sector-project-name">{{T:txt.nahualia.b5e6bfe4}}</h4>
+                        <p>{{T:txt.un-espacio-de-exploracion-simbolica-y-bien.95a1cff5}}</p>
+                    </div>
+                    <a href="https://nahualia.lat/">{{T:txt.conoce-nahualia.86209126}} <span aria-hidden="true">↗</span></a>
+                </aside>
+                <aside class="sector-project sector-project--recipes" aria-labelledby="sector-recipes-name">
+                    <img class="portfolio-avatar" src="./assets/projects/yatelasabes-avatar-circle.png" alt="" width="384" height="384" loading="lazy" decoding="async">
+                    <div>
+                        <p class="sector-project-label">{{T:txt.recetario-en-preparacion.586d80ed}}</p>
+                        <h4 id="sector-recipes-name">{{T:txt.ya-te-la-sabes.b09aa014}}</h4>
+                        <p>{{T:txt.un-proyecto-de-tonalia-platillos-del-mundo.2ca92352}}</p>
+                    </div>
+                    <a href="https://yatelasabes.lat/">{{T:txt.conoce-ya-te-la-sabes.f955021c}} <span aria-hidden="true">↗</span></a>
+                </aside>
+                <aside class="sector-project" aria-labelledby="sector-demo-name">
+                    <div class="portfolio-avatar portfolio-avatar--tonali" aria-hidden="true">{{T:txt.tonali.889bfd4c}}</div>
+                    <div>
+                        <p class="sector-project-label">{{T:txt.demostraciones-de-tonalia-no-son-casos-de-.94c1a296}}</p>
+                        <h4 id="sector-demo-name">{{T:txt.tonali-y-command.3db3b5cf}}</h4>
+                        <p>{{T:txt.tonali-ya-guia-la-navegacion-de-esta-pagin.63daac22}}</p>
+                    </div>
+                    <a href="#demo-command">{{T:txt.explora-la-demostracion.26efcd3f}} <span aria-hidden="true">↗</span></a>
+                </aside>
+            </div>
+        </div>
+    </section></div></section>
+<div class="exp-reference"><p class="exp-kicker">{{T:txt.explora-a-tu-ritmo.d7e213ea}}</p><section id="ai-ecosystem" class="ai-ecosystem" aria-labelledby="ai-ecosystem-title">
+        <div class="ai-ecosystem-inner">
+            <div class="ai-ecosystem-copy">
+                <p class="ai-ecosystem-kicker" id="ai-ecosystem-title">{{T:txt.ecosistema-ia-conectado.11e5b67d}}</p>
+                <p class="ai-ecosystem-lede">{{T:txt.compatible-con-herramientas-y-modelos-lide.340fc1c5}}</p>
+            </div>
+            <div class="ai-ecosystem-marquee" aria-hidden="true">
+                <div class="ai-ecosystem-track">
+                    <span class="ai-ecosystem-badge">{{T:txt.openai.a19ee5a9}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.anthropic.b780a23b}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.google-gemini.2f9610fe}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.meta-ai.a5a4e8e5}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.mistral-ai.c879d832}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.perplexity.585f8713}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.nvidia.08847239}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.hugging-face.6fa7654d}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.langchain.850637b7}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.zapier.5699645e}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.make.a94431ee}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.whatsapp-business.5b0a12e4}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.notion.486af5da}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.slack.430b38bf}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.google-workspace.cc5cee42}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.microsoft-365.1fafdfea}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.openai.a19ee5a9}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.anthropic.b780a23b}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.google-gemini.2f9610fe}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.meta-ai.a5a4e8e5}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.mistral-ai.c879d832}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.perplexity.585f8713}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.nvidia.08847239}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.hugging-face.6fa7654d}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.langchain.850637b7}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.zapier.5699645e}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.make.a94431ee}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.whatsapp-business.5b0a12e4}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.notion.486af5da}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.slack.430b38bf}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.google-workspace.cc5cee42}}</span>
+                    <span class="ai-ecosystem-badge">{{T:txt.microsoft-365.1fafdfea}}</span>
+                </div>
+            </div>
+        </div>
+    </section><span id="industrias" class="nav-anchor" aria-hidden="true"></span><section id="market-offer" class="py-16 px-6 text-center" aria-labelledby="industry-title">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 id="industry-title" class="text-4xl md:text-5xl font-semibold">{{T:txt.cada-industria.9d8a9650}} <span class="market-accent-cyan">{{T:txt.sus-propios-retos.fe07daae}}</span></h2>
+                <p class="market-intro text-gray-400 font-light">{{T:txt.ejemplos-de-lo-que-podemos-disenar-contigo.0f6c13d3}}</p>
+            </div>
+            <div class="bento-grid market-grid">
+                <article class="bento-item market-card" style="--market-rgb:57,255,136" data-editorial-id="web.industry.contabilidad">
+                    <h3 class="text-2xl font-semibold">{{T:txt.contabilidad-y-conciliacion.29e6b882}}</h3>
+                    <p class="text-gray-400 font-light">{{T:txt.reune-facturas-pagos-y-movimientos-para-de.8f2c53b3}}</p>
+                    <div class="solution-chips"><span class="solution-chip">{{T:txt.caso-de-uso-propuesto.20e91f54}}</span></div>
+                </article>
+                <article class="bento-item market-card" style="--market-rgb:34,211,238" data-editorial-id="web.industry.logistica">
+                    <h3 class="text-2xl font-semibold">{{T:txt.logistica-y-comercio-exterior.2a6cb043}}</h3>
+                    <p class="text-gray-400 font-light">{{T:txt.ordena-documentos-fechas-y-seguimiento-de-.cc7ee5c0}}</p>
+                    <div class="solution-chips"><span class="solution-chip">{{T:txt.caso-de-uso-propuesto.20e91f54}}</span></div>
+                </article>
+                <article class="bento-item market-card" style="--market-rgb:217,70,239" data-editorial-id="web.industry.sucursales">
+                    <h3 class="text-2xl font-semibold">{{T:txt.negocios-multisucursal.724ef9c0}}</h3>
+                    <p class="text-gray-400 font-light">{{T:txt.conecta-reportes-de-sucursales-inventario-.fb78230a}}</p>
+                    <div class="solution-chips"><span class="solution-chip">{{T:txt.caso-de-uso-propuesto.20e91f54}}</span></div>
+                </article>
+                <article class="bento-item market-card" style="--market-rgb:245,158,11" data-editorial-id="web.industry.inmobiliarias">
+                    <h3 class="text-2xl font-semibold">{{T:txt.inmobiliarias.3501b090}}</h3>
+                    <p class="text-gray-400 font-light">{{T:txt.organiza-consultas-citas-y-expedientes-da-.62de300f}}</p>
+                    <div class="solution-chips"><span class="solution-chip">{{T:txt.caso-de-uso-propuesto.20e91f54}}</span></div>
+                </article>
+            </div>
+            <span id="academia" class="nav-anchor" aria-hidden="true"></span>
+            <div class="text-center market-academy-head">
+                <h2 id="academy-title" class="text-4xl md:text-5xl font-semibold">{{T:txt.aprende-a-crear.05cbed1b}} <span class="market-accent-pink">{{T:txt.tus-propios-agentes.515243db}}</span></h2>
+                <p class="market-intro text-gray-400 font-light">{{T:txt.tonalia-academia-aprendizaje-para-personas.85e12fa8}}</p>
+            </div>
+            <article class="bento-item market-card market-academy" style="--market-rgb:217,70,239" aria-labelledby="academy-card-title" data-editorial-id="web.academy">
+                <h3 id="academy-card-title" class="text-2xl font-semibold">{{T:txt.aprende-haciendo.f6eab17e}}</h3>
+                <p>{{T:txt.estamos-preparando-cursos-en-linea-capacit.e4d75433}}</p>
+                <div class="solution-chips"><span class="solution-chip">{{T:txt.en-preparacion.08c07e5d}}</span><span class="solution-chip">{{T:txt.cursos.8d7151eb}}</span><span class="solution-chip">{{T:txt.talleres.231734f3}}</span><span class="solution-chip">{{T:txt.seminarios.bb70d3f3}}</span></div>
+                <div class="market-actions"><a class="tonalia-button tonalia-button-secondary" href="./blog/">{{T:txt.explora-el-blog.f21bd503}}</a><a class="tonalia-button tonalia-button-primary" href="#contact">{{T:txt.conversemos.d660d6c2}}</a></div>
+            </article>
+        </div>
+    </section><span id="recursos" class="nav-anchor" aria-hidden="true"></span><section id="resource-panel" class="py-16 px-6 text-center" aria-labelledby="resource-title">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 id="resource-title" class="text-4xl md:text-5xl font-semibold">{{T:txt.pregunta-calcula.04d5ae8d}} <span class="resource-accent">{{T:txt.decide.92063436}}</span></h2>
+                <p class="resource-intro text-gray-400 font-light">{{T:txt.explora-las-posibilidades-de-tu-negocio-an.6c5536f5}}</p>
+            </div>
+            <div class="resource-grid">
+                <article class="bento-item resource-card" style="--resource-rgb:34,211,238" aria-labelledby="calc-title">
+                    <div class="resource-card-head">
+                        <h3 id="calc-title" class="text-2xl font-semibold">{{T:txt.calcula-el-valor-de-tu-tiempo.29d00209}}</h3>
+                        <span class="solution-chip">{{T:txt.ejemplo-editable.8a6230b2}}</span>
+                    </div>
+                    <p class="resource-caption">{{T:txt.introduce-tus-propios-supuestos-los-valore.08c068be}}</p>
+                    <form id="tonalia-savings-form" autocomplete="off">
+                        <div class="resource-fields">
+                            <label>{{T:txt.costo-mensual-total-por-puesto-mxn.1d978332}}<input name="salary" type="number" min="0" max="1000000000" step="1" value="18000" required></label>
+                            <label>{{T:txt.horas-de-trabajo-al-mes.8f83f333}}<input name="hours" type="number" min="1" max="744" step="1" value="160" required></label>
+                            <label>{{T:txt.horas-que-esperas-liberar-al-mes.2bc08eae}}<input name="freed" type="number" min="0" max="744" step="1" value="20" required></label>
+                            <label>{{T:txt.inversion-inicial-estimada-mxn.0440cfea}}<input name="initial" type="number" min="0" max="1000000000" step="1" value="12000" required></label>
+                            <label>{{T:txt.mensualidad-estimada-mxn.42ac40bd}}<input name="monthly" type="number" min="0" max="1000000000" step="1" value="1200" required></label>
+                        </div>
+                        <button type="reset" class="resource-reset">{{T:txt.restablecer-ejemplo.205360fe}}</button>
+                        <p id="resource-calc-error" class="resource-error" role="status" hidden>{{T:txt.revisa-los-valores-las-horas-liberadas-no-.904775c7}}</p>
+                        <div class="resource-results" aria-live="polite">
+                            <div><span>{{T:txt.valor-mensual-del-tiempo.f106f64c}}</span><output id="resource-time">—</output></div>
+                            <div><span>{{T:txt.valor-neto-mensual-estimado.e0119599}}</span><output id="resource-net">—</output></div>
+                            <div><span>{{T:txt.recuperacion-estimada.c4f08520}}</span><output id="resource-payback">—</output></div>
+                        </div>
+                    </form>
+                    <p class="resource-disclaimer">{{T:txt.valor-costo-mensual-horas-liberadas-horas-.eca1e592}}</p>
+                </article>
+
+            </div>
+            <div class="resource-links">
+                <a href="./blog/" class="tonalia-button tonalia-button-secondary">{{T:txt.articulos-y-recursos-gratuitos.5de6674d}}</a>
+                <a href="./correo/" class="tonalia-button tonalia-button-secondary">{{T:txt.guias-de-correo.8919caab}}</a>
+                <a href="#contact" class="tonalia-button tonalia-button-primary">{{T:txt.hablemos-de-tu-negocio.b92a3eef}}</a>
+            </div>
+        </div>
+    </section><span id="mision" class="nav-anchor" aria-hidden="true"></span><section id="method" class="py-32 px-6 max-w-5xl mx-auto text-center">
+        <p class="ai-ecosystem-kicker mb-4">{{T:txt.nosotros-tonalia.2efa3914}}</p>
+        <h2 class="text-4xl md:text-5xl font-semibold mb-12 md:mb-16 text-white">{{T:txt.mision-y.6d1bc0f1}} <span style="color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.18);">{{T:txt.procesos.d7b74fa7}}</span></h2>
+        <p class="text-gray-400 font-light leading-relaxed max-w-2xl mx-auto mb-12">{{T:txt.tonalia-nace-de-una-idea-sencilla-la-tecno.f70d1db5}}</p>
+        <div class="grid md:grid-cols-4 gap-4">
+            <div class="space-y-4">
+                <div class="mission-number text-6xl md:text-8xl leading-none font-light text-white/20"><span class="mission-number-accent mission-number-accent--cyan relative inline-flex h-28 w-28 items-center justify-center md:h-40 md:w-40"><svg viewBox="0 0 160 160" class="pointer-events-none absolute inset-0 h-full w-full" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="80" cy="80" r="73"/></svg><span class="relative">1</span></span></div>
+                <h5 class="mission-number-accent mission-number-accent--cyan font-semibold" style="font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.2;">{{T:txt.democratizar-ia.34f50b9b}}</h5>
+                <p class="text-sm text-gray-500">{{T:txt.acercamos-inteligencia-artificial-automati.487bac35}}</p>
+            </div>
+            <div class="space-y-4">
+                <div class="mission-number text-6xl md:text-8xl leading-none font-light text-white/20"><span class="mission-number-accent mission-number-accent--magenta relative inline-flex h-28 w-28 items-center justify-center md:h-40 md:w-40"><svg viewBox="0 0 160 160" class="pointer-events-none absolute inset-0 h-full w-full" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="80" cy="80" r="73"/></svg><span class="relative">2</span></span></div>
+                <h5 class="mission-number-accent mission-number-accent--magenta font-semibold" style="font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.2;">{{T:txt.tecnologia-accesible.c653a8ae}}</h5>
+                <p class="text-sm text-gray-500">{{T:txt.creemos-que-las-herramientas-mas-poderosas.bbd6c667}}</p>
+            </div>
+            <div class="space-y-4">
+                <div class="mission-number text-6xl md:text-8xl leading-none font-light text-white/20"><span class="mission-number-accent mission-number-accent--amber relative inline-flex h-28 w-28 items-center justify-center md:h-40 md:w-40"><svg viewBox="0 0 160 160" class="pointer-events-none absolute inset-0 h-full w-full" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="80" cy="80" r="73"/></svg><span class="relative">3</span></span></div>
+                <h5 class="mission-number-accent mission-number-accent--amber font-semibold" style="font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.2;">{{T:txt.crecimiento-practico.0abf6d87}}</h5>
+                <p class="text-sm text-gray-500">{{T:txt.trabajamos-con-profesionales-independiente.6dc031a7}}</p>
+            </div>
+            <div class="space-y-4">
+                <div class="mission-number text-6xl md:text-8xl leading-none font-light text-white/20"><span class="mission-number-accent mission-number-accent--green relative inline-flex h-28 w-28 items-center justify-center md:h-40 md:w-40"><svg viewBox="0 0 160 160" class="pointer-events-none absolute inset-0 h-full w-full" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="80" cy="80" r="73"/></svg><span class="relative">4</span></span></div>
+                <h5 class="mission-number-accent mission-number-accent--green font-semibold" style="font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.2;">{{T:txt.soluciones-utiles.d6639028}}</h5>
+                <p class="text-sm text-gray-500">{{T:txt.disenamos-capacidades-tecnologicas-adaptad.bbadb064}}</p>
+            </div>
+        </div>
+    </section></div>
+<section class="exp-act exp-conversation" data-act="7" aria-labelledby="conversation-title"><div class="exp-stage"><p class="exp-kicker">{{T:txt.vii-conversacion.37573c42}}</p><h2 id="conversation-title">{{T:txt.todo-empieza.b15d4af8}}<br><em>{{T:txt.con-una-pregunta.dddef607}}</em></h2><p class="exp-lead">{{T:txt.cuentanos-que-necesitas-resolver-tonali-pu.6842901d}}</p><button type="button" class="exp-cta" id="open-tonali-from-landing">{{T:txt.conversa-con-tonali.6ca51598}} <span aria-hidden="true">↗</span></button><a class="exp-secondary" href="#contact">{{T:txt.contacta-a-tonalia.fd6a77c5}}</a></div></section>
+<section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-grid">
+                <div class="contact-form-card glass">
+                    <h2>{{T:txt.contacta-a-tonalia.571af4b1}}</h2>
+                    <p>{{T:txt.cuentanos-que-necesitas-resolver-revisemos.004b2314}}</p>
+
+                    <div class="contact-form space-y-4">
+                        <p>{{T:txt.escribenos-para-contarnos-sobre-tu-proyect.e6a3d194}}</p>
+
+                        <p>{{T:txt.consulta-el.b074b6bb}} <a class="underline" href="./aviso-de-privacidad.html">{{T:txt.aviso-de-privacidad.a32b65f8}}</a> {{T:txt.antes-de-escribirnos.89b0e1b9}}</p>
+
+                        <button type="button" data-contact-modal-trigger aria-haspopup="dialog" class="contact-submit tonalia-button tonalia-button-primary w-full">{{T:txt.abrir-formulario.501b38b4}}</button>
+
+                    </div>
+                </div>
+
+                <aside class="contact-info-stack" aria-label="{{A:txt.informacion-de-contacto.d4ed962f}}">
+                    <div class="contact-info-card">
+                        <h3>{{T:txt.email.84add5b2}}</h3>
+                        <a href="mailto:hola@tonalia.lat">{{T:txt.hola-tonalia-lat.639f70a4}}</a>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <h3>{{T:txt.siguenos.e6feb16e}}</h3>
+                        <div class="contact-social-grid" aria-label="{{A:txt.redes-sociales-de-tonalia.1101a012}}">
+                            <a class="contact-social-icon contact-social-icon--instagram" href="https://www.instagram.com/tonalia.lat/" target="_blank" rel="noopener noreferrer" aria-label="{{A:txt.tonalia-en-instagram.dae656d3}}">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M7.5 2.8h9c2.6 0 4.7 2.1 4.7 4.7v9c0 2.6-2.1 4.7-4.7 4.7h-9c-2.6 0-4.7-2.1-4.7-4.7v-9c0-2.6 2.1-4.7 4.7-4.7Zm0 2A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9Zm4.5 3.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2Zm0 2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2Zm4.35-2.7a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z" />
+                                </svg>
+                            </a>
+                            <a class="contact-social-icon contact-social-icon--facebook" href="https://www.facebook.com/tonalia.lat" target="_blank" rel="noopener noreferrer" aria-label="{{A:txt.tonalia-en-facebook.4f50b09c}}">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M14 8.5h2.4V5h-2.9C10.4 5 9 6.8 9 9.4V12H6.6v3.5H9V22h3.7v-6.5h3l.5-3.5h-3.5V9.8c0-.9.4-1.3 1.3-1.3Z" />
+                                </svg>
+                            </a>
+                            <a class="contact-social-icon contact-social-icon--x" href="https://x.com/tonalia_lat" target="_blank" rel="noopener noreferrer" aria-label="{{A:txt.tonalia-en-x.1eae4a1d}}">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M14.4 10.6 21.1 3h-3.2l-5 5.7L8.8 3H3l7 9.8L3.3 21h3.2l5-6.1 4.5 6.1h5.8l-7.4-10.4Zm-1.8 2.1-1.4-1.9L6.9 5.4h1.2l4 5.4 1.4 1.9 4.7 6.1H17l-4.4-6.1Z" />
+                                </svg>
+                            </a>
+                            <a class="contact-social-icon contact-social-icon--tiktok" href="https://www.tiktok.com/@tonalia.lat" target="_blank" rel="noopener noreferrer" aria-label="{{A:txt.tonalia-en-tiktok.ce796634}}">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M15.2 3c.3 2.2 1.6 3.8 3.8 4v3.2a7.1 7.1 0 0 1-3.8-1.1v5.9c0 3.3-2.4 5.8-5.8 5.8A5.4 5.4 0 0 1 4 15.4c0-3.2 2.6-5.6 5.8-5.4.3 0 .6.1.9.1v3.3a3 3 0 0 0-1-.2 2.2 2.2 0 1 0 2.2 2.2V3h3.3Z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card contact-blog-card">
+                        <h3>{{T:txt.ecosistema-integral.28357a5c}}</h3>
+                        <a href="./blog/" class="tonalia-button tonalia-button-secondary">{{T:txt.explorar-blog.40f2d95d}}</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+</main>
+    <div id="footer-container"></div>
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="fixed inset-0 flex items-center justify-center z-50 p-4 hidden opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contact-modal-title">
+        <div class="glass p-8 rounded-[2rem] w-full max-w-lg relative -translate-y-4 opacity-0 transition-all duration-300">
+            <button id="close-modal" class="absolute top-4 right-4" type="button" aria-label="{{A:txt.cerrar-formulario.70fedc73}}"><span aria-hidden="true">&times;</span></button>
+            <h2 id="contact-modal-title" class="text-3xl font-bold text-center mb-6">{{T:txt.contacta-a-tonalia.571af4b1}}</h2>
+            <p class="text-gray-400 text-center mb-5">{{T:txt.dejanos-tus-datos-y-cuentanos-como-podemos.6eadd88e}}</p>
+
+            <form id="tonalia-contact-form" class="tonalia-contact-fields" autocomplete="on" aria-describedby="tonalia-contact-status">
+    <div class="tonalia-contact-field-grid">
+        <label>{{T:txt.nombre.e68491e9}} <input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>{{T:txt.correo-electronico.59a16700}} <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    </div>
+    <label>{{T:txt.motivo.cbeec536}} <select name="kind"><option value="contacto">{{T:txt.contacto.d8a53e1f}}</option><option value="capacidad">{{T:txt.solicitar-mas-capacidad-de-correo.136adf41}}</option></select></label>
+    <fieldset id="tonalia-capacity-fields" hidden disabled><legend>{{T:txt.capacidad-del-buzon.afc5df42}}</legend>
+        <div class="tonalia-contact-field-grid"><label>{{T:txt.direccion-del-buzon.be36b1cc}} <input type="email" name="mailbox" maxlength="254" required></label><label>{{T:txt.capacidad-solicitada-gb.df9e5830}} <input type="number" name="quotaGB" min="2" max="75" required></label></div>
+    </fieldset>
+    <label>{{T:txt.mensaje.eb9e23ef}} <textarea name="message" rows="4" minlength="5" maxlength="2000" required></textarea></label>
+    <label class="tonalia-contact-consent"><input name="privacy" type="checkbox" required><span>{{T:txt.lei-el.e76c068f}} <a href="/aviso-de-privacidad.html" target="_blank" rel="noopener">{{T:txt.aviso-de-privacidad.a32b65f8}}</a>{{T:txt.no-incluyas-datos-sensibles.9aeb0227}}</span></label>
+    <p id="tonalia-contact-status" class="tonalia-contact-status">{{T:txt.el-formulario-todavia-no-acepta-envios-no-.0e687d1e}}</p>
+    <button type="submit" class="contact-submit tonalia-button tonalia-button-primary w-full" disabled>{{T:txt.enviar-formulario.98957c7a}}</button>
+</form>
+        </div>
+    </div>
+
+
+
+    <script src="./js/script.js?v=navbar-etapa1-20261222"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('./components/navbar.html?v=recursos-etapa5-20261222')
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById('navbar-container').innerHTML = resolveSiteComponentLinks(html);
+      initNavbarScrollState(); // Initialize scroll state after navbar is loaded
+      initMobileNavbarMenu();
+      initContactModal();
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('./components/footer.html?v=guia-correo-20261221')
+    .then(response => response.text())
+    .then(html => {
+      document.getElementById('footer-container').innerHTML = resolveSiteComponentLinks(html);
+    });
+});
+</script>
+<script>
+(() => {
+    const modal = document.getElementById('contact-modal');
+    const form = document.getElementById('tonalia-contact-form');
+    const capacity = document.getElementById('tonalia-capacity-fields');
+    let opener;
+    form.addEventListener('submit', event => event.preventDefault());
+    form.elements.kind.addEventListener('change', () => {
+        const show = form.elements.kind.value === 'capacidad';
+        capacity.hidden = !show;
+        capacity.disabled = !show;
+    });
+    document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest('[data-contact-modal-trigger], #schedule-consultation-btn');
+        if (button) { opener = button; return; }
+        const link = event.target.closest('#footer-container a');
+        if (link && new URL(link.href).hash === '#contact' && link.textContent.trim() === 'Contacto') {
+            const trigger = document.querySelector('#contact button[data-contact-modal-trigger]');
+            if (trigger) { event.preventDefault(); trigger.click(); opener = link; }
+        }
+    }, true);
+    new MutationObserver(() => {
+        if (modal.getAttribute('aria-hidden') === 'false') {
+            requestAnimationFrame(() => form.elements.name.focus({preventScroll:true}));
+        } else { opener?.focus({preventScroll:true}); }
+    }).observe(modal, {attributes:true,attributeFilter:['aria-hidden']});
+})();
+</script>
+
+<details id="tonalia-robot" class="tonalia-robot-wrap">
+    <summary class="tonalia-robot" aria-label="{{A:txt.abrir-o-cerrar-el-asistente-tonalia.6e267258}}" aria-controls="tonalia-robot-panel">
+        <svg data-tonali-icon="ardilla" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.2 24.5C7.8 26.2 3.2 22.3 3.2 16.2 3.2 10 6.7 5 11.3 5c3.6 0 5.3 2.9 4.2 5.3-.7 1.5-2.1 2.2-3.3 1.8-1.1-.4-1.4-1.6-.7-2.4"/>
+            <path d="M14.1 24.6c-1.6-2.6-.6-5.9 3-7.4l2-.8c-1-1.8-.6-4.1 1.1-5.8l.3-4.3c1.7.8 2.7 2.3 3.2 4.3 1.5.1 2.4 1.1 3.2 2.3l2 .7c.6.3.5 1.2-.2 1.5l-2.7 1.2c-.4 1.5-1.5 2.5-2.9 2.9l2.3 2.1h2m-10.6 1.1c2.7-.7 4.5.5 4.5 2.2h3.6c1.2 0 2 .8 2 1.7H14.7c-.8 0-1.2-.8-.6-1.7Z"/>
+            <circle cx="24.6" cy="12.8" r=".82" fill="currentColor" stroke="none"/>
+        </svg>
+    </summary>
+    <section class="tonalia-robot-panel" id="tonalia-robot-panel" aria-labelledby="tonalia-robot-title">
+        <div class="tonalia-robot-head"><button class="tonalia-robot-close" type="button" aria-label="{{A:txt.ocultar-chat.59c07198}}" title="{{A:txt.ocultar-chat.59c07198}}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M9 5v14m7-9-2 2 2 2"/></svg></button><h2 id="tonalia-robot-title"><span class="tonalia-robot-sr">{{T:txt.tonali-agente-de-informacion.fe2dbb7f}}</span><img class="tonalia-robot-brand" src="/logo.png" alt=""></h2></div>
+        <span class="tonalia-robot-resize" role="separator" tabindex="0" aria-label="{{A:txt.ancho-del-panel-tonali.d192378d}}" aria-controls="tonalia-robot-panel" aria-orientation="vertical" title="{{A:txt.arrastra-el-borde-o-usa-las-flechas.37b95ccc}}"></span>
+        <hr class="tonalia-robot-divider" aria-hidden="true">
+        <div class="tonalia-robot-messages"><p class="tonalia-robot-bubble"><span class="tonalia-robot-sr">{{T:txt.hola-soy-tonali-puedo-ayudarte-a-encontrar.0cb1c5cb}} </span><span class="tonalia-robot-type" aria-hidden="true">{{T:txt.hola-soy-tonali-puedo-ayudarte-a-encontrar.0cb1c5cb}}</span> <span class="tonalia-robot-offer">{{T:txt.o-prefieres.94014f08}} <button class="tonalia-robot-wa" data-tonalia-mode="whatsapp" type="button">{{T:txt.escribirnos-directamente-por-whatsapp.56fee185}}</button>{{T:txt.te-puedo-ayudar.f0cc926c}}</span></p>
+        <p class="tonalia-robot-bubble tonalia-robot-bubble--user" hidden></p>
+        <div aria-live="polite" aria-atomic="true"><div class="tonalia-robot-answer tonalia-robot-bubble" hidden></div><ul class="tonalia-robot-results"></ul></div></div>
+        <form class="tonalia-robot-form">
+            <span id="tonalia-robot-input-a11y" class="tonalia-robot-sr">{{T:txt.chatea-con-nuestro-agente.369bd5a0}}</span>
+            <div class="tonalia-tools-menu" id="tonalia-tools-menu" role="group" aria-label="{{A:txt.modo-de-conversacion.959356dc}}" hidden>
+                <button type="button" data-option="guide" aria-pressed="true">{{T:txt.chatear-con-tonali.35a2e906}}</button>
+                <button type="button" data-option="whatsapp" aria-pressed="false">{{T:txt.enviar-whatsapp.9d57a802}}</button>
+                <button type="button" class="tonalia-sound-toggle" aria-pressed="true">{{T:txt.sonidos-activados.dcf241f0}}</button>
+            </div>
+            <p class="tonalia-mode-status" role="status" hidden></p>
+            <div class="tonalia-robot-inputrow"><button class="tonalia-tools-toggle" type="button" aria-label="{{A:txt.complementos-del-chat.08d2af82}}" aria-controls="tonalia-tools-menu" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="tonalia-robot-question" name="question" rows="1" aria-labelledby="tonalia-robot-input-a11y" placeholder="{{A:txt.chatea-con-nuestro-agente.369bd5a0}}" maxlength="200" autocomplete="off" required></textarea><button class="tonalia-robot-send" type="submit" aria-label="{{A:txt.enviar-mensaje-al-asistente.0b3cf804}}" title="{{A:txt.enviar-mensaje.b25cabb5}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
+        </form>
+    </section>
+</details>
+<script id="tonalia-robot-code">
+(() => {
+    const root = document.querySelector('#tonalia-robot');
+    const summary = root.querySelector('summary'), form = root.querySelector('form');
+    const answer = root.querySelector('.tonalia-robot-answer'), list = root.querySelector('ul');
+    const userBubble = root.querySelector('.tonalia-robot-bubble--user');
+
+    // Original, lightweight Web Audio cues. No files, tracking, or audio before interaction.
+    let audioContext = null, soundsEnabled = true, lastSend = 0;
+    const audioToggle = root.querySelector('.tonalia-sound-toggle');
+    function unlockSounds() {
+        if (!soundsEnabled) return;
+        try {
+            const Audio = window.AudioContext || window.webkitAudioContext;
+            if (!Audio) return;
+            audioContext ||= new Audio();
+            if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+        } catch {}
+    }
+    function messageSound(kind) {
+        if (!soundsEnabled || !audioContext || audioContext.state !== 'running' || !root.open) return;
+        try {
+            const now = audioContext.currentTime;
+            const sending = kind === 'send';
+            const t = sending ? now : Math.max(now,lastSend+.16);
+            if (sending) lastSend = now;
+            const notes = sending ? [[620,0,.095],[880,.065,.09]] : [[880,0,.14],[554.37,.085,.17]];
+            for (const [hz,delay,duration] of notes) {
+                const start = t+delay, end = start+duration;
+                const voice = audioContext.createOscillator(), vol = audioContext.createGain();
+                voice.type = 'sine'; voice.frequency.setValueAtTime(hz,start);
+                vol.gain.setValueAtTime(.0001,start);
+                vol.gain.exponentialRampToValueAtTime(sending?.035:.045,start+.018);
+                vol.gain.exponentialRampToValueAtTime(.0001,end);
+                voice.connect(vol); vol.connect(audioContext.destination);
+                voice.start(start); voice.stop(end+.015);
+                voice.addEventListener('ended', () => {voice.disconnect();vol.disconnect();},{once:true});
+            }
+        } catch {}
+    }
+    root.addEventListener('click', unlockSounds, true);
+    audioToggle.addEventListener('click', () => {
+        soundsEnabled = !soundsEnabled;
+        audioToggle.setAttribute('aria-pressed',String(soundsEnabled));
+        audioToggle.textContent = soundsEnabled?'Sonidos activados':'Sonidos desactivados';
+        if (soundsEnabled) unlockSounds();
+    });
+
+    const adviser = root.querySelector('.tonalia-robot-wa');
+
+    const panel = root.querySelector('.tonalia-robot-panel');
+    const hideChat = root.querySelector('.tonalia-robot-close');
+    const grip = root.querySelector('.tonalia-robot-resize');
+    const messages = root.querySelector('.tonalia-robot-messages');
+    const intro = root.querySelector('.tonalia-robot-type');
+    const offer = root.querySelector('.tonalia-robot-offer');
+    let greeted = false, timer, drag;
+    const greeting = intro.textContent;
+    function finishGreeting(announce=false) {
+        clearTimeout(timer); intro.textContent = greeting; intro.removeAttribute('data-typing'); offer.hidden = false;
+        if (announce) messageSound('receive');
+    }
+    root.addEventListener('toggle', () => {
+        if (!root.open) { finishGreeting(); return; }
+        syncWidth();
+        if (!panel.contains(document.activeElement)) hideChat.focus({preventScroll:true});
+        if (greeted) return;
+        greeted = true;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finishGreeting(true); return; }
+        intro.textContent = ''; intro.setAttribute('data-typing',''); offer.hidden = true;
+        let i = 0;
+        function type() {
+            if (!root.open || i >= greeting.length) { finishGreeting(root.open); return; }
+            intro.textContent = greeting.slice(0, ++i);
+            timer = setTimeout(type, 16);
+        }
+        type();
+    });
+
+    function widthBounds() {
+        const screen = window.innerWidth;
+        const cap = Math.floor(screen - (screen >= 1100 ? 752 : 28));
+        return [Math.min(286,cap),cap];
+    }
+    function syncWidth() {
+        const [min,max] = widthBounds();
+        grip.setAttribute('aria-valuemin',min);
+        grip.setAttribute('aria-valuemax',max);
+        grip.setAttribute('aria-valuenow',Math.round(panel.getBoundingClientRect().width));
+    }
+    function resizePanel(width) {
+        const [min,max] = widthBounds();
+        const size = Math.max(min,Math.min(max,Math.round(width)))+'px';
+        panel.style.setProperty('--robot-width',size);
+        document.documentElement.style.setProperty('--tonali-drag-width',size);
+        syncWidth();
+    }
+    window.addEventListener('resize', () => { if (root.open) syncWidth(); });
+    grip.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        drag = {id:e.pointerId,x:e.clientX,w:panel.getBoundingClientRect().width};
+        grip.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    grip.addEventListener('pointermove', e => {
+        if (drag && drag.id === e.pointerId) resizePanel(drag.w+e.clientX-drag.x);
+    });
+    for (const event of ['pointerup','pointercancel','lostpointercapture']) grip.addEventListener(event, () => { drag = undefined; });
+    grip.addEventListener('keydown', e => {
+        if (!['ArrowRight','ArrowLeft','Home','End'].includes(e.key)) return;
+        e.preventDefault(); e.stopPropagation();
+        const [min,max] = widthBounds(), current = panel.getBoundingClientRect().width;
+        resizePanel(e.key==='Home'?min:e.key==='End'?max:current+(e.key==='ArrowRight'?24:-24));
+    });
+    function scrollToReply() { messages.scrollTop = messages.scrollHeight; }
+
+    function clearReply() {
+        answer.hidden = true; answer.replaceChildren(); list.replaceChildren();
+        userBubble.hidden = true; userBubble.textContent = '';
+    }
+    function reply(text) {
+        answer.hidden = false; answer.textContent = text; list.replaceChildren(); scrollToReply(); messageSound('receive');
+    }
+    function editWhatsApp() {
+        const text = draftText;
+        if (text === null) return;
+        draftText = null; field.value = text;
+        reply('Claro, haz el cambio en la caja. Te mostraré el nuevo borrador antes de abrir WhatsApp.');
+        field.focus({preventScroll:true});
+    }
+
+    function whatsappLink(url) {
+        const link = document.createElement('a');
+        link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.className = 'tonalia-robot-wa'; link.textContent = 'Abrir borrador en WhatsApp';
+        link.addEventListener('click', () => {
+            handoff = {url, left:false, asked:false};
+        });
+        return link;
+    }
+    function answerSent(ok) {
+        if (!handoff?.asked) return;
+        const url = handoff.url;
+        handoff = null; field.value = '';
+        if (ok) {
+            reply('Gracias por confirmarlo. El equipo de TonalIA te responderá por WhatsApp en cuanto pueda.');
+            return;
+        }
+        reply('Si el chat no abrió, vuelve a abrir el borrador. En computadora, elige WhatsApp Web o la app. Cuando veas tu texto en el chat, pulsa Enviar. ');
+        answer.append(whatsappLink(url)); scrollToReply();
+    }
+    function afterWhatsApp() {
+        if (mode !== 'whatsapp' || !handoff?.left || handoff.asked || document.visibilityState === 'hidden') return;
+        handoff.asked = true;
+        reply('¿Pudiste enviar el mensaje en WhatsApp?');
+        const actions = document.createElement('span'); actions.className = 'tonalia-robot-confirm';
+        for (const [label,ok] of [['Sí, ya lo envié',true],['No, tuve un problema',false]]) {
+            const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+            b.addEventListener('click', () => answerSent(ok)); actions.append(b);
+        }
+        answer.append(actions); scrollToReply();
+    }
+    window.addEventListener('blur', () => { if (handoff) handoff.left = true; });
+    window.addEventListener('focus', afterWhatsApp);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') { if (handoff) handoff.left = true; }
+        else afterWhatsApp();
+    });
+    function confirmWhatsApp() {
+        const text = draftText;
+        if (text === null) return;
+        draftText = null; field.value = '';
+        const target = new URL(whatsappURL);
+        target.searchParams.set('text', text);
+        const link = whatsappLink(target.href);
+        reply('Al abrirse WhatsApp, pulsa Enviar en ese chat. El equipo de TonalIA te responderá por WhatsApp en cuanto pueda. Si no abrió, toca aquí: ');
+        answer.append(link); scrollToReply(); link.click();
+    }
+    function showDraft(text) {
+        draftText = text; field.value = '';
+        reply('Así quedaría tu mensaje:');
+        const exact = document.createElement('pre');
+        exact.className = 'tonalia-robot-draft'; exact.textContent = text;
+        const actions = document.createElement('span'); actions.className = 'tonalia-robot-confirm';
+        for (const [label, handler] of [['Sí, así está bien', confirmWhatsApp], ['Quiero editarlo', editWhatsApp]]) {
+            const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+            b.addEventListener('click', handler); actions.append(b);
+        }
+        answer.append(exact, document.createTextNode('Si confirmas, se abrirá WhatsApp con tu borrador. Ahí toca Enviar. ¿Quieres continuar tal cual o hacer un cambio?'), actions);
+        scrollToReply();
+    }
+
+
+    const toolsToggle = root.querySelector('.tonalia-tools-toggle');
+    const toolsMenu = root.querySelector('#tonalia-tools-menu');
+    const modeStatus = root.querySelector('.tonalia-mode-status');
+    const inputLabel = root.querySelector('#tonalia-robot-input-a11y');
+    const field = form.elements.question, send = form.querySelector('.tonalia-robot-send');
+    const whatsappURL = 'https://wa.me/525567673177';
+    let mode = 'guide', draftText = null, handoff = null;
+    function toolsOpen(open) {
+        toolsMenu.hidden = !open; toolsToggle.setAttribute('aria-expanded', String(open));
+        if (open) toolsMenu.querySelector('[aria-pressed="true"]').focus();
+    }
+    function setMode(value) {
+        mode = value === 'whatsapp' ? 'whatsapp' : 'guide';
+        const wa = mode === 'whatsapp';
+        field.placeholder = wa ? 'Escribe tu WhatsApp' : 'Chatea con nuestro agente';
+        inputLabel.textContent = field.placeholder;
+        field.maxLength = wa ? 1000 : 200;
+        send.setAttribute('aria-label', wa ? 'Abrir borrador en WhatsApp' : 'Enviar mensaje al asistente');
+        send.title = wa ? 'Abrir borrador en WhatsApp' : 'Enviar mensaje';
+        toolsMenu.querySelectorAll('[data-option]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.option === mode)));
+        modeStatus.hidden = !wa;
+        modeStatus.textContent = wa ? 'WhatsApp · Tú confirmas el envío en la app.' : '';
+        draftText = null; handoff = null;
+        clearReply();
+        if (wa) reply('Dime qué mensaje quieres enviar. Incluye tu nombre, el nombre de tu negocio si aplica y qué necesitas. Te mostraré el borrador para que lo confirmes o lo edites. Después se abrirá WhatsApp y ahí podrás tocar Enviar. No compartas contraseñas ni datos bancarios.');
+        toolsOpen(false); field.focus({preventScroll:true});
+    }
+    toolsToggle.addEventListener('click', () => toolsOpen(toolsMenu.hidden));
+    toolsMenu.addEventListener('click', event => {
+        const button = event.target.closest('[data-option]');
+        if (button) setMode(button.dataset.option);
+    });
+    root.addEventListener('click', event => {
+        if (event.target.closest('[data-tonalia-mode="whatsapp"]')) setMode('whatsapp');
+        else if (!event.target.closest('.tonalia-tools-toggle, #tonalia-tools-menu') && !toolsMenu.hidden) toolsOpen(false);
+    });
+    const routes = [
+        [/correo|buzon|smtp|imap|outlook|thunderbird|contrasena/, 'Guía de correo', '/correo/'],
+        [/blog|articulo|notas|publicaciones/, 'Blog', '/blog/'],
+        [/proyecto|portafolio|casos/, 'Proyectos', '#proyectos-titulo'],
+        [/solucion|servicio|automatiz|integrac/, 'Soluciones', '#soluciones'],
+        [/metodo|como trabajan|mision/, 'Cómo trabajamos', '#mision'],
+        [/sector|clientes|industri/, 'Sectores', '#sectores'],
+        [/contact|cotiz|presupuesto|costo/, 'Contacto', '#contact'],
+        [/privacidad|aviso/, 'Aviso de privacidad', '/aviso-de-privacidad.html'],
+    ];
+    function close() { toolsOpen(false); root.open = false; summary.focus({preventScroll:true}); }
+    root.querySelector('.tonalia-robot-close').addEventListener('click', close);
+    root.addEventListener('keydown', event => { if (root.open && event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); if (!toolsMenu.hidden) { toolsOpen(false); toolsToggle.focus(); return; } close(); } });
+    list.addEventListener('click', event => { if (event.target.closest('a')) close(); });
+    form.elements.question.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+            event.preventDefault(); form.requestSubmit();
+        }
+    });
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const input = form.elements.question.value.trim();
+        if (!input) return;
+        unlockSounds(); messageSound('send');
+        if (mode === 'whatsapp') {
+            const decision = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!,.]/g,'').replace(/\s+/g,' ').trim();
+            if (handoff?.asked) {
+                if (/^(?:si|si (?:ya )?lo envie|ya lo envie|lo envie|si pude)$/.test(decision)) { answerSent(true); return; }
+                if (/^(?:no|no pude(?: enviarlo)?|tuve un problema|no (?:se|me) (?:abrio|envio))$/.test(decision)) { answerSent(false); return; }
+                handoff = null;
+            }
+            if (draftText !== null) {
+                if (/^(?:si(?: mandalo(?: asi)?(?: por favor)?| envialo(?: asi)?(?: por favor)?| asi esta bien)?|mandalo(?: asi)?(?: por favor)?|envialo(?: asi)?(?: por favor)?|asi esta bien|confirmo)$/.test(decision)) { confirmWhatsApp(); return; }
+                if (/^(?:no|editar|editalo|cambiar|quiero editar(?:lo)?|quiero (?:hacer un cambio|cambiarlo))$/.test(decision)) { editWhatsApp(); return; }
+            }
+            showDraft(field.value); return;
+        }
+        const q = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+        const brief = q.replace(/[¿?¡!,.]/g,'').replace(/\s+/g,' ').trim();
+        if (/^(?:(?:si ){1,2}(?:(?:me )?(?:puedes ayudar|ayudas)|ayudame)(?: por favor)?|si(?: por favor)?|ayudame por favor)$/.test(brief)) { setMode('whatsapp'); return; }
+        if (!q) return;
+        userBubble.textContent = input;
+        userBubble.hidden = false; answer.hidden = false;
+        form.reset();
+        if (/whats\s*app|asesor|persona|humano/.test(q)) {
+            const action = adviser.cloneNode(true);
+            answer.replaceChildren(document.createTextNode('¿Quieres hablar con un asesor? Puedes '), action, document.createTextNode('.'));
+            list.replaceChildren(); scrollToReply(); messageSound('receive'); return;
+        }
+        const matches = routes.filter(([pattern]) => pattern.test(q));
+        const suggestions = matches.length ? matches.slice(0,3) : [routes[3],routes[6]];
+        answer.textContent = matches.length ? 'Te llevo aquí:' : 'No encontré una sección exacta. Prueba con estas opciones o escribe por WhatsApp.';
+        list.replaceChildren(...suggestions.map(([,label,href]) => {
+            const li=document.createElement('li'), a=document.createElement('a');
+            a.href=href; a.textContent=label; li.append(a); return li;
+        }));
+        scrollToReply(); messageSound('receive');
+    });
+})();
+</script>
+<script>
+(() => {
+    const form = document.getElementById('tonalia-savings-form');
+    if (!form) return;
+    const mxn = new Intl.NumberFormat('es-MX', {style:'currency',currency:'MXN',maximumFractionDigits:0});
+    const months = new Intl.NumberFormat('es-MX', {maximumFractionDigits:1});
+    const output = id => document.getElementById(id);
+    function calculate() {
+        const nums = ['salary','hours','freed','initial','monthly'].map(key => form.elements.namedItem(key).valueAsNumber);
+        const [salary,hours,freed,initial,monthly] = nums;
+        const valid = nums.every(Number.isFinite) && form.checkValidity() && hours > 0 && freed <= hours;
+        output('resource-calc-error').hidden = valid;
+        if (!valid) {
+            ['resource-time','resource-net','resource-payback'].forEach(id => output(id).textContent = '—');
+            return;
+        }
+        const value = salary * freed / hours;
+        const net = value - monthly;
+        output('resource-time').textContent = mxn.format(value);
+        output('resource-net').textContent = mxn.format(net);
+        output('resource-payback').textContent = initial === 0 ? 'Sin inversión inicial' : net > 0 ? months.format(initial / net) + ' meses' : 'No se recupera';
+    }
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', calculate);
+    form.addEventListener('reset', () => requestAnimationFrame(calculate));
+    calculate();
+    const responses = {
+        attention:'En este ejemplo ficticio hay 3 revisiones pendientes de las 12 solicitudes abiertas. El siguiente paso sería que una persona revise su prioridad.',
+        tasks:'En el tablero ficticio hay 8 tareas cerradas y 12 solicitudes abiertas. No representa productividad ni datos de un cliente.',
+        next:'Ejemplo ficticio: asignar un responsable a las tres revisiones pendientes y confirmar el siguiente paso. Ninguna tarea real fue creada.'
+    };
+    const answer = output('resource-demo-answer');
+    document.querySelectorAll('[data-resource-demo]').forEach(button => {
+        button.addEventListener('click', () => { answer.textContent = responses[button.dataset.resourceDemo]; });
+    });
+})();
+</script>
+<script src="./js/experience.js?v=1" defer></script>
+</body>
+</html>

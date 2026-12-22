@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050816">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="{{A:txt.demo-de-mercurio-la-guia-de-compras-de-ton.452b2283}}">
+<title>{{T:txt.mercurio-guia-de-compras-de-tonalia.4f2e073c}}</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 92% 0,#27163f 0,transparent 42%),radial-gradient(ellipse at 0 22%,#0a3142 0,transparent 42%),var(--tonalia-bg,#050816);color:#edf4ff;font:1rem/1.55 system-ui,sans-serif}
+.wrap{width:min(1050px,100% - 2.5rem);margin-inline:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.45rem 0;border-bottom:1px solid #2c3e59}.brand{font-weight:850;letter-spacing:.16em;text-decoration:none;color:#f5f7fb}.brand::before{content:"";display:inline-block;width:.65rem;height:.65rem;background:#22d3ee;border-radius:50%;margin-right:.7rem;box-shadow:0 0 18px #22d3ee}.tag{color:#c9d6ed;font-size:.82rem}.hero{padding:clamp(2.2rem,8vw,5.5rem) 0 2rem}.eyebrow{color:#9aedea;font-size:.77rem;letter-spacing:.17em;text-transform:uppercase;font-weight:750;margin:0 0 .7rem}h1{font-size:clamp(3.2rem,12vw,7rem);letter-spacing:-.07em;line-height:.94;margin:0 0 1.15rem;color:#f5f7fb}.lead{margin:0;max-width:54ch;color:#d1ddf3;font-size:clamp(1.06rem,2.5vw,1.4rem)}.notice{margin:1.5rem 0 0;display:inline-flex;gap:.65rem;align-items:center;border:1px solid #8c5469;border-radius:99px;background:#2a1831;padding:.42rem .8rem;color:#ffe2ef;font-size:.85rem}.notice::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#ff89bd}.simulator{border:1px solid #334e6a;border-radius:26px;background:#0b1427;padding:clamp(1rem,4vw,2rem);margin-bottom:2.1rem;box-shadow:0 14px 55px #02050d66}.simulator h2{margin:0 0 .32rem;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2}.helper,.meta{color:#bfcde4;font-size:.94rem}.helper{margin:0 0 1.2rem}
+fieldset{border:0;padding:0;margin:0;min-inline-size:0}legend{margin:0 0 .5rem;font-weight:700}.choice{position:absolute;width:1px;height:1px;opacity:0}.pill{display:inline-block;border:1px solid #435674;border-radius:999px;padding:.48rem .92rem;margin:0 .36rem .55rem 0;cursor:pointer;background:#111e35;color:#e4edff}.choice:checked + .pill{border-color:#56e2f3;background:#113544;color:#d3ffff}.choice:focus-visible + .pill,a:focus-visible,summary:focus-visible{outline:2px solid #ffb5e2;outline-offset:4px}.panels{margin-top:.75rem}.panel{display:none}#equipos:checked ~ .panels #panel-equipos,#respaldo:checked ~ .panels #panel-respaldo{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.8rem}.card{background:#101e34;border:1px solid #334867;border-radius:16px;padding:1rem;min-width:0}.card.best{border-color:#48afbf;background:#102d3c}.card h3{line-height:1.2;margin:.45rem 0;font-size:1.12rem}.badge{display:inline-block;font-size:.75rem;font-weight:750;color:#baf9f4;background:#164054;border-radius:30px;padding:.15rem .55rem}.badge.warn{color:#ffe0b5;background:#43302b}.price{display:block;color:#fff;font-size:1.12rem;font-weight:700;margin:.6rem 0 .1rem}.meta{margin:0;overflow-wrap:anywhere}.card details{border-top:1px solid #486078;margin-top:.85rem;padding-top:.65rem}.card summary{cursor:pointer;color:#a4eff7}.card details p{margin:.4rem 0 0;color:#c9d6ea;font-size:.9rem}.why{border-left:3px solid #39d4e4;margin:1.15rem 0 0;padding:0 .75rem;color:#dbe9f9;font-size:.94rem}.foot{padding:.9rem 0 2.1rem;color:#b3c2da;font-size:.87rem}.foot a{color:#9eeefe}
+@media(max-width:420px){.wrap{width:min(1050px,100% - 1.4rem)}.bar{padding:1rem 0}.tag{font-size:.74rem}.simulator{border-radius:18px}}
+</style>
+</head>
+<body>
+<header class="wrap bar"><a class="brand" href="../">{{T:txt.tonalia.80e873b4}}</a><span class="tag">{{T:txt.prototipo-de-solo-lectura.eaa0dfa7}}</span></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="titulo">
+<p class="eyebrow">{{T:txt.investigacion-de-compras.09924ed1}}</p>
+<h1 id="titulo">{{T:txt.mercurio.7c7ab5d3}}</h1>
+<p class="lead">{{T:txt.compara-lo-que-cuesta-quien-lo-vende-y-que.eb1b2818}}</p>
+<p class="notice">{{T:txt.datos-ficticios-no-son-ofertas-ni-precios-.9c592efc}}</p>
+</section>
+<section class="simulator" aria-labelledby="prueba">
+<h2 id="prueba">{{T:txt.prueba-el-comparador.bade2448}}</h2>
+<p class="helper">{{T:txt.cambia-de-categoria-y-abre-la-evidencia-de.150ec6e7}}</p>
+<fieldset><legend>{{T:txt.categoria.e8149c02}}</legend>
+<input class="choice" id="equipos" type="radio" name="categoria" aria-controls="panel-equipos" checked><label class="pill" for="equipos">{{T:txt.equipo-reacondicionado.faea3879}}</label>
+<input class="choice" id="respaldo" type="radio" name="categoria" aria-controls="panel-respaldo"><label class="pill" for="respaldo">{{T:txt.almacenamiento.ff934581}}</label>
+<div class="panels">
+<section class="panel" id="panel-equipos" aria-label="{{A:txt.ofertas-ficticias-de-equipo.7f53a88d}}">
+<div class="grid">
+<article class="card best"><span class="badge">{{T:txt.mejor-documentada.1b2f9d29}}</span><h3>{{T:txt.estacion-delta-16-gb-512-gb.6ae5b1ea}}</h3><span class="price">{{T:txt.6-120-mxn-entregado.7f4ac88f}}</span><p class="meta">{{T:txt.equipo-5-990-envio-130-iva-simulado-inclui.a7d74c94}}</p><details><summary>{{T:txt.ver-evidencia-del-ejemplo.1b4e43f5}}</summary><p>{{T:txt.id-ficticio-mrc-eq-01-vendedor-simulado-ta.87311b90}}</p></details></article>
+<article class="card"><span class="badge warn">{{T:txt.falta-verificar.86513f50}}</span><h3>{{T:txt.estacion-vega-16-gb-512-gb.62e11672}}</h3><span class="price">{{T:txt.5-470-mxn-publicados.61b7699e}}</span><p class="meta">{{T:txt.total-entregado-no-comprobado.20257fc6}}</p><details><summary>{{T:txt.ver-que-falta.cfb69bc3}}</summary><p>{{T:txt.id-ficticio-mrc-eq-02-no-se-documentan-env.c5f7436f}}</p></details></article>
+</div><p class="why"><strong>{{T:txt.por-que-no-gana-la-mas-barata.83b9ad58}}</strong> {{T:txt.todavia-no-sabemos-cuanto-llega-a-costar-n.31097460}}</p>
+</section>
+<section class="panel" id="panel-respaldo" aria-label="{{A:txt.ofertas-ficticias-de-almacenamiento.92c7604d}}">
+<div class="grid">
+<article class="card best"><span class="badge">{{T:txt.mejor-documentada.1b2f9d29}}</span><h3>{{T:txt.disco-externo-brisa-4-tb.9021a955}}</h3><span class="price">{{T:txt.2-279-mxn-entregado.33865f58}}</span><p class="meta">{{T:txt.disco-2-199-envio-80-iva-simulado-incluido.7e074c11}}</p><details><summary>{{T:txt.ver-evidencia-del-ejemplo.1b4e43f5}}</summary><p>{{T:txt.id-ficticio-mrc-al-01-vendedor-simulado-br.ce76f934}}</p></details></article>
+<article class="card"><span class="badge warn">{{T:txt.referencia-no-oferta.b99a2c1a}}</span><h3>{{T:txt.disco-externo-faro-4-tb.5b3d0c55}}</h3><span class="price">{{T:txt.referencia-1-850-mxn.810df92e}}</span><p class="meta">{{T:txt.total-entregado-no-comprobado.20257fc6}}</p><details><summary>{{T:txt.ver-que-falta.cfb69bc3}}</summary><p>{{T:txt.el-ejemplo-solo-aparece-en-un-indice-no-ha.d88fd448}}</p></details></article>
+</div><p class="why"><strong>{{T:txt.por-que-no-se-usa-el-precio-del-indice.ae5dc097}}</strong> {{T:txt.una-referencia-sirve-para-buscar-no-para-c.38e3f4c8}}</p>
+</section>
+</div>
+</fieldset>
+</section>
+</main>
+<footer class="wrap foot"><p>{{T:txt.demostracion-de-tonalia-no-consulta-cuenta.b960bfd1}} <a href="../">{{T:txt.volver-a-tonalia.51810684}}</a>.</p></footer>
+</body>
+</html>

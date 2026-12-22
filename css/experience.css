@@ -84,3 +84,25 @@
 @media(min-width:1100px){body:has(#tonalia-robot[open]) #tonalia-experience .exp-stage{padding-inline:clamp(18px,3.5vw,64px)}body:has(#tonalia-robot[open]) #tonalia-experience .exp-act h1,body:has(#tonalia-robot[open]) #tonalia-experience .exp-act h2:not(#sectors-title){font-size:clamp(2.1rem,4vw,5.2rem)}}
 
 #tonalia-experience .exp-compat-anchor{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none} #tonalia-experience .exp-directory-list a{position:relative;scroll-margin-top:90px}
+
+/* Browser QA: preserve a clear dashboard outside Resources. */
+#tonalia-experience .exp-brand-copy .exp-secondary{margin-inline-start:1.1rem}
+#tonalia-experience .exp-command h2{font-size:clamp(2.5rem,4.35vw,5.45rem)}
+#tonalia-experience .exp-command-screen .resource-card{display:flex;flex-direction:column;gap:1.1rem;--resource-rgb:208,185,137}
+#tonalia-experience .exp-command-screen .resource-card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
+#tonalia-experience .exp-command-screen .resource-card-head h3{font-size:1.45rem;letter-spacing:-.02em}
+#tonalia-experience .exp-command-screen .resource-caption{font-size:.9rem;color:#bebbb2;line-height:1.5}
+#tonalia-experience .exp-command-screen .resource-demo-board{display:grid;gap:.7rem}
+#tonalia-experience .exp-command-screen .resource-demo-board>div{display:grid;gap:.55rem;min-width:0;background:#202322;border:1px solid #796b4e60;border-radius:10px;padding:1rem}
+#tonalia-experience .exp-command-screen .resource-demo-board span{color:#b9b5a9;font-size:.8rem;line-height:1.3}
+#tonalia-experience .exp-command-screen .resource-demo-board strong{font-size:clamp(1.8rem,3vw,3.25rem);font-weight:600;line-height:1;color:#efdcaf}
+#tonalia-experience .exp-command-screen .resource-demo-chat{display:flex;flex-direction:column;gap:.85rem;padding:1.15rem;background:#080909;border:1px solid #69615370;border-radius:12px}
+#tonalia-experience .exp-command-screen .resource-demo-label{color:#e4cba1;font-weight:600;font-size:.85rem;letter-spacing:.04em}
+#tonalia-experience .exp-command-screen #resource-demo-answer{font-size:1rem;color:#d6d3cb;line-height:1.5;min-height:3.3em}
+#tonalia-experience .exp-command-screen .resource-demo-prompts{display:flex;flex-wrap:wrap;gap:.55rem}
+#tonalia-experience .exp-command-screen .resource-demo-prompts button{color:#f6f0e1;background:#1b1b19;border:1px solid #726343;border-radius:999px;padding:.65rem .9rem;font-size:.85rem;cursor:pointer}
+#tonalia-experience .exp-command-screen .resource-demo-prompts button:hover{border-color:#e7cda1}
+#tonalia-experience .flow-lines path{stroke-dashoffset:calc(var(--p,1) - 1)}
+#tonalia-experience .creation-art{mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 91%,transparent 100%)}
+#tonalia-experience #demo-command{scroll-margin-top:130px}
+@media(max-width:1099px){#tonalia-experience .exp-brand-copy .exp-secondary{margin-inline-start:0;display:flex}}
