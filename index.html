@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="./css/components.css?v=privacy-clean-20260724">
     <link rel="stylesheet" href="./css/navbar.css?v=navbar-etapa1-20261222">
     <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
-    <link rel="stylesheet" href="./css/main.css?v=oferta-etapa3-20261222">
+    <link rel="stylesheet" href="./css/main.css?v=industrias-etapa4-20261222">
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=tonalia-1">
     <style>
         #contact-modal { backdrop-filter: blur(9px); background: rgba(0, 0, 0, .58); }
@@ -758,6 +758,50 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
         </div>
     </section>
 
+    <!-- Etapa 4: industrias y Academia -->
+    <span id="industrias" class="nav-anchor" aria-hidden="true"></span>
+    <section id="market-offer" class="py-16 px-6 text-center" aria-labelledby="industry-title">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 id="industry-title" class="text-4xl md:text-5xl font-semibold">Cada industria. <span class="market-accent-cyan">Sus propios retos.</span></h2>
+                <p class="market-intro text-gray-400 font-light">Ejemplos de lo que podemos diseñar contigo; no representan clientes ni resultados medidos.</p>
+            </div>
+            <div class="bento-grid market-grid">
+                <article class="bento-item market-card" style="--market-rgb:57,255,136" data-editorial-id="web.industry.contabilidad">
+                    <h3 class="text-2xl font-semibold">Contabilidad y conciliación</h3>
+                    <p class="text-gray-400 font-light">Reúne facturas, pagos y movimientos para detectar diferencias y preparar revisiones. La validación final sigue en manos de tu contador.</p>
+                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
+                </article>
+                <article class="bento-item market-card" style="--market-rgb:34,211,238" data-editorial-id="web.industry.logistica">
+                    <h3 class="text-2xl font-semibold">Logística y comercio exterior</h3>
+                    <p class="text-gray-400 font-light">Ordena documentos, fechas y seguimiento de embarques para detectar excepciones y saber qué necesita atención.</p>
+                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
+                </article>
+                <article class="bento-item market-card" style="--market-rgb:217,70,239" data-editorial-id="web.industry.sucursales">
+                    <h3 class="text-2xl font-semibold">Negocios multisucursal</h3>
+                    <p class="text-gray-400 font-light">Conecta reportes de sucursales, inventario y soporte. Identifica pendientes y compara la información disponible sin multiplicar hojas de cálculo.</p>
+                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
+                </article>
+                <article class="bento-item market-card" style="--market-rgb:245,158,11" data-editorial-id="web.industry.inmobiliarias">
+                    <h3 class="text-2xl font-semibold">Inmobiliarias</h3>
+                    <p class="text-gray-400 font-light">Organiza consultas, citas y expedientes. Da seguimiento a las oportunidades sin depender de la memoria ni duplicar datos.</p>
+                    <div class="solution-chips"><span class="solution-chip">Caso de uso propuesto</span></div>
+                </article>
+            </div>
+            <span id="academia" class="nav-anchor" aria-hidden="true"></span>
+            <div class="text-center market-academy-head">
+                <h2 id="academy-title" class="text-4xl md:text-5xl font-semibold">Aprende a crear <span class="market-accent-pink">tus propios agentes.</span></h2>
+                <p class="market-intro text-gray-400 font-light">TonalIA Academia · Aprendizaje para personas y equipos que quieren entender y aplicar la IA.</p>
+            </div>
+            <article class="bento-item market-card market-academy" style="--market-rgb:217,70,239" aria-labelledby="academy-card-title" data-editorial-id="web.academy">
+                <h3 id="academy-card-title" class="text-2xl font-semibold">Aprende haciendo</h3>
+                <p>Estamos preparando cursos en línea, capacitación empresarial y seminarios. El primer tema será cómo construir y utilizar agentes con Hermes.</p>
+                <div class="solution-chips"><span class="solution-chip">En preparación</span><span class="solution-chip">Cursos</span><span class="solution-chip">Talleres</span><span class="solution-chip">Seminarios</span></div>
+                <div class="market-actions"><a class="tonalia-button tonalia-button-secondary" href="./blog/">Explora el blog</a><a class="tonalia-button tonalia-button-primary" href="#contact">Conversemos</a></div>
+            </article>
+        </div>
+    </section>
+
     <!-- Methodology -->
     <span id="mision" class="nav-anchor" aria-hidden="true"></span>
 
@@ -875,7 +919,7 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  fetch('./components/navbar.html?v=oferta-etapa3-20261222')
+  fetch('./components/navbar.html?v=industrias-etapa4-20261222')
     .then(r => r.text())
     .then(html => {
       document.getElementById('navbar-container').innerHTML = resolveSiteComponentLinks(html);
