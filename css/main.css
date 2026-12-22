@@ -1874,3 +1874,14 @@ body {
     .hero.hero-minimal > .hero-sphere,
     .hero.hero-minimal::after { scale: .75; transform-origin: center; }
 }
+
+/* Etapa 3: catálogo en las tarjetas del diseño original. */
+#capabilities .offer-intro{margin:1rem auto 0;max-width:42rem;font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.55}
+#capabilities .offer-solutions-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:100%}
+@media(min-width:768px){#capabilities .offer-solutions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#capabilities .offer-services-head{margin:clamp(4rem,8vw,7rem) auto 2.75rem}
+#capabilities .offer-services-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+#capabilities .offer-solutions-grid .offer-status,#capabilities .offer-services-grid .offer-status{font-weight:700;color:rgba(var(--card-accent-rgb),.96)}
+#capabilities article[data-editorial-id]{min-width:0}
+#capabilities article[data-editorial-id] .bento-header h4{font-size:clamp(1.15rem,2vw,1.5rem);overflow-wrap:anywhere}
+#capabilities article[data-editorial-id] .solution-chips{align-items:center}
