@@ -1931,3 +1931,15 @@ body {
 #resource-panel .resource-demo-prompts button:hover{border-color:#eaa8ff}
 #resource-panel .resource-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin:2rem auto 0}
 @media(max-width:440px){#resource-panel .resource-fields{grid-template-columns:1fr}#resource-panel .resource-results,#resource-panel .resource-demo-board{grid-template-columns:1fr}}
+
+/* Composición editorial del hero: dos frases, sin partir el acento cromático. */
+@media (min-width: 760px) {
+  .hero.hero-minimal .hero-copy { container-type:inline-size; width:100%; min-width:0; }
+  .hero.hero-minimal .hero-title { font-size:clamp(2.65rem,10.1cqi,5.25rem)!important; line-height:1.02!important; }
+  .hero.hero-minimal .hero-title > [data-hero-typewriter-segment]:first-child {display:block;}
+  .hero.hero-minimal .hero-title-accent {white-space:nowrap;}
+  .hero.hero-minimal .hero-typewriter-caret {position:absolute;}
+}
+@container (max-width: 390px) {
+  .hero.hero-minimal .hero-title {font-size:clamp(1.85rem,10.1cqi,2.65rem)!important;}
+}
