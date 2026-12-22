@@ -27,6 +27,14 @@
         .tonalia-contact-fields button:disabled { cursor: not-allowed; opacity: .6; }
         @media (max-width: 480px) { .tonalia-contact-field-grid { grid-template-columns: minmax(0,1fr); } }
     </style>
+
+<style id="tonalia-whatsapp-style">
+.tonalia-whatsapp{position:fixed;z-index:30;inset-inline-start:max(1rem,env(safe-area-inset-left));bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:0 .9rem;border:1px solid #9cffbb;border-radius:999px;background:#143423;color:#edfff2;box-shadow:0 6px 24px #0006;text-decoration:none;font-size:.875rem;font-weight:700;line-height:1;white-space:nowrap}
+.tonalia-whatsapp:hover,.tonalia-whatsapp:focus-visible{background:#1b5133;color:#fff}
+.tonalia-whatsapp:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body:has(#contact-modal[aria-hidden="false"]) .tonalia-whatsapp{visibility:hidden}
+@media print{.tonalia-whatsapp{display:none}}
+</style>
 </head>
 <body class="antialiased">
 
@@ -580,5 +588,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }).observe(modal, {attributes:true,attributeFilter:['aria-hidden']});
 })();
 </script>
+
+<a id="tonalia-whatsapp" class="tonalia-whatsapp" href="https://wa.me/525567673177" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp de TonalIA en otra pestaña">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.8a8.8 8.8 0 0 1-12.9 7.8L3 21l1.4-4.8a8.8 8.8 0 1 1 16.4-4.4Z"/><path d="M8.7 8c.3-.3.7-.3 1 .1l1 1.5c.2.3.1.6-.1.9l-.6.6c.5 1 1.4 1.9 2.5 2.4l.7-.6c.3-.2.6-.3.9-.1l1.6.9c.4.2.5.7.2 1.1-.4.6-1.1 1-1.9.9-3.3-.5-5.8-2.9-6.3-5.9-.1-.8.3-1.4 1-1.8Z"/></svg>
+    <span>WhatsApp</span>
+</a>
 </body>
 </html>
