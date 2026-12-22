@@ -18,7 +18,10 @@
    let alignment=null;
    if(hero&&title&&orb&&desktop.matches){
      const hr=hero.getBoundingClientRect(),tr=title.getBoundingClientRect(),or=orb.getBoundingClientRect();
-     if(hr.bottom>0&&hr.top<vh) alignment={y:tr.top+tr.height/2-hr.top,shift:tr.top+tr.height/2-(or.top+or.height/2-gridShift)};
+     const first=title.querySelector('[data-hero-typewriter-segment]')?.getBoundingClientRect();
+     const second=title.querySelector('.hero-title-accent')?.getBoundingClientRect();
+     const axis=first&&second&&second.height>0&&second.top>first.top?(first.bottom+second.top)/2:tr.top+tr.height/2;
+     if(hr.bottom>0&&hr.top<vh) alignment={y:axis-hr.top,shift:axis-(or.top+or.height/2-gridShift)};
    }
    for(const [a,r] of measures){
      const pinned=a.classList.contains('exp-pinned')||a.classList.contains('scroll-hero-track');
