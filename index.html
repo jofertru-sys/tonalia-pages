@@ -386,6 +386,32 @@ body:has(#tonalia-robot[open]) #navbar-container .tonalia-nav-actions {margin-in
 }
 
 .tonalia-robot > svg[data-tonali-icon="ardilla"] {width:34px;height:34px;stroke-width:1.45;}
+
+/* Divisor del ecosistema girado: sin marco de celdas alrededor del panel. */
+.tonalia-robot-panel {
+    border-right:0;
+    box-shadow:5px 0 20px rgba(0,0,0,.35);
+}
+.tonalia-robot-panel::after {
+    content:"";position:absolute;top:0;bottom:0;right:1px;width:1px;pointer-events:none;
+    background:linear-gradient(180deg,transparent 2%,rgba(var(--electric-cyan-rgb,34,211,238),.28) 36%,rgba(var(--neon-magenta-rgb,217,70,239),.25) 66%,transparent 98%);
+}
+.tonalia-robot-panel .tonalia-robot-divider {display:none;}
+.tonalia-robot-resize {width:21px;right:0;}
+.tonalia-robot-resize::after {
+    top:50%;right:0;width:4px;height:54px;transform:translateY(-50%);border:0;border-radius:999px;
+    background:linear-gradient(180deg,transparent,#22d3ee 19%,#d946ef 49%,#f59e0b 82%,transparent);
+    box-shadow:0 0 8px #b658e14f;
+}
+.tonalia-robot-resize:hover::after,.tonalia-robot-resize:focus-visible::after {
+    background:linear-gradient(180deg,transparent,#81f5ff 15%,#ee88ff 48%,#ffd780 85%,transparent);
+    box-shadow:0 0 11px #d987fa8c;
+}
+.tonalia-robot-resize:focus-visible {outline:none;}
+body:has(#tonalia-robot[open]) #navbar-container .tonalia-navbar::after {
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 96%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 96%,transparent);
+}
 </style>
 </head>
 <body class="antialiased">
