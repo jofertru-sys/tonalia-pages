@@ -29,11 +29,57 @@
     </style>
 
 <style id="tonalia-whatsapp-style">
-.tonalia-whatsapp{position:fixed;z-index:30;inset-inline-start:max(1rem,env(safe-area-inset-left));bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:0 .9rem;border:1px solid #9cffbb;border-radius:999px;background:#143423;color:#edfff2;box-shadow:0 6px 24px #0006;text-decoration:none;font-size:.875rem;font-weight:700;line-height:1;white-space:nowrap}
-.tonalia-whatsapp:hover,.tonalia-whatsapp:focus-visible{background:#1b5133;color:#fff}
-.tonalia-whatsapp:focus-visible{outline:2px solid #fff;outline-offset:3px}
-body:has(#contact-modal[aria-hidden="false"]) .tonalia-whatsapp{visibility:hidden}
-@media print{.tonalia-whatsapp{display:none}}
+.tonalia-whatsapp,#close-modal {
+    isolation:isolate;
+    display:grid;
+    place-items:center;
+    aspect-ratio:1;
+    padding:0;
+    border-radius:50%;
+    color:#fff;
+    backdrop-filter:blur(12px) saturate(148%);
+    -webkit-backdrop-filter:blur(12px) saturate(148%);
+    transition: transform .18s ease, filter .18s ease;
+}
+.tonalia-whatsapp::before,#close-modal::before {
+    content:"";
+    position:absolute;
+    inset:8% 13% 49%;
+    border-radius:50%;
+    pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.67),rgba(255,255,255,.035));
+}
+.tonalia-whatsapp > svg,#close-modal > span {
+    position:relative;
+    filter:drop-shadow(0 1px 2px #0008);
+}
+.tonalia-whatsapp {
+    position:fixed;
+    z-index:30;
+    right:max(1rem,env(safe-area-inset-right));
+    bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+    width:58px;
+    height:58px;
+    border:1px solid #b2ffdfb5;
+    background:radial-gradient(ellipse at 50% 112%,#7effc5a8,transparent 60%),linear-gradient(158deg,#6bedbcbd 1%,#119269e0 37%,#07503ae8 72%,#0f7a59dd);
+    box-shadow:inset 0 1px 2px #e6fff4af,inset 0 -2px 6px #004531b3,0 5px 16px #0008,0 0 15px #48e0aa3d;
+    text-decoration:none;
+}
+.tonalia-whatsapp > svg {width:29px;height:29px;stroke-width:1.8;}
+#close-modal {
+    width:44px;
+    height:44px;
+    border:1px solid #ffc1cab5;
+    background:radial-gradient(ellipse at 50% 114%,#ffb097b0,transparent 62%),linear-gradient(160deg,#ff9dabc2,#c83457e6 44%,#7a163be8 75%,#b42752dd);
+    box-shadow:inset 0 1px 2px #ffe4edb5,inset 0 -2px 5px #63122eaa,0 4px 11px #0007;
+}
+#close-modal > span {font-size:1.65rem;font-weight:600;line-height:1;}
+.tonalia-whatsapp:hover,#close-modal:hover {filter:brightness(1.13);transform:translateY(-1px);}
+.tonalia-whatsapp:active,#close-modal:active {transform:scale(.96);}
+.tonalia-whatsapp:focus-visible,#close-modal:focus-visible {outline:2px solid #fff;outline-offset:4px;}
+body:has(#contact-modal[aria-hidden="false"]) .tonalia-whatsapp {visibility:hidden;}
+@media(prefers-reduced-motion:reduce){.tonalia-whatsapp,#close-modal{transition:none;}}
+@media print{.tonalia-whatsapp{display:none;}}
 </style>
 </head>
 <body class="antialiased">
@@ -513,7 +559,7 @@ body:has(#contact-modal[aria-hidden="false"]) .tonalia-whatsapp{visibility:hidde
     <!-- Contact Modal -->
     <div id="contact-modal" class="fixed inset-0 flex items-center justify-center z-50 p-4 hidden opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contact-modal-title">
         <div class="glass p-8 rounded-[2rem] w-full max-w-lg relative -translate-y-4 opacity-0 transition-all duration-300">
-            <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl leading-none" type="button" aria-label="Cerrar modal">&times;</button>
+            <button id="close-modal" class="absolute top-4 right-4" type="button" aria-label="Cerrar formulario"><span aria-hidden="true">&times;</span></button>
             <h2 id="contact-modal-title" class="text-3xl font-bold text-center mb-6">Contacta a TonalIA</h2>
             <p class="text-gray-400 text-center mb-5">Déjanos tus datos y cuéntanos cómo podemos ayudarte.</p>
             
@@ -591,7 +637,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <a id="tonalia-whatsapp" class="tonalia-whatsapp" href="https://wa.me/525567673177" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp de TonalIA en otra pestaña">
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.8a8.8 8.8 0 0 1-12.9 7.8L3 21l1.4-4.8a8.8 8.8 0 1 1 16.4-4.4Z"/><path d="M8.7 8c.3-.3.7-.3 1 .1l1 1.5c.2.3.1.6-.1.9l-.6.6c.5 1 1.4 1.9 2.5 2.4l.7-.6c.3-.2.6-.3.9-.1l1.6.9c.4.2.5.7.2 1.1-.4.6-1.1 1-1.9.9-3.3-.5-5.8-2.9-6.3-5.9-.1-.8.3-1.4 1-1.8Z"/></svg>
-    <span>WhatsApp</span>
 </a>
 </body>
 </html>
