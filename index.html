@@ -232,6 +232,29 @@ button.tonalia-robot-wa {cursor:pointer;font-weight:700;}
 .tonalia-robot-form .tonalia-robot-inputrow textarea {min-height:40px;padding:.55rem 0;}
 .tonalia-robot-form .tonalia-robot-inputrow .tonalia-robot-send,.tonalia-robot-form .tonalia-robot-inputrow .tonalia-tools-toggle {width:44px;height:44px;min-height:44px;}
 .tonalia-robot-answer {font-size:.9rem;line-height:1.45;}
+
+/* Orbe de Tonali: núcleo oscuro y borde encendido, como el giro de la portada. */
+.tonalia-robot {
+    border-color:rgba(247,255,240,.83);
+    background:
+        radial-gradient(ellipse at 14% 52%,rgba(33,246,145,.44),transparent 58%),
+        radial-gradient(ellipse at 66% 3%,rgba(255,225,74,.40),transparent 54%),
+        radial-gradient(ellipse at 88% 86%,rgba(255,24,181,.47),transparent 57%),
+        rgba(10,9,18,.52);
+    box-shadow:
+        inset 2px 0 8px #39ff9fb2,inset 0 3px 8px #fff05372,inset -3px -2px 9px #ff35be9e,
+        -3px 0 12px #22ff8d75,1px -3px 12px #ffe95b62,3px 3px 13px #ff1bac87,0 6px 16px #0008;
+}
+.tonalia-robot::before {inset:10% 15% 59%;background:linear-gradient(180deg,rgba(255,255,225,.30),transparent);}
+.tonalia-robot::after {
+    content:"";position:absolute;inset:-1px;padding:1.5px;border-radius:inherit;pointer-events:none;
+    background:conic-gradient(from -66deg,#76ffc3,#faffad 17%,#fff25f 29%,#fff4e5 38%,#ff6adc 49%,#ff37b4 65%,#ffd7f7 73%,#76ffc3 89%,#76ffc3);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+}
+.tonalia-robot > svg {stroke-width:1.25;filter:drop-shadow(0 1px 2px #000c) drop-shadow(0 0 3px #ffffff63);}
 </style>
 </head>
 <body class="antialiased">
