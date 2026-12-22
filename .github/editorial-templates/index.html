@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="./css/navbar.css?v=nav-mail-outline-20261222">
     <link rel="stylesheet" href="./css/footer.css?v=construction-20260723">
     <link rel="stylesheet" href="./css/main.css?v=recursos-etapa5-20261222">
-    <link rel="stylesheet" href="./css/experience.css?v=7">
+    <link rel="stylesheet" href="./css/experience.css?v=8">
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=tonalia-1">
     <style>
         #contact-modal { backdrop-filter: blur(9px); background: rgba(0, 0, 0, .58); }
@@ -669,42 +669,48 @@ body:has(#tonalia-robot[open]) .tonalia-robot-form .tonalia-robot-inputrow {
                 <p class="ai-ecosystem-kicker" id="ai-ecosystem-title">{{T:txt.ecosistema-ia-conectado.11e5b67d}}</p>
                 <p class="ai-ecosystem-lede">{{T:txt.compatible-con-herramientas-y-modelos-lide.340fc1c5}}</p>
             </div>
-            <div class="ai-ecosystem-marquee" aria-hidden="true">
-                <div class="ai-ecosystem-track">
-                    <span class="ai-ecosystem-badge">{{T:txt.openai.a19ee5a9}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.anthropic.b780a23b}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.google-gemini.2f9610fe}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.meta-ai.a5a4e8e5}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.mistral-ai.c879d832}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.perplexity.585f8713}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.nvidia.08847239}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.hugging-face.6fa7654d}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.langchain.850637b7}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.zapier.5699645e}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.make.a94431ee}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.whatsapp-business.5b0a12e4}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.notion.486af5da}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.slack.430b38bf}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.google-workspace.cc5cee42}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.microsoft-365.1fafdfea}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.openai.a19ee5a9}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.anthropic.b780a23b}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.google-gemini.2f9610fe}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.meta-ai.a5a4e8e5}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.mistral-ai.c879d832}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.perplexity.585f8713}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.nvidia.08847239}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.hugging-face.6fa7654d}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.langchain.850637b7}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.zapier.5699645e}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.make.a94431ee}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.whatsapp-business.5b0a12e4}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.notion.486af5da}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.slack.430b38bf}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.google-workspace.cc5cee42}}</span>
-                    <span class="ai-ecosystem-badge">{{T:txt.microsoft-365.1fafdfea}}</span>
+            <div class="ai-logo-controls"><input id="ai-logo-pause" type="checkbox"><label for="ai-logo-pause">{{T:txt.pausar-movimiento.c466116e}}</label></div>
+            <div class="ai-ecosystem-marquee ai-logo-marquee">
+                <div class="ai-ecosystem-track ai-logo-track">
+                    <div class="ai-logo-group">
+                        <span class="ai-logo-item ai-logo-mono"><img src="./assets/ecosystem/openai.svg" alt="{{A:txt.openai.a19ee5a9}}" title="{{A:txt.openai.a19ee5a9}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-mono"><img src="./assets/ecosystem/anthropic.svg" alt="{{A:txt.anthropic.b780a23b}}" title="{{A:txt.anthropic.b780a23b}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/gemini.svg" alt="{{A:txt.google-gemini.2f9610fe}}" title="{{A:txt.google-gemini.2f9610fe}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/meta.svg" alt="{{A:txt.meta-ai.a5a4e8e5}}" title="{{A:txt.meta-ai.a5a4e8e5}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/mistral.svg" alt="{{A:txt.mistral-ai.c879d832}}" title="{{A:txt.mistral-ai.c879d832}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/perplexity.svg" alt="{{A:txt.perplexity.585f8713}}" title="{{A:txt.perplexity.585f8713}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-wide"><img src="./assets/ecosystem/nvidia.svg" alt="{{A:txt.nvidia.08847239}}" title="{{A:txt.nvidia.08847239}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/huggingface.svg" alt="{{A:txt.hugging-face.6fa7654d}}" title="{{A:txt.hugging-face.6fa7654d}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-mono"><img src="./assets/ecosystem/langchain.svg" alt="{{A:txt.langchain.850637b7}}" title="{{A:txt.langchain.850637b7}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-wide"><img src="./assets/ecosystem/zapier.svg" alt="{{A:txt.zapier.5699645e}}" title="{{A:txt.zapier.5699645e}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/make.svg" alt="{{A:txt.make.a94431ee}}" title="{{A:txt.make.a94431ee}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/whatsapp.svg" alt="{{A:txt.whatsapp-business.5b0a12e4}}" title="{{A:txt.whatsapp-business.5b0a12e4}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/notion.svg" alt="{{A:txt.notion.486af5da}}" title="{{A:txt.notion.486af5da}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/slack.svg" alt="{{A:txt.slack.430b38bf}}" title="{{A:txt.slack.430b38bf}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-wide"><img src="./assets/ecosystem/workspace.svg" alt="{{A:txt.google-workspace.cc5cee42}}" title="{{A:txt.google-workspace.cc5cee42}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-wide"><img src="./assets/ecosystem/microsoft365.svg" alt="{{A:txt.microsoft-365.1fafdfea}}" title="{{A:txt.microsoft-365.1fafdfea}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                    </div>
+                    <div class="ai-logo-group ai-logo-copy" aria-hidden="true">
+                        <span class="ai-logo-item ai-logo-mono"><img src="./assets/ecosystem/openai.svg" alt="" title="{{A:txt.openai.a19ee5a9}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-mono"><img src="./assets/ecosystem/anthropic.svg" alt="" title="{{A:txt.anthropic.b780a23b}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/gemini.svg" alt="" title="{{A:txt.google-gemini.2f9610fe}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/meta.svg" alt="" title="{{A:txt.meta-ai.a5a4e8e5}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/mistral.svg" alt="" title="{{A:txt.mistral-ai.c879d832}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/perplexity.svg" alt="" title="{{A:txt.perplexity.585f8713}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-wide"><img src="./assets/ecosystem/nvidia.svg" alt="" title="{{A:txt.nvidia.08847239}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/huggingface.svg" alt="" title="{{A:txt.hugging-face.6fa7654d}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-mono"><img src="./assets/ecosystem/langchain.svg" alt="" title="{{A:txt.langchain.850637b7}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-wide"><img src="./assets/ecosystem/zapier.svg" alt="" title="{{A:txt.zapier.5699645e}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/make.svg" alt="" title="{{A:txt.make.a94431ee}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/whatsapp.svg" alt="" title="{{A:txt.whatsapp-business.5b0a12e4}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/notion.svg" alt="" title="{{A:txt.notion.486af5da}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item"><img src="./assets/ecosystem/slack.svg" alt="" title="{{A:txt.slack.430b38bf}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-wide"><img src="./assets/ecosystem/workspace.svg" alt="" title="{{A:txt.google-workspace.cc5cee42}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                        <span class="ai-logo-item ai-logo-wide"><img src="./assets/ecosystem/microsoft365.svg" alt="" title="{{A:txt.microsoft-365.1fafdfea}}" width="104" height="72" loading="lazy" decoding="async"></span>
+                    </div>
                 </div>
             </div>
+            <p class="ai-logo-credit">{{T:txt.ecosistema-marcas-sin-afiliacion.20261222}} <a href="https://commons.wikimedia.org/wiki/File:Microsoft_365_logo.svg">{{T:txt.ecosistema-credito-m365.20261222}}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">{{T:txt.ecosistema-licencia-m365.20261222}}</a>.</p>
         </div>
     </section></div>
 <section class="exp-act exp-conversation" data-act="7" aria-labelledby="conversation-title"><div class="exp-stage"><p class="exp-kicker">{{T:txt.vii-conversacion.37573c42}}</p><h2 id="conversation-title">{{T:txt.todo-empieza.b15d4af8}}<br><em>{{T:txt.con-una-pregunta.dddef607}}</em></h2><p class="exp-lead">{{T:txt.cuentanos-que-necesitas-resolver-tonali-pu.6842901d}}</p><button type="button" class="exp-cta" id="open-tonali-from-landing">{{T:txt.conversa-con-tonali.6ca51598}} <span aria-hidden="true">↗</span></button><a class="exp-secondary" href="#contact">{{T:txt.contacta-a-tonalia.fd6a77c5}}</a></div></section>
